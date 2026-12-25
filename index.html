@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayský kalendář — Přehled &amp; Vrchní laser</title>
+  <title>Maya Calendar — Overview &amp; Overhead Laser</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,9 +47,6 @@
       border: 1px solid rgba(229, 181, 90, 0.2);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
-    .hairline-jade {
-      border-color: rgba(57, 198, 180, 0.28);
-    }
     .ring-anim {
       transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.25, 1);
       transform-box: fill-box;
@@ -79,128 +76,128 @@
     }
     .ring-animal-label {
       font-family: 'Cinzel', serif;
-      font-size: 7.2px;
+      font-size: 7px;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
     }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-amber-400/25 selection:text-amber-200 codex-grid">
-  <!-- Inline SVG knihovna glyfů & zvířecích nawal siluet (20 znamení + fallback) -->
+  <!-- Inline SVG glyph & animal nawal library (20 day signs + fallback) -->
   <svg aria-hidden="true" class="hidden">
     <defs>
-      <!-- 0: Imix' / Imox — Krokodýl / Želva prvotních vod -->
+      <!-- 0: Imix' / Imox — Crocodile / Turtle of primordial waters -->
       <g id="glyph-imix" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M8 29 C14 21, 24 20, 34 25 L41 23 L38 29 L33 29 C26 34, 16 34, 8 29 Z" />
         <path d="M13 26 V32 M21 25 V33 M29 26 V32" />
         <circle cx="35" cy="25" r="1.2" fill="currentColor" />
       </g>
-      <!-- 1: Ik' / Iq' — Posvátný vítr / Kolibřík dechu -->
+      <!-- 1: Ik' / Iq' — Sacred wind / Hummingbird of breath -->
       <g id="glyph-ik" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M10 27 Q19 13 30 22 L41 20 L32 26 Q24 35 10 27 Z" />
         <path d="M19 22 L12 15 M23 25 L17 35" />
         <circle cx="32" cy="22" r="1.2" fill="currentColor" />
       </g>
-      <!-- 2: Ak'bal / Aq'ab'al — Netopýr / Noční strážce úsvitu -->
+      <!-- 2: Ak'bal / Aq'ab'al — Bat / Dawn night guardian -->
       <g id="glyph-akbal" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M24 19 L21 13 L24 16 L27 13 Z" fill="currentColor" />
         <path d="M24 19 C18 18, 12 22, 7 29 C13 27, 17 29, 20 33 C22 29, 26 29, 28 33 C31 29, 35 27, 41 29 C36 22, 30 18, 24 19 Z" />
       </g>
-      <!-- 3: K'an / K'at — Leguán / Zralé zrno v síti -->
+      <!-- 3: K'an / K'at — Iguana / Ripe seed in the net -->
       <g id="glyph-kan" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <ellipse cx="24" cy="24" rx="10" ry="15" />
         <path d="M14 24 H34 M24 9 V39 M17 15 L31 33 M31 15 L17 33" opacity="0.7" />
         <circle cx="24" cy="24" r="2.5" fill="currentColor" />
       </g>
-      <!-- 4: Chikchan / Kan — Péřový had (K'uk'ulkan) -->
+      <!-- 4: Chikchan / Kan — Feathered serpent (K'uk'ulkan) -->
       <g id="glyph-chikchan" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M8 31 C14 16, 20 16, 24 25 C28 34, 34 33, 40 19" />
         <path d="M36 16 L41 19 L38 24" />
         <path d="M15 21 L18 16 M22 22 L25 17" />
       </g>
-      <!-- 5: Kimi / Kame' — Sova / Práh předků -->
+      <!-- 5: Kimi / Kame' — Owl / Ancestral threshold -->
       <g id="glyph-kimi" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14 15 C14 30, 18 37, 24 38 C30 37, 34 30, 34 15 L29 18 L24 14 L19 18 Z" />
         <circle cx="19.5" cy="23" r="2.5" />
         <circle cx="28.5" cy="23" r="2.5" />
       </g>
-      <!-- 6: Manik' / Kej — Jelen / Opora lesa -->
+      <!-- 6: Manik' / Kej — Deer / Forest anchor -->
       <g id="glyph-manik" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M13 33 L18 24 L30 24 L35 20 L39 23 L35 26 L34 35 M19 24 V35 M29 24 V35" />
         <path d="M33 19 L31 11 M31 15 L27 13 M32 14 L36 11" />
       </g>
-      <!-- 7: Lamat / Q'anil — Králík / Venušina hvězda -->
+      <!-- 7: Lamat / Q'anil — Rabbit / Venus star -->
       <g id="glyph-lamat" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <ellipse cx="22" cy="28" rx="8" ry="5.5" />
         <circle cx="30" cy="24" r="3.5" />
         <path d="M29 21 L27 11 M31.5 21.5 L33.5 12" />
         <circle cx="14" cy="14" r="1.6" fill="currentColor" />
       </g>
-      <!-- 8: Muluk / Toj — Sumec / Posvátný déšť -->
+      <!-- 8: Muluk / Toj — Catfish / Sacred rain -->
       <g id="glyph-muluk" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M10 24 C15 15, 29 15, 36 24 C29 33, 15 33, 10 24 Z" />
         <path d="M41 18 L36 24 L41 30" />
         <path d="M12 22 L6 18 M12 26 L6 30" />
       </g>
-      <!-- 9: Ok / Tz'i' — Pes / Věrný průvodce -->
+      <!-- 9: Ok / Tz'i' — Dog / Faithful guide -->
       <g id="glyph-ok" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M11 33 L15 23 L29 23 L34 18 L40 20 L36 25 L34 34 M16 23 V34 M28 23 V34" />
         <path d="M31 18 L30 13 L34 17" />
         <path d="M11 33 C8 29, 9 25, 12 24" />
       </g>
-      <!-- 10: Chuwen / B'atz' — Opice / Tkadlec času -->
+      <!-- 10: Chuwen / B'atz' — Monkey / Weaver of time -->
       <g id="glyph-chuwen" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="24" cy="21" r="7" />
         <circle cx="16" cy="21" r="2.2" />
         <circle cx="32" cy="21" r="2.2" />
         <path d="M19 28 C17 35, 26 39, 34 34 C38 31, 37 26, 33 27" />
       </g>
-      <!-- 11: Eb' / E — Schodiště / Zubatá stezka -->
+      <!-- 11: Eb' / E — Stairway / Serrated path -->
       <g id="glyph-eb" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M10 35 H17 V29 H24 V23 H31 V17 H38" />
         <path d="M16 16 L24 10 L32 16" opacity="0.7" />
       </g>
-      <!-- 12: Ben / Aj — Rákos / Nebeský sloup -->
+      <!-- 12: Ben / Aj — Reed / Celestial pillar -->
       <g id="glyph-ben" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M24 8 V40 M16 13 V35 M32 13 V35" />
         <path d="M18 19 H30 M18 29 H30" />
       </g>
-      <!-- 13: Ix / Ix — Jaguár (B'alam) / Strážce džungle -->
+      <!-- 13: Ix / Ix — Jaguar (B'alam) / Jungle warden -->
       <g id="glyph-ix" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 33 L15 22 L30 22 L36 17 L41 21 L36 26 L35 34 M16 22 V34 M29 22 V34" />
         <circle cx="21" cy="27" r="1.2" fill="currentColor" />
         <circle cx="26" cy="27" r="1.2" fill="currentColor" />
         <path d="M9 33 C6 28, 8 22, 12 20" />
       </g>
-      <!-- 14: Men / Tz'ikin — Orel / Nadhled nebes -->
+      <!-- 14: Men / Tz'ikin — Eagle / Skyward vantage -->
       <g id="glyph-men" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M7 24 L18 17 L24 22 L30 17 L41 24 L31 28 L24 37 L17 28 Z" />
         <path d="M24 15 L27 18 L24 21" />
       </g>
-      <!-- 15: Kib' / Ajmaq — Vosa / Paměť předků -->
+      <!-- 15: Kib' / Ajmaq — Wasp / Ancestral memory -->
       <g id="glyph-kib" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="24" cy="24" r="13" />
         <path d="M16 19 H32 M14 24 H34 M16 29 H32" />
         <circle cx="24" cy="24" r="2.4" fill="currentColor" />
       </g>
-      <!-- 16: Kab'an / No'j — Zemětřesení / Myšlení -->
+      <!-- 16: Kab'an / No'j — Earthquake / Mind & motion -->
       <g id="glyph-kaban" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="24" cy="24" r="14" />
         <path d="M11 24 C17 15, 31 33, 37 24" />
         <circle cx="24" cy="24" r="2.5" fill="currentColor" />
       </g>
-      <!-- 17: Etz'nab' / Tijax — Pazourek / Ostří pravdy -->
+      <!-- 17: Etz'nab' / Tijax — Flint / Blade of clarity -->
       <g id="glyph-etznab" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="24,7 36,24 24,41 12,24" />
         <path d="M24 12 V36 M17 24 H31" />
       </g>
-      <!-- 18: Kawak / Kawoq — Bouřkový pták / Želva lijáku -->
+      <!-- 18: Kawak / Kawoq — Storm bird / Rain turtle -->
       <g id="glyph-kawak" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 20 Q17 11 24 20 T39 20" />
         <path d="M12 28 L10 35 M20 28 L18 36 M28 28 L26 36 M36 28 L34 35" />
       </g>
-      <!-- 19: Ajaw / Ajpu — Sluneční vládce / Orel světla -->
+      <!-- 19: Ajaw / Ajpu — Solar lord / Eagle of light -->
       <g id="glyph-ajaw" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="24" cy="24" r="9" />
         <path d="M24 7 V13 M24 35 V41 M7 24 H13 M35 24 H41 M12 12 L16.5 16.5 M31.5 31.5 L36 36 M36 12 L31.5 16.5 M16.5 31.5 L12 36" />
@@ -213,57 +210,59 @@
   </svg>
 
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
-    <!-- Horní redakční lišta -->
+    <!-- Top editorial header -->
     <header class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="space-y-1.5">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/35">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/35" title="Goodman-Martínez-Thompson correlation constant">
               GMT 584283
             </span>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech uppercase tracking-wider bg-teal-400/15 text-teal-300 border border-teal-400/35">
-              Obsidián &amp; Nefrit
+              Obsidian &amp; Jade
             </span>
             <span id="dataStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech bg-slate-800/90 text-slate-300 border border-slate-700">
-              Načítám data…
+              Loading data…
             </span>
           </div>
           <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-amber-100">
-            Mayský kalendář — Kodex &amp; Vrchní laser
+            Maya Calendar — Codex &amp; Overhead Laser
           </h1>
           <p class="font-editorial italic text-base sm:text-lg text-slate-300/90">
-            Chronologická přesnost Dlouhého počtu, soustředěná soukolí nawalů a oddělený tradiční výklad.
+            Long Count chronological precision, concentric Nawal rings, and clearly separated traditional commentary.
           </p>
         </div>
 
-        <!-- Přepínač režimů -->
-        <div class="inline-flex rounded-xl bg-slate-950/90 p-1 border border-amber-400/25 self-start lg:self-auto" role="tablist">
+        <!-- Mode switcher -->
+        <div class="inline-flex rounded-xl bg-slate-950/90 p-1 border border-amber-400/25 self-start lg:self-auto" role="tablist" aria-label="Application mode">
           <button
             id="modeOverviewBtn"
             type="button"
             role="tab"
             aria-selected="true"
+            title="Inspect chronology, cycle returns, and combination guide"
             class="px-4 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 transition cursor-pointer shadow-sm"
           >
-            Přehled &amp; Průvodce
+            Overview &amp; Guide
           </button>
           <button
             id="modeLaserBtn"
             type="button"
             role="tab"
             aria-selected="false"
+            title="Open the concentric rotating ring observatory with 0° laser lock"
             class="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-2"
           >
             <span class="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_10px_#fb7185]"></span>
-            Vrchní laser
+            Overhead Laser
           </button>
         </div>
       </div>
 
-      <!-- Společné ovládání -->
+      <!-- Shared controls -->
       <div class="flex flex-wrap items-center gap-2.5 pt-3.5 border-t border-amber-400/15">
         <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-          <span>Datum:</span>
+          <span>Date:</span>
           <input
             id="dateInput"
             type="date"
@@ -271,61 +270,64 @@
           />
         </label>
         <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-          <span>Názvosloví:</span>
+          <span>Naming:</span>
           <select
             id="namingSelect"
+            title="Switch between Lowland Yucatec and Highland K'iche' (Cholq'ij) names"
             class="bg-slate-950/90 border border-slate-700/90 focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm text-slate-100"
           >
-            <option value="yucatec">Yucatécké</option>
+            <option value="yucatec">Yucatec</option>
             <option value="kiche">K'iche' (Cholq'ij)</option>
           </select>
         </label>
         <button
           id="todayBtn"
           type="button"
+          title="Jump back to today's date and reset scrub offset"
           class="px-3.5 py-2 rounded-xl text-sm font-medium bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 border border-teal-400/35 transition cursor-pointer"
         >
-          Dnes
+          Today
         </button>
         <button
           id="exportDayBtn"
           type="button"
+          title="Download an all-day calendar reminder (.ics) for the active Maya day"
           class="px-3.5 py-2 rounded-xl text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 transition cursor-pointer"
         >
-          Export dne (.ics)
+          Export Day (.ics)
         </button>
       </div>
     </header>
 
     <!-- ===================================================================== -->
-    <!-- REŽIM 1: PŘEHLED & PRŮVODCE                                           -->
+    <!-- MODE 1: OVERVIEW & GUIDE                                              -->
     <!-- ===================================================================== -->
     <section id="overviewView" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div class="lg:col-span-7 glass-panel rounded-2xl p-5 sm:p-6 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-display text-lg font-semibold text-amber-300 tracking-wide">Chronologie &amp; matematika</h2>
+          <h2 class="font-display text-lg font-semibold text-amber-300 tracking-wide">Chronology &amp; Math</h2>
           <span id="jdnBadge" class="font-mono-tech text-xs text-teal-300 bg-teal-500/10 border border-teal-400/25 px-2.5 py-1 rounded-lg">JDN: —</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
-          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3.5">
+          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3.5" title="B'ak'tun · K'atun · Tun · Winal · K'in">
             <div class="text-[11px] uppercase tracking-wider text-slate-400">Long Count</div>
             <div id="lcOut" class="font-mono-tech text-xl font-bold text-white mt-1">—</div>
           </div>
-          <div class="bg-slate-950/75 border border-amber-400/25 rounded-xl p-3.5">
+          <div class="bg-slate-950/75 border border-amber-400/25 rounded-xl p-3.5" title="Sacred 260-day count (13 tones × 20 day signs)">
             <div class="text-[11px] uppercase tracking-wider text-amber-300/80">Tzolk'in (260)</div>
             <div id="tzolkinOut" class="font-display text-lg font-bold text-amber-300 mt-1">—</div>
           </div>
-          <div class="bg-slate-950/75 border border-teal-400/25 rounded-xl p-3.5">
+          <div class="bg-slate-950/75 border border-teal-400/25 rounded-xl p-3.5" title="365-day solar/agricultural count (18 × 20 + 5 Wayeb' days)">
             <div class="text-[11px] uppercase tracking-wider text-teal-300/80">Haab' (365)</div>
             <div id="haabOut" class="font-mono-tech text-lg font-bold text-teal-300 mt-1">—</div>
           </div>
-          <div class="bg-slate-950/75 border border-purple-400/25 rounded-xl p-3.5">
-            <div class="text-[11px] uppercase tracking-wider text-purple-300/80">Pán noci (G1–G9)</div>
+          <div class="bg-slate-950/75 border border-purple-400/25 rounded-xl p-3.5" title="Bolon Yoh K'uh — 9-day nocturnal cycle">
+            <div class="text-[11px] uppercase tracking-wider text-purple-300/80">Lord of the Night (G1–G9)</div>
             <div id="lordOut" class="font-mono-tech text-lg font-bold text-purple-200 mt-1">—</div>
           </div>
-          <div class="bg-slate-950/75 border border-sky-400/25 rounded-xl p-3.5 sm:col-span-2">
-            <div class="text-[11px] uppercase tracking-wider text-sky-300/80">Kalendářový kruh (18 980 dní)</div>
+          <div class="bg-slate-950/75 border border-sky-400/25 rounded-xl p-3.5 sm:col-span-2" title="lcm(260, 365) = 18,980 days (~52 Haab' years)">
+            <div class="text-[11px] uppercase tracking-wider text-sky-300/80">Calendar Round (18,980 days)</div>
             <div id="roundOut" class="font-mono-tech text-lg font-bold text-sky-200 mt-1">—</div>
           </div>
         </div>
@@ -333,22 +335,22 @@
         <div id="mathSteps" class="rounded-xl bg-slate-950/70 border-l-4 border-amber-400 p-3.5 text-xs sm:text-sm font-mono-tech text-slate-300"></div>
 
         <div class="space-y-2.5 pt-3 border-t border-slate-800/90">
-          <h3 class="font-display text-sm font-semibold text-teal-300 tracking-wide">Návraty cyklů &amp; připomínky</h3>
+          <h3 class="font-display text-sm font-semibold text-teal-300 tracking-wide">Cycle Returns &amp; Reminders</h3>
           <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
             <div>
-              <div class="text-xs text-slate-400">Tzolk'in návrat (+260 dní)</div>
+              <div class="text-xs text-slate-400">Tzolk'in Return (+260 days)</div>
               <div id="nextTzolkinOut" class="font-mono-tech text-sm font-semibold text-amber-200">—</div>
             </div>
-            <button id="exportTzolkinBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-amber-200 border border-amber-400/30 cursor-pointer">
+            <button id="exportTzolkinBtn" type="button" title="Export next 260-day Tzolk'in return as .ics" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-amber-200 border border-amber-400/30 cursor-pointer">
               Export .ics
             </button>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
             <div>
-              <div class="text-xs text-slate-400">Kalendářový kruh (+18 980 dní)</div>
+              <div class="text-xs text-slate-400">Calendar Round Return (+18,980 days)</div>
               <div id="nextRoundOut" class="font-mono-tech text-sm font-semibold text-teal-200">—</div>
             </div>
-            <button id="exportRoundBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-teal-200 border border-teal-400/30 cursor-pointer">
+            <button id="exportRoundBtn" type="button" title="Export next 18,980-day Calendar Round return as .ics" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-teal-200 border border-teal-400/30 cursor-pointer">
               Export .ics
             </button>
           </div>
@@ -357,7 +359,7 @@
 
       <div class="lg:col-span-5 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
         <div class="space-y-4">
-          <h2 class="font-display text-lg font-semibold text-amber-300 tracking-wide">Průvodce kombinací (tradice &amp; kontext)</h2>
+          <h2 class="font-display text-lg font-semibold text-amber-300 tracking-wide">Combination Guide (Tradition &amp; Context)</h2>
           <div class="flex items-center gap-4">
             <div class="glyph-box">
               <svg width="48" height="48">
@@ -381,19 +383,19 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- REŽIM 2: VRCHNÍ LASER (SOUSTŘEDĚNÁ SOUKOLÍ + ZVÍŘECÍ NAWALES)        -->
+    <!-- MODE 2: OVERHEAD LASER OBSERVATORY (CONCENTRIC RINGS + ANIMAL NAWALS) -->
     <!-- ===================================================================== -->
     <section id="laserView" class="hidden grid-cols-1 xl:grid-cols-12 gap-6">
-      <!-- Hlavní observatoř -->
+      <!-- Main observatory -->
       <div class="xl:col-span-8 glass-panel rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="font-display text-xl font-bold text-amber-100 flex items-center gap-2.5">
               <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_12px_#fb7185] animate-pulse"></span>
-              Vrchní laser — Observatoř kruhů &amp; zvířat
+              Overhead Laser — Ring &amp; Animal Observatory
             </h2>
             <p class="text-xs text-slate-400 mt-0.5">
-              Laserový paprsek na 0° snímá souběžné moduly. Zvířecí nawales na prstenci mod 20 se rozsvítí při zaměření.
+              The 0° laser beam locks onto concurrent moduli. Animal Nawals on the mod 20 ring illuminate as they align under the reticle.
             </p>
           </div>
           <div id="laserCoordsPill" class="px-3 py-1.5 rounded-xl bg-rose-950/60 border border-rose-400/45 text-xs font-mono-tech text-rose-200">
@@ -401,18 +403,18 @@
           </div>
         </div>
 
-        <!-- Přepínače viditelnosti kruhů -->
+        <!-- Ring visibility toggles -->
         <div id="ringToggles" class="flex flex-wrap gap-2 text-xs">
-          <button data-ring="ringRound" type="button" class="ring-toggle px-2.5 py-1 rounded-lg border border-sky-400/40 bg-sky-500/15 text-sky-200 cursor-pointer">Kruh 18980</button>
-          <button data-ring="ringHaab" type="button" class="ring-toggle px-2.5 py-1 rounded-lg border border-teal-400/40 bg-teal-500/15 text-teal-200 cursor-pointer">Haab' 365</button>
-          <button data-ring="ringSign" type="button" class="ring-toggle px-2.5 py-1 rounded-lg border border-amber-400/40 bg-amber-500/15 text-amber-200 cursor-pointer">Zvířata / Nawal 20</button>
-          <button data-ring="ringTone" type="button" class="ring-toggle px-2.5 py-1 rounded-lg border border-orange-400/40 bg-orange-500/15 text-orange-200 cursor-pointer">Tóny 13</button>
-          <button data-ring="ringLord" type="button" class="ring-toggle px-2.5 py-1 rounded-lg border border-purple-400/40 bg-purple-500/15 text-purple-200 cursor-pointer">Páni noci 9</button>
+          <button data-ring="ringRound" type="button" title="Toggle 18,980-day Calendar Round ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-sky-400/40 bg-sky-500/15 text-sky-200 cursor-pointer">Round 18980</button>
+          <button data-ring="ringHaab" type="button" title="Toggle 365-day Haab' solar ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-teal-400/40 bg-teal-500/15 text-teal-200 cursor-pointer">Haab' 365</button>
+          <button data-ring="ringSign" type="button" title="Toggle 20-sign Animal / Nawal ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-amber-400/40 bg-amber-500/15 text-amber-200 cursor-pointer">Animals / Nawal 20</button>
+          <button data-ring="ringTone" type="button" title="Toggle 13-tone Tzolk'in ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-orange-400/40 bg-orange-500/15 text-orange-200 cursor-pointer">Tones 13</button>
+          <button data-ring="ringLord" type="button" title="Toggle 9-Lord of the Night ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-purple-400/40 bg-purple-500/15 text-purple-200 cursor-pointer">Lords 9</button>
         </div>
 
-        <!-- SVG Vrchní laser -->
+        <!-- Overhead Laser SVG -->
         <div class="relative rounded-2xl bg-[#050910] border border-amber-400/20 overflow-hidden p-2">
-          <svg id="laserSvg" viewBox="0 0 700 700" class="w-full max-w-[680px] h-auto mx-auto block select-none" role="img" aria-label="Vrchní laserové soukolí mayského kalendáře se zvířaty">
+          <svg id="laserSvg" viewBox="0 0 700 700" class="w-full max-w-[680px] h-auto mx-auto block select-none" role="img" aria-label="Overhead laser Mayan calendar rings with animal Nawals">
             <defs>
               <radialGradient id="laserGlow" cx="50%" cy="50%" r="55%">
                 <stop offset="0%" stop-color="#39c6b4" stop-opacity="0.12" />
@@ -429,21 +431,21 @@
             <rect width="700" height="700" fill="url(#laserGlow)" />
             <g id="angleTicksGroup"></g>
 
-            <!-- Prstenec 5: Kalendářový kruh 18980 -->
+            <!-- Ring 5: Calendar Round 18980 -->
             <g id="ringRound" class="ring-anim">
               <circle cx="350" cy="350" r="316" fill="none" stroke="#38bdf8" stroke-width="16" stroke-opacity="0.18" />
               <circle cx="350" cy="350" r="325" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 8" />
               <g id="ticksRound"></g>
             </g>
 
-            <!-- Prstenec 4: Haab' 365 -->
+            <!-- Ring 4: Haab' 365 -->
             <g id="ringHaab" class="ring-anim">
               <circle cx="350" cy="350" r="274" fill="none" stroke="#39c6b4" stroke-width="18" stroke-opacity="0.2" />
               <circle cx="350" cy="350" r="284" fill="none" stroke="#39c6b4" stroke-width="1.2" />
               <g id="ticksHaab"></g>
             </g>
 
-            <!-- Prstenec 3: Zvířecí nawales / Znamení 20 -->
+            <!-- Ring 3: Animal Nawals / Day Signs 20 -->
             <g id="ringSign" class="ring-anim">
               <circle cx="350" cy="350" r="222" fill="none" stroke="#e5b55a" stroke-width="44" stroke-opacity="0.16" />
               <circle cx="350" cy="350" r="244" fill="none" stroke="#e5b55a" stroke-width="1.5" />
@@ -451,21 +453,21 @@
               <g id="animalRingItems"></g>
             </g>
 
-            <!-- Prstenec 2: Tóny 13 -->
+            <!-- Ring 2: Tones 13 -->
             <g id="ringTone" class="ring-anim">
               <circle cx="350" cy="350" r="166" fill="none" stroke="#fb923c" stroke-width="22" stroke-opacity="0.22" />
               <circle cx="350" cy="350" r="178" fill="none" stroke="#fdba74" stroke-width="1.2" />
               <g id="ticksTone"></g>
             </g>
 
-            <!-- Prstenec 1: Páni noci 9 -->
+            <!-- Ring 1: Lords of the Night 9 -->
             <g id="ringLord" class="ring-anim">
               <circle cx="350" cy="350" r="118" fill="none" stroke="#c084fc" stroke-width="20" stroke-opacity="0.24" />
               <circle cx="350" cy="350" r="129" fill="none" stroke="#d8b4fe" stroke-width="1.2" />
               <g id="ticksLord"></g>
             </g>
 
-            <!-- Středový medailon se zaměřeným zvířetem -->
+            <!-- Center medallion with locked animal emblem -->
             <circle cx="350" cy="350" r="82" fill="#080d14" stroke="#e5b55a" stroke-width="2" />
             <circle cx="350" cy="350" r="76" fill="none" stroke="#39c6b4" stroke-width="0.9" stroke-dasharray="3 4" />
             <g transform="translate(326, 282)" color="#e5b55a">
@@ -477,7 +479,7 @@
             <text id="laserCenterCombo" x="350" y="366" text-anchor="middle" fill="#e5b55a" font-size="12" font-weight="700" font-family="Cinzel, serif">—</text>
             <text id="laserCenterAnimal" x="350" y="384" text-anchor="middle" fill="#39c6b4" font-size="10" font-weight="600">—</text>
 
-            <!-- Vrchní laserový paprsek (0° / 12 hodin) -->
+            <!-- Overhead laser beam reticle (0° / 12 o'clock) -->
             <g class="laser-beam">
               <line x1="350" y1="12" x2="350" y2="268" stroke="url(#beamGrad)" stroke-width="3.2" />
               <polygon points="350,15 341,32 359,32" fill="#ff4d6d" />
@@ -487,22 +489,22 @@
           </svg>
         </div>
 
-        <!-- Krokování, přehrávání a scrubbing -->
+        <!-- Stepping, playback, and scrubbing -->
         <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap gap-1.5 font-mono-tech">
-              <button data-step="-18980" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-18980</button>
-              <button data-step="-260" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-260</button>
-              <button data-step="-20" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-20</button>
-              <button data-step="-1" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-1 d</button>
-              <button id="playBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">▶ Přehrát</button>
-              <button data-step="1" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+1 d</button>
-              <button data-step="20" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+20</button>
-              <button data-step="260" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+260</button>
-              <button data-step="18980" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+18980</button>
+              <button data-step="-18980" type="button" title="Step back one Calendar Round (-18,980 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-18980</button>
+              <button data-step="-260" type="button" title="Step back one Tzolk'in cycle (-260 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-260</button>
+              <button data-step="-20" type="button" title="Step back one Winal (-20 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-20</button>
+              <button data-step="-1" type="button" title="Step back one K'in (-1 day)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-1 d</button>
+              <button id="playBtn" type="button" title="Animate forward day-by-day under the laser" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">▶ Play</button>
+              <button data-step="1" type="button" title="Step forward one K'in (+1 day)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+1 d</button>
+              <button data-step="20" type="button" title="Step forward one Winal (+20 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+20</button>
+              <button data-step="260" type="button" title="Step forward one Tzolk'in cycle (+260 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+260</button>
+              <button data-step="18980" type="button" title="Step forward one Calendar Round (+18,980 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+18980</button>
             </div>
             <label class="flex items-center gap-2 text-xs text-slate-400">
-              <span>Rychlost:</span>
+              <span>Speed:</span>
               <select id="playSpeedSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-slate-200 font-mono-tech">
                 <option value="1">1 d/s</option>
                 <option value="9" selected>9 d/s</option>
@@ -514,50 +516,50 @@
 
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs text-slate-400">
-              <span>Scrubbing posun od data: <strong id="scrubDeltaLabel" class="font-mono-tech text-rose-300">0 dní</strong></span>
-              <button id="resetScrubBtn" type="button" class="text-amber-300 hover:underline cursor-pointer">Vynulovat posun</button>
+              <span>Scrub offset from selected date: <strong id="scrubDeltaLabel" class="font-mono-tech text-rose-300">0 days</strong></span>
+              <button id="resetScrubBtn" type="button" class="text-amber-300 hover:underline cursor-pointer">Reset offset</button>
             </div>
-            <input id="scrubSlider" type="range" min="-520" max="520" value="0" class="w-full accent-rose-500 cursor-pointer" />
+            <input id="scrubSlider" type="range" min="-18980" max="18980" step="1" value="0" aria-label="Scrub day offset from -18980 to +18980" class="w-full accent-rose-500 cursor-pointer" />
           </div>
         </div>
       </div>
 
-      <!-- Pravý panel: Pravidla reakce kruhů + Parametry -->
+      <!-- Right sidebar: Ring Reaction Rules + Calibration -->
       <aside class="xl:col-span-4 space-y-5">
         <div class="glass-panel rounded-2xl p-5 space-y-4">
-          <h2 class="font-display text-base font-bold text-amber-300 tracking-wide">Pravidla reakce kruhů</h2>
+          <h2 class="font-display text-base font-bold text-amber-300 tracking-wide">Ring Reaction Rules</h2>
           <p class="text-xs text-slate-400 leading-relaxed">
-            Každý kruh reaguje na <code class="text-teal-300 font-mono-tech">Δ = JDN − korelace</code>. Při kroku <code class="text-amber-300 font-mono-tech">+1</code> se prstenec otočí o <code class="text-amber-300 font-mono-tech">−360°/N</code>, aby zaměřený nawal zůstal pod laserem 0°.
+            Each ring reacts to <code class="text-teal-300 font-mono-tech">Δ = JDN − correlation</code>. On a <code class="text-amber-300 font-mono-tech">+1</code> step, each ring rotates by <code class="text-amber-300 font-mono-tech">−360°/N</code> so the active Nawal stays locked beneath the 0° laser.
           </p>
           <div id="rulesList" class="space-y-2.5 text-xs"></div>
         </div>
 
         <div class="glass-panel rounded-2xl p-5 space-y-3.5">
-          <h3 class="font-display text-sm font-bold text-teal-300 tracking-wide">Parametry kalibrace kruhů</h3>
+          <h3 class="font-display text-sm font-bold text-teal-300 tracking-wide">Ring Calibration Parameters</h3>
           <label class="block text-xs text-slate-300 space-y-1">
-            <span>Korelace (epochový JDN):</span>
+            <span>Correlation (epoch JDN):</span>
             <select id="correlationSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono-tech text-slate-100">
               <option value="584283" selected>GMT 584283 (standard)</option>
-              <option value="584285">GMT alt 584285 (+2 dny)</option>
-              <option value="489384">Spinden 489384 (historické srovnání)</option>
+              <option value="584285">GMT alt 584285 (+2 days)</option>
+              <option value="489384">Spinden 489384 (historical comparison)</option>
             </select>
           </label>
           <label class="block text-xs text-slate-300 space-y-1">
-            <span>Posun Haab' v roce (dny, výchozí 348):</span>
+            <span>Haab' annual offset (days, default 348):</span>
             <input id="haabOffsetInput" type="number" value="348" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono-tech text-slate-100" />
           </label>
           <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs space-y-1">
-            <div class="text-slate-400">Aktuální telemetrie pod laserem:</div>
+            <div class="text-slate-400">Live telemetry under the laser:</div>
             <div id="laserReadout" class="font-mono-tech text-amber-100">—</div>
           </div>
         </div>
       </aside>
     </section>
 
-    <!-- Kolofon -->
+    <!-- Colophon -->
     <footer class="border-t border-amber-400/15 pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span>Mayský kalendář — GMT 584283, Tzolk'in, Haab', Páni noci &amp; Vrchní laser.</span>
-      <span>Texty a vizuální prvky vznikly ve spolupráci s Gemini AI.</span>
+      <span>Maya Calendar — GMT 584283, Tzolk'in, Haab', Lords of the Night &amp; Overhead Laser.</span>
+      <span>Texts and visual elements were created in collaboration with Gemini AI.</span>
     </footer>
   </div>
 
@@ -571,33 +573,33 @@
     const LORDS_OF_NIGHT = ["G9", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"];
 
     const ANIMAL_LABELS = [
-      "Krokodýl", "Kolibřík", "Netopýr", "Leguán", "Had",
-      "Sova", "Jelen", "Králík", "Sumec", "Pes",
-      "Opice", "Schodiště", "Rákos", "Jaguár", "Orel",
-      "Vosa", "Země", "Pazourek", "Bouřka", "Slunce"
+      "Crocodile", "Hummingbird", "Bat", "Iguana", "Serpent",
+      "Owl", "Deer", "Rabbit", "Catfish", "Dog",
+      "Monkey", "Stairway", "Reed", "Jaguar", "Eagle",
+      "Wasp", "Earth", "Flint", "Storm", "Sun"
     ];
 
     const FALLBACK_TONES = Array.from({ length: 13 }, (_, i) => ({
       id: i + 1,
-      yucatec: `Tón ${i + 1}`,
-      kiche: `Tón ${i + 1}`,
-      keywords: ["cyklus"],
-      summary: "Záložní popis tónu (lokální fallback)."
+      yucatec: `Tone ${i + 1}`,
+      kiche: `Tone ${i + 1}`,
+      keywords: ["cycle"],
+      summary: "Fallback tone description (local offline mode)."
     }));
 
     const FALLBACK_SIGNS = Array.from({ length: 20 }, (_, i) => ({
       index: i,
-      yucatec: `Znamení ${i}`,
+      yucatec: `Sign ${i}`,
       kiche: `Nawal ${i}`,
       svg_glyph_id: "glyph-default",
-      domain: "studijní přehled"
+      domain: "study reference"
     }));
 
     let dataStore = {
       tones: FALLBACK_TONES,
       signs: FALLBACK_SIGNS,
       overrides: {},
-      epistemicNote: "Oddělujte matematický výpočet (GMT) od tradičních a archetypálních výkladů."
+      epistemicNote: "Mathematical chronology (GMT 584283, Long Count, and cycle moduli) is distinct from traditional or archetypal interpretations."
     };
 
     let baseDateIso = "";
@@ -669,7 +671,7 @@
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Maya Calendar Laser//CS",
+        "PRODID:-//Maya Calendar Laser//EN",
         "BEGIN:VEVENT",
         `UID:${uid}`,
         `DTSTAMP:${compact}T000000Z`,
@@ -711,7 +713,7 @@
         badge.textContent = "Data: ./data/*.json";
         badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech bg-teal-500/15 text-teal-300 border border-teal-400/35";
       } catch {
-        badge.textContent = "Data: fallback (lokální)";
+        badge.textContent = "Data: fallback (offline/file://)";
         badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech bg-amber-500/15 text-amber-300 border border-amber-400/35";
       }
     }
@@ -802,11 +804,11 @@
     function renderLaserRules(meta) {
       const container = document.getElementById("rulesList");
       const rows = [
-        { name: "Páni noci", mod: 9, phase: `${meta.lord} (idx ${meta.lordIdx})`, deg: meta.angles.lord, stepDeg: (360 / 9).toFixed(2), color: "text-purple-300 border-purple-400/30" },
-        { name: "Tóny Tzolk'in", mod: 13, phase: `Tón ${meta.tone.id} (${meta.tone.kiche})`, deg: meta.angles.tone, stepDeg: (360 / 13).toFixed(2), color: "text-orange-300 border-orange-400/30" },
-        { name: "Zvířata / Nawal 20", mod: 20, phase: `${ANIMAL_LABELS[meta.signIdx]} · ${meta.sign.kiche}`, deg: meta.angles.sign, stepDeg: (360 / 20).toFixed(2), color: "text-amber-300 border-amber-400/35" },
-        { name: "Haab' rok", mod: 365, phase: `${meta.haab.label} (${meta.haab.pos}/365)`, deg: meta.angles.haab, stepDeg: (360 / 365).toFixed(3), color: "text-teal-300 border-teal-400/30" },
-        { name: "Kalendářový kruh", mod: 18980, phase: `${meta.roundDay} / 18980`, deg: meta.angles.round, stepDeg: (360 / 18980).toFixed(5), color: "text-sky-300 border-sky-400/30" }
+        { name: "Lords of the Night", mod: 9, phase: `${meta.lord} (idx ${meta.lordIdx})`, deg: meta.angles.lord, stepDeg: (360 / 9).toFixed(2), color: "text-purple-300 border-purple-400/30" },
+        { name: "Tzolk'in Tones", mod: 13, phase: `Tone ${meta.tone.id} (${meta.tone.kiche})`, deg: meta.angles.tone, stepDeg: (360 / 13).toFixed(2), color: "text-orange-300 border-orange-400/30" },
+        { name: "Animals / Nawal 20", mod: 20, phase: `${ANIMAL_LABELS[meta.signIdx]} · ${meta.sign.kiche}`, deg: meta.angles.sign, stepDeg: (360 / 20).toFixed(2), color: "text-amber-300 border-amber-400/35" },
+        { name: "Haab' Year", mod: 365, phase: `${meta.haab.label} (${meta.haab.pos}/365)`, deg: meta.angles.haab, stepDeg: (360 / 365).toFixed(3), color: "text-teal-300 border-teal-400/30" },
+        { name: "Calendar Round", mod: 18980, phase: `${meta.roundDay} / 18980`, deg: meta.angles.round, stepDeg: (360 / 18980).toFixed(5), color: "text-sky-300 border-sky-400/30" }
       ];
 
       container.innerHTML = rows.map((r) => `
@@ -815,10 +817,10 @@
             <span class="${r.color.split(" ")[0]}">${r.name}</span>
             <span class="font-mono-tech text-slate-300">mod ${r.mod}</span>
           </div>
-          <div class="text-slate-200">Pod laserem: <strong>${r.phase}</strong></div>
+          <div class="text-slate-200">Under laser: <strong>${r.phase}</strong></div>
           <div class="flex justify-between text-[11px] text-slate-400 font-mono-tech">
-            <span>Úhel: ${r.deg.toFixed(1)}°</span>
-            <span>Krok/den: −${r.stepDeg}°</span>
+            <span>Angle: ${r.deg.toFixed(1)}°</span>
+            <span>Step/day: −${r.stepDeg}°</span>
           </div>
         </div>
       `).join("");
@@ -849,7 +851,7 @@
 
       const displayLabel = naming === "kiche" ? `${tone.kiche} ${sign.kiche}` : `${tone.id} ${sign.yucatec}`;
       const subLabel = naming === "kiche"
-        ? `${tone.id} ${sign.kiche} · yuc. ${tone.id} ${sign.yucatec}`
+        ? `${tone.id} ${sign.kiche} · Yuc. ${tone.id} ${sign.yucatec}`
         : `K'iche': ${tone.kiche} ${sign.kiche}`;
 
       const nextTzolkinDate = addDaysIso(effectiveIso, TZOLKIN_CYCLE_DAYS);
@@ -866,25 +868,26 @@
       document.getElementById("nextRoundOut").textContent = nextRoundDate;
 
       document.getElementById("mathSteps").innerHTML =
-        `Datum <strong>${effectiveIso}</strong> · Δ od epochy (<code>${correlation}</code>): <strong>${diff}</strong> d · ` +
-        `tón = <code>${tone.id}</code> · znamení = <code>${signIdx}</code> · Haab' offset = <code>${safeHaabOffset}</code>`;
+        `Date <strong>${effectiveIso}</strong> · Δ from epoch (<code>${correlation}</code>): <strong>${diff}</strong> d · ` +
+        `tone = <code>((Δ + 3) mod 13) + 1 = ${tone.id}</code> · sign = <code>(Δ + 19) mod 20 = ${signIdx}</code> · Haab' offset = <code>${safeHaabOffset}</code>`;
 
       const glyphId = document.getElementById(sign.svg_glyph_id) ? sign.svg_glyph_id : "glyph-default";
       document.getElementById("glyphUse").setAttribute("href", `#${glyphId}`);
       document.getElementById("laserCenterGlyph").setAttribute("href", `#${glyphId}`);
-      document.getElementById("animalBadge").textContent = `Nawal / Zvíře: ${animalLabel}`;
+      document.getElementById("animalBadge").textContent = `Nawal / Animal: ${animalLabel}`;
       document.getElementById("comboTitle").textContent = displayLabel;
-      document.getElementById("comboDomain").textContent = `${subLabel} · Oblast: ${sign.domain}`;
+      document.getElementById("comboDomain").textContent = `${subLabel} · Domain: ${sign.domain}`;
+      const kwList = Array.isArray(tone.keywords) && tone.keywords.length ? tone.keywords.join(", ") : "cycle";
       document.getElementById("toneText").textContent =
-        `Tón ${tone.id} (${tone.keywords.join(", ") || "cyklus"}): ${tone.summary}`;
+        `Tone ${tone.id} (${kwList}): ${tone.summary}`;
       document.getElementById("signText").textContent =
-        `Znamení: yucatécky ${sign.yucatec} / K'iche' ${sign.kiche} · zvířecí motiv: ${animalLabel} (glyf: ${glyphId}).`;
+        `Day sign: Yucatec ${sign.yucatec} / K'iche' ${sign.kiche} · animal motif: ${animalLabel} (glyph: ${glyphId}).`;
 
       const override = dataStore.overrides[`${tone.id}-${sign.yucatec}`];
       const overrideBox = document.getElementById("overrideBox");
       if (override) {
         overrideBox.classList.remove("hidden");
-        overrideBox.innerHTML = `<strong>Poznámka (${override.category}):</strong> ${override.note}`;
+        overrideBox.innerHTML = `<strong>Combination note (${override.category}):</strong> ${override.note}`;
       } else {
         overrideBox.classList.add("hidden");
       }
@@ -917,9 +920,11 @@
       document.getElementById("laserCenterCombo").textContent = displayLabel;
       document.getElementById("laserCenterAnimal").textContent = animalLabel.toUpperCase();
       document.getElementById("laserCoordsPill").textContent = `${effectiveIso} | ${animalLabel} | ${lord}`;
+      const signStr = scrubDeltaDays >= 0 ? "+" : "";
+      const dayWord = Math.abs(scrubDeltaDays) === 1 ? "day" : "days";
       document.getElementById("laserReadout").textContent =
-        `${effectiveIso} (Δ${scrubDeltaDays >= 0 ? "+" : ""}${scrubDeltaDays} d) → ${longCount} | ${displayLabel} (${animalLabel}) | ${haab.label} | ${lord}`;
-      document.getElementById("scrubDeltaLabel").textContent = `${scrubDeltaDays >= 0 ? "+" : ""}${scrubDeltaDays} dní`;
+        `${effectiveIso} (Δ${signStr}${scrubDeltaDays} d) → ${longCount} | ${displayLabel} (${animalLabel}) | ${haab.label} | ${lord}`;
+      document.getElementById("scrubDeltaLabel").textContent = `${signStr}${scrubDeltaDays} ${dayWord}`;
 
       renderLaserRules({ lord, lordIdx, tone, sign, signIdx, haab, roundDay, angles });
 
@@ -958,7 +963,7 @@
         clearInterval(playTimer);
         playTimer = null;
       }
-      document.getElementById("playBtn").textContent = "▶ Přehrát";
+      document.getElementById("playBtn").textContent = "▶ Play";
     }
 
     function togglePlayback() {
@@ -968,7 +973,7 @@
       }
       const daysPerSec = Number(document.getElementById("playSpeedSelect").value) || 9;
       const intervalMs = Math.max(80, Math.round(1000 / daysPerSec));
-      document.getElementById("playBtn").textContent = "❚❚ Pauza";
+      document.getElementById("playBtn").textContent = "❚❚ Pause";
       playTimer = setInterval(() => {
         scrubDeltaDays += 1;
         const slider = document.getElementById("scrubSlider");
@@ -1067,8 +1072,8 @@
         if (!currentSnapshot) return;
         downloadIcs({
           dateStr: currentSnapshot.dateVal,
-          title: `Mayský den: ${currentSnapshot.displayLabel}`,
-          description: `Long Count: ${currentSnapshot.longCount}\nHaab': ${currentSnapshot.haab}\nPán noci: ${currentSnapshot.lord}`,
+          title: `Maya Day: ${currentSnapshot.displayLabel}`,
+          description: `Long Count: ${currentSnapshot.longCount}\nHaab': ${currentSnapshot.haab}\nLord of the Night: ${currentSnapshot.lord}`,
           uid: `day-${currentSnapshot.dateVal}@maya-laser`
         });
       });
@@ -1077,8 +1082,8 @@
         if (!currentSnapshot) return;
         downloadIcs({
           dateStr: currentSnapshot.nextTzolkinDate,
-          title: `Návrat Tzolk'in: ${currentSnapshot.displayLabel}`,
-          description: `260denní návrat dne z ${currentSnapshot.dateVal} (${currentSnapshot.longCount}).`,
+          title: `Tzolk'in Return: ${currentSnapshot.displayLabel}`,
+          description: `260-day return of the day from ${currentSnapshot.dateVal} (${currentSnapshot.longCount}).`,
           uid: `tzolkin-${currentSnapshot.nextTzolkinDate}@maya-laser`
         });
       });
@@ -1087,8 +1092,8 @@
         if (!currentSnapshot) return;
         downloadIcs({
           dateStr: currentSnapshot.nextRoundDate,
-          title: `Návrat Kalendářového kruhu: ${currentSnapshot.displayLabel}`,
-          description: `18 980denní návrat kombinace Tzolk'in + Haab' z ${currentSnapshot.dateVal}.`,
+          title: `Calendar Round Return: ${currentSnapshot.displayLabel}`,
+          description: `18,980-day return of the Tzolk'in + Haab' combination from ${currentSnapshot.dateVal}.`,
           uid: `round-${currentSnapshot.nextRoundDate}@maya-laser`
         });
       });
