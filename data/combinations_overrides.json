@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "overrides": {
+    "4-Ajaw": {
+      "label": "4 Ajaw",
+      "category": "chronologie / milník",
+      "note": "Významný bod v klasických nápisech a korelačních debatách (včetně přelomů epoch v Dlouhém počtu)."
+    },
+    "1-Imix'": {
+      "label": "1 Imix'",
+      "category": "struktura cyklu",
+      "note": "Počáteční souřadnice 260denního Tzolk'inu v běžném řazení."
+    }
+  }
+}
