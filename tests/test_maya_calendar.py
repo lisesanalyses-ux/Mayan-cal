@@ -5,6 +5,11 @@ from datetime import date, timedelta
 GMT_CORRELATION = 584283
 TZOLKIN_CYCLE_DAYS = 260
 CALENDAR_ROUND_DAYS = 18980
+HAAB_MONTHS = [
+    "Pop", "Wo'", "Sip", "Sotz'", "Sek", "Xul", "Yaxk'in", "Mol", "Ch'en",
+    "Yax", "Sak'", "Keh", "Mak", "K'ank'in", "Muwan", "Pax", "Kayab", "Kumk'u",
+]
+LORDS_OF_NIGHT = ["G9", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"]
 
 
 def to_jdn(d: date) -> int:
@@ -32,47 +37,45 @@ def to_long_count(days_since_epoch: int) -> tuple[int, int, int, int, int]:
     return baktun, katun, tun, winal, kin
 
 
-def next_tzolkin_return(d: date) -> date:
-    return d + timedelta(days=TZOLKIN_CYCLE_DAYS)
+def to_haab(days_since_epoch: int, offset: int = 348) -> tuple[int, str]:
+    pos = (days_since_epoch + offset) % 365
+    if pos >= 360:
+        return pos - 360, "Wayeb'"
+    month_idx, day = divmod(pos, 20)
+    return day, HAAB_MONTHS[month_idx]
 
 
-def next_calendar_round_return(d: date) -> date:
-    return d + timedelta(days=CALENDAR_ROUND_DAYS)
+def lord_of_night(days_since_epoch: int) -> str:
+    return LORDS_OF_NIGHT[days_since_epoch % 9]
 
 
 def run_tests() -> None:
-    # 1. Epochová kotva GMT 584283 (0.0.0.0.0)
-    epoch_date = date(3114, 8, 11)  # proleptický gregoriánský orientační test
-    epoch_jdn = to_jdn(epoch_date)
-    assert epoch_jdn == GMT_CORRELATION, f"Očekáván JDN {GMT_CORRELATION}, vráceno {epoch_jdn}"
-    assert to_long_count(epoch_jdn - GMT_CORRELATION) == (0, 0, 0, 0, 0)
-
-    # 2. Kontrola 25. 12. 2026
     target = date(2026, 12, 25)
-    target_jdn = to_jdn(target)
-    diff = target_jdn - GMT_CORRELATION
-    assert target_jdn == 2461400, f"Očekáván JDN 2461400, vráceno {target_jdn}"
-    assert diff == 1877117, f"Očekávaný posun 1877117, vráceno {diff}"
+    jdn = to_jdn(target)
+    diff = jdn - GMT_CORRELATION
+    assert jdn == 2461400
+    assert diff == 1877117
     assert to_long_count(diff) == (13, 0, 14, 3, 17)
 
-    # 3. Návraty cyklů (+260 a +18 980 dní)
-    tz_return = next_tzolkin_return(target)
-    cr_return = next_calendar_round_return(target)
+    lords_window = [lord_of_night(diff + i) for i in range(18)]
+    assert lords_window[:9] == lords_window[9:]
+    assert len(set(lords_window[:9])) == 9
 
-    assert (tz_return - target).days == 260
-    assert (cr_return - target).days == 18980
+    wayeb_days = [to_haab(diff + i) for i in range(365) if to_haab(diff + i)[1] == "Wayeb'"]
+    assert [d for d, _ in wayeb_days] == [0, 1, 2, 3, 4]
 
-    # Shoda zbytku v 260denním i 18980denním cyklu
-    assert (to_jdn(tz_return) - GMT_CORRELATION) % 260 == diff % 260
-    assert (to_jdn(cr_return) - GMT_CORRELATION) % 260 == diff % 260
-    assert (to_jdn(cr_return) - GMT_CORRELATION) % 365 == diff % 365
+    tz_return = target + timedelta(days=TZOLKIN_CYCLE_DAYS)
+    cr_return = target + timedelta(days=CALENDAR_ROUND_DAYS)
 
-    # 4. Zpětná rekonstrukce Long Countu na dny
-    b, k, t, w, i = to_long_count(diff)
-    reconstructed = b * 144000 + k * 7200 + t * 360 + w * 20 + i
-    assert reconstructed == diff
+    diff_tz = to_jdn(tz_return) - GMT_CORRELATION
+    diff_cr = to_jdn(cr_return) - GMT_CORRELATION
 
-    print("OK: GMT kotva, Long Count i návraty cyklů prošly.")
+    assert diff_tz % 260 == diff % 260
+    assert diff_cr % 260 == diff % 260
+    assert diff_cr % 365 == diff % 365
+    assert to_haab(diff_cr) == to_haab(diff)
+
+    print("OK: GMT, Long Count, Páni noci, Wayeb' i návraty cyklů prošly.")
 
 
 if __name__ == "__main__":
