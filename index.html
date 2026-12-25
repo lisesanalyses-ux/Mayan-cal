@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayský kalendář — Index &amp; Průvodce</title>
+  <title>Mayský kalendář — Kompletní průvodce</title>
   <style>
     :root {
       --bg: #0f1318;
@@ -45,23 +45,23 @@
     button { cursor: pointer; }
     button:hover { border-color: var(--accent); }
     main {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 1.5rem auto;
       padding: 0 1.5rem 3rem;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 1.25rem;
     }
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       main { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.1rem 1.25rem;
+      padding: 1.15rem 1.3rem;
     }
-    .card h2 { margin: 0 0 0.75rem; font-size: 1rem; color: var(--accent); }
+    .card h2 { margin: 0 0 0.8rem; font-size: 1rem; color: var(--accent); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .badge {
       display: inline-block;
@@ -72,17 +72,50 @@
       border: 1px solid var(--border);
       color: var(--muted);
     }
-    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.85rem; }
     .note {
-      margin-top: 0.75rem;
+      margin-top: 0.8rem;
       padding: 0.75rem;
       border-left: 3px solid var(--accent);
       background: var(--panel-2);
       border-radius: 4px;
       font-size: 0.9rem;
     }
+    .glyph-header {
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .glyph-box {
+      width: 58px;
+      height: 58px;
+      flex: 0 0 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .returns-list {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.6rem;
+    }
+    .return-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.8rem;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
     .colophon {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto 2rem;
       padding: 0 1.5rem;
       font-size: 0.85rem;
@@ -92,6 +125,92 @@
   </style>
 </head>
 <body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <g id="glyph-imix" stroke="currentColor" fill="none" stroke-width="2">
+        <path d="M10 34 C10 16, 38 16, 38 34" />
+        <circle cx="24" cy="18" r="4" fill="currentColor" />
+      </g>
+      <g id="glyph-ik" stroke="currentColor" fill="none" stroke-width="2">
+        <path d="M12 16 H36 V32 H12 Z" />
+        <path d="M18 24 H30 M24 16 V32" />
+      </g>
+      <g id="glyph-akbal" stroke="currentColor" fill="none" stroke-width="2">
+        <circle cx="24" cy="24" r="15" />
+        <path d="M14 24 H34" />
+      </g>
+      <g id="glyph-kan" stroke="currentColor" fill="none" stroke-width="2">
+        <ellipse cx="24" cy="24" rx="11" ry="16" />
+        <circle cx="24" cy="24" r="3" fill="currentColor" />
+      </g>
+      <g id="glyph-chikchan" stroke="currentColor" fill="none" stroke-width="2">
+        <path d="M10 30 Q17 12 24 24 T38 18" />
+      </g>
+      <g id="glyph-kimi" stroke="currentColor" fill="none" stroke-width="2">
+        <circle cx="24" cy="22" r="11" />
+        <path d="M17 36 H31" />
+      </g>
+      <g id="glyph-manik" stroke="currentColor" fill="none" stroke-width="2">
+        <path d="M24 9 V39 M14 19 L24 9 L34 19" />
+      </g>
+      <g id="glyph-lamat" stroke="currentColor" fill="none" stroke-width="2">
+        <circle cx="24" cy="24" r="5" fill="currentColor" />
+        <circle cx="14" cy="14" r="2.5" fill="currentColor" />
+        <circle cx="34" cy="14" r="2.5" fill="currentColor" />
+        <circle cx="14" cy="34" r="2.5" fill="currentColor" />
+        <circle cx="34" cy="34" r="2.5" fill="currentColor" />
+      </g>
+      <g id="glyph-muluk" stroke="currentColor" fill="none" stroke-width="2">
+        <path d="M16 12 Q24 24 16 36 M32 12 Q24 24 32 36" />
+      </g>
+      <g id="glyph-ok" stroke="currentColor" fill="none" stroke-width="2">
+        <rect x="13" y="13" width="22" height="22" rx="4" />
+        <path d="M13 24 H35" />
+      </g>
+      <g id="glyph-chuwen" stroke="currentColor" fill="none" stroke-width="2">
+        <circle cx="24" cy="24" r="14" stroke-dasharray="5 4" />
+        <circle cx="24" cy="24" r="5" />
+      </g>
+      <g id="glyph-eb" stroke="currentColor" fill="none" stroke-width="2">
+        <path d="M12 34 L24 12 L36 34 Z" />
+      </g>
+      <g id="glyph-ben" stroke="currentColor" fill="none" stroke-width="2">
+        <path d="M16 10 V38 M24 10 V38 M32 10 V38" />
+      </g>
+      <g id="glyph-ix" stroke="currentColor" fill="none" stroke-width="2">
+        <path d="M12 14 L36 34 M36 14 L12 34" />
+      </g>
+      <g id="glyph-men" stroke="currentColor" fill="none" stroke-width="2">
+        <circle cx="24" cy="24" r="15" />
+        <path d="M12 24 L24 12 L36 24 L24 36 Z" />
+      </g>
+      <g id="glyph-kib" stroke="currentColor" fill="none" stroke-width="2">
+        <circle cx="24" cy="24" r="14" />
+        <circle cx="24" cy="24" r="4" fill="currentColor" />
+      </g>
+      <g id="glyph-kaban" stroke="currentColor" fill="none" stroke-width="2">
+        <circle cx="24" cy="24" r="16" />
+        <path d="M11 24 C17 14, 31 34, 37 24" />
+        <circle cx="24" cy="24" r="3" fill="currentColor" />
+      </g>
+      <g id="glyph-etznab" stroke="currentColor" fill="none" stroke-width="2">
+        <polygon points="24,8 37,24 24,40 11,24" />
+        <path d="M24 8 V40" />
+      </g>
+      <g id="glyph-kawak" stroke="currentColor" fill="none" stroke-width="2">
+        <path d="M10 20 Q18 10 24 20 T38 20" />
+        <path d="M10 32 Q18 22 24 32 T38 32" />
+      </g>
+      <g id="glyph-ajaw" stroke="currentColor" fill="none" stroke-width="2">
+        <rect x="10" y="10" width="28" height="28" rx="6" />
+        <circle cx="24" cy="24" r="8" />
+      </g>
+      <g id="glyph-default" stroke="currentColor" fill="none" stroke-width="2">
+        <polygon points="24,6 42,24 24,42 6,24" />
+      </g>
+    </defs>
+  </svg>
+
   <header>
     <div>
       <h1>Mayský kalendář — Přehled &amp; Průvodce</h1>
@@ -110,6 +229,7 @@
         </select>
       </label>
       <button id="todayBtn" type="button">Dnes</button>
+      <button id="exportDayBtn" type="button">Export dne (.ics)</button>
     </div>
   </header>
 
@@ -125,12 +245,39 @@
         <div><span class="badge">Cyklus 18 980 dní</span><div id="roundOut">—</div></div>
       </div>
       <div id="mathSteps" class="note"></div>
+
+      <h2 style="margin-top:1.15rem;">Návraty cyklů &amp; připomínky</h2>
+      <div class="returns-list">
+        <div class="return-row">
+          <div>
+            <span class="badge">Tzolk'in +260 dní</span>
+            <div id="nextTzolkinOut">—</div>
+          </div>
+          <button id="exportTzolkinBtn" type="button">Export .ics</button>
+        </div>
+        <div class="return-row">
+          <div>
+            <span class="badge">Kalendářový kruh +18 980 dní</span>
+            <div id="nextRoundOut">—</div>
+          </div>
+          <button id="exportRoundBtn" type="button">Export .ics</button>
+        </div>
+      </div>
     </section>
 
     <section class="card">
       <h2>Průvodce kombinací (tradice &amp; kontext)</h2>
-      <div id="comboTitle" style="font-size: 1.2rem; font-weight: 600;">—</div>
-      <div id="comboDomain" class="status"></div>
+      <div class="glyph-header">
+        <div class="glyph-box">
+          <svg width="44" height="44">
+            <use id="glyphUse" href="#glyph-default" />
+          </svg>
+        </div>
+        <div>
+          <div id="comboTitle" style="font-size: 1.15rem; font-weight: 600;">—</div>
+          <div id="comboDomain" class="status" style="margin:0;"></div>
+        </div>
+      </div>
       <p id="toneText"></p>
       <p id="signText"></p>
       <div id="overrideBox" class="note" style="display:none;"></div>
@@ -144,13 +291,13 @@
 
   <script>
     const GMT_CORRELATION = 584283;
+    const TZOLKIN_CYCLE_DAYS = 260;
+    const CALENDAR_ROUND_DAYS = 18980;
     const HAAB_MONTHS = [
       "Pop", "Wo'", "Sip", "Sotz'", "Sek", "Xul", "Yaxk'in", "Mol", "Ch'en",
       "Yax", "Sak'", "Keh", "Mak", "K'ank'in", "Muwan", "Pax", "Kayab", "Kumk'u"
     ];
-    const LORDS_OF_NIGHT = [
-      "G9", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"
-    ];
+    const LORDS_OF_NIGHT = ["G9", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"];
 
     const FALLBACK_TONES = Array.from({ length: 13 }, (_, i) => ({
       id: i + 1,
@@ -175,6 +322,12 @@
       epistemicNote: "Oddělujte matematický výpočet (GMT) od tradičních a archetypálních výkladů."
     };
 
+    let currentSnapshot = null;
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
     function toJDN(dateStr) {
       const [y, m, d] = dateStr.split("-").map(Number);
       const a = Math.floor((14 - m) / 12);
@@ -191,8 +344,10 @@
       );
     }
 
-    function mod(n, m) {
-      return ((n % m) + m) % m;
+    function addDaysIso(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+      return dt.toISOString().slice(0, 10);
     }
 
     function toLongCount(daysSinceEpoch) {
@@ -206,12 +361,37 @@
     }
 
     function toHaab(daysSinceEpoch) {
-      // Referenční ukotvení 0 Pop pro epochu (zjednodušená orientace)
       const pos = mod(daysSinceEpoch + 348, 365);
       if (pos >= 360) return `${pos - 360} Wayeb'`;
       const month = HAAB_MONTHS[Math.floor(pos / 20)];
       const day = pos % 20;
       return `${day} ${month}`;
+    }
+
+    function downloadIcs({ dateStr, title, description, uid }) {
+      const compact = dateStr.replaceAll("-", "");
+      const safeDesc = description.replace(/\r?\n/g, "\\n");
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Maya Calendar Guide//CS",
+        "BEGIN:VEVENT",
+        `UID:${uid}`,
+        `DTSTAMP:${compact}T000000Z`,
+        `DTSTART;VALUE=DATE:${compact}`,
+        `SUMMARY:${title}`,
+        `DESCRIPTION:${safeDesc}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `maya-${dateStr}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
     }
 
     async function loadData() {
@@ -247,35 +427,51 @@
       const jdn = toJDN(dateVal);
       const diff = jdn - GMT_CORRELATION;
 
-      const toneIdx = mod(diff + 3, 13); // 0..12 -> tón 1..13
-      const signIdx = mod(diff + 19, 20); // 0..19
+      const toneIdx = mod(diff + 3, 13);
+      const signIdx = mod(diff + 19, 20);
       const lordIdx = mod(diff, 9);
-      const roundDay = mod(diff, 18980) + 1;
+      const roundDay = mod(diff, CALENDAR_ROUND_DAYS) + 1;
 
       const tone = dataStore.tones[toneIdx] || FALLBACK_TONES[toneIdx];
       const sign = dataStore.signs[signIdx] || FALLBACK_SIGNS[signIdx];
+      const longCount = toLongCount(diff);
+      const haab = toHaab(diff);
+      const lord = LORDS_OF_NIGHT[lordIdx];
 
-      const toneName = naming === "kiche" ? tone.kiche : tone.yucatec;
-      const signName = naming === "kiche" ? sign.kiche : sign.yucatec;
+      const displayLabel = naming === "kiche"
+        ? `${tone.kiche} ${sign.kiche}`
+        : `${tone.id} ${sign.yucatec}`;
+      const subLabel = naming === "kiche"
+        ? `${tone.id} ${sign.kiche} · yuc. ${tone.id} ${sign.yucatec}`
+        : `K'iche': ${tone.kiche} ${sign.kiche}`;
+
+      const nextTzolkinDate = addDaysIso(dateVal, TZOLKIN_CYCLE_DAYS);
+      const nextRoundDate = addDaysIso(dateVal, CALENDAR_ROUND_DAYS);
 
       document.getElementById("jdnOut").textContent = String(jdn);
-      document.getElementById("lcOut").textContent = toLongCount(diff);
-      document.getElementById("tzolkinOut").textContent = `${tone.id} ${signName}`;
-      document.getElementById("haabOut").textContent = toHaab(diff);
-      document.getElementById("lordOut").textContent = LORDS_OF_NIGHT[lordIdx];
-      document.getElementById("roundOut").textContent = `${roundDay} / 18980`;
+      document.getElementById("lcOut").textContent = longCount;
+      document.getElementById("tzolkinOut").textContent = displayLabel;
+      document.getElementById("haabOut").textContent = haab;
+      document.getElementById("lordOut").textContent = lord;
+      document.getElementById("roundOut").textContent = `${roundDay} / ${CALENDAR_ROUND_DAYS}`;
+
+      document.getElementById("nextTzolkinOut").textContent = nextTzolkinDate;
+      document.getElementById("nextRoundOut").textContent = nextRoundDate;
 
       document.getElementById("mathSteps").innerHTML =
-        `Rozdíl od epochy GMT (<code>584283</code>): <strong>${diff}</strong> dní · ` +
+        `Rozdíl od epochy GMT (<code>${GMT_CORRELATION}</code>): <strong>${diff}</strong> dní · ` +
         `tón = <code>((diff + 3) mod 13) + 1 = ${tone.id}</code> · ` +
         `znamení = <code>(diff + 19) mod 20 = ${signIdx}</code>`;
 
-      document.getElementById("comboTitle").textContent = `${tone.id} ${signName} (${toneName})`;
-      document.getElementById("comboDomain").textContent = `Oblast: ${sign.domain} · Glyf ID: ${sign.svg_glyph_id}`;
+      const glyphId = document.getElementById(sign.svg_glyph_id) ? sign.svg_glyph_id : "glyph-default";
+      document.getElementById("glyphUse").setAttribute("href", `#${glyphId}`);
+
+      document.getElementById("comboTitle").textContent = displayLabel;
+      document.getElementById("comboDomain").textContent = `${subLabel} · Oblast: ${sign.domain}`;
       document.getElementById("toneText").textContent =
-        `Tón ${tone.id} (${tone.keywords.join(", ")}): ${tone.summary}`;
+        `Tón ${tone.id} (${tone.keywords.join(", ") || "bez klíčových slov"}): ${tone.summary}`;
       document.getElementById("signText").textContent =
-        `Znamení: yucatécky ${sign.yucatec} / K'iche' ${sign.kiche}.`;
+        `Znamení: yucatécky ${sign.yucatec} / K'iche' ${sign.kiche} (glyf: ${glyphId}).`;
 
       const overrideKey = `${tone.id}-${sign.yucatec}`;
       const override = dataStore.overrides[overrideKey];
@@ -288,18 +484,57 @@
       }
 
       document.getElementById("epistemicBox").textContent = dataStore.epistemicNote;
+
+      currentSnapshot = {
+        dateVal,
+        displayLabel,
+        longCount,
+        haab,
+        lord,
+        nextTzolkinDate,
+        nextRoundDate
+      };
     }
 
     function setToday() {
       const now = new Date();
-      const iso = now.toISOString().slice(0, 10);
-      document.getElementById("dateInput").value = iso;
+      document.getElementById("dateInput").value = now.toISOString().slice(0, 10);
       render();
     }
 
     document.getElementById("dateInput").addEventListener("change", render);
     document.getElementById("namingSelect").addEventListener("change", render);
     document.getElementById("todayBtn").addEventListener("click", setToday);
+
+    document.getElementById("exportDayBtn").addEventListener("click", () => {
+      if (!currentSnapshot) return;
+      downloadIcs({
+        dateStr: currentSnapshot.dateVal,
+        title: `Mayský den: ${currentSnapshot.displayLabel}`,
+        description: `Long Count: ${currentSnapshot.longCount}\nHaab': ${currentSnapshot.haab}\nPán noci: ${currentSnapshot.lord}`,
+        uid: `day-${currentSnapshot.dateVal}@maya-guide`
+      });
+    });
+
+    document.getElementById("exportTzolkinBtn").addEventListener("click", () => {
+      if (!currentSnapshot) return;
+      downloadIcs({
+        dateStr: currentSnapshot.nextTzolkinDate,
+        title: `Návrat Tzolk'in: ${currentSnapshot.displayLabel}`,
+        description: `260denní návrat dne z ${currentSnapshot.dateVal} (${currentSnapshot.longCount}).`,
+        uid: `tzolkin-${currentSnapshot.nextTzolkinDate}@maya-guide`
+      });
+    });
+
+    document.getElementById("exportRoundBtn").addEventListener("click", () => {
+      if (!currentSnapshot) return;
+      downloadIcs({
+        dateStr: currentSnapshot.nextRoundDate,
+        title: `Návrat Kalendářového kruhu: ${currentSnapshot.displayLabel}`,
+        description: `18 980denní návrat kombinace Tzolk'in + Haab' z ${currentSnapshot.dateVal}.`,
+        uid: `round-${currentSnapshot.nextRoundDate}@maya-guide`
+      });
+    });
 
     (async () => {
       await loadData();
