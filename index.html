@@ -3,89 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayský kalendář — Kompletní průvodce</title>
+  <title>Mayský kalendář — Přehled &amp; Vrchní laser</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0f1318;
-      --panel: #171d26;
-      --panel-2: #1f2733;
-      --text: #e8edf2;
-      --muted: #9aa7b8;
-      --accent: #e0a94d;
-      --border: #2c3747;
-    }
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
-    header {
-      padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid var(--border);
-      background: var(--panel);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-      justify-content: space-between;
+    .ring-anim {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-box: fill-box;
+      transform-origin: center;
     }
-    h1 { margin: 0; font-size: 1.25rem; }
-    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-    input, select, button {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 0.45rem 0.7rem;
-      font-size: 0.9rem;
+    .ring-anim.scrubbing {
+      transition: none;
     }
-    button { cursor: pointer; }
-    button:hover { border-color: var(--accent); }
-    main {
-      max-width: 1160px;
-      margin: 1.5rem auto;
-      padding: 0 1.5rem 3rem;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.25rem;
+    @keyframes laserPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
     }
-    @media (max-width: 900px) {
-      main { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.15rem 1.3rem;
-    }
-    .card h2 { margin: 0 0 0.8rem; font-size: 1rem; color: var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.85rem; }
-    .note {
-      margin-top: 0.8rem;
-      padding: 0.75rem;
-      border-left: 3px solid var(--accent);
-      background: var(--panel-2);
-      border-radius: 4px;
-      font-size: 0.9rem;
-    }
-    .glyph-header {
-      display: flex;
-      gap: 0.9rem;
-      align-items: center;
-      margin-bottom: 0.5rem;
+    .laser-beam {
+      animation: laserPulse 2.4s ease-in-out infinite;
     }
     .glyph-box {
       width: 58px;
@@ -93,39 +33,16 @@
       flex: 0 0 58px;
       display: grid;
       place-items: center;
-      border-radius: 10px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      color: var(--accent);
+      border-radius: 12px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #fbbf24;
     }
-    .returns-list {
-      display: grid;
-      gap: 0.65rem;
-      margin-top: 0.6rem;
-    }
-    .return-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.65rem 0.8rem;
-      border-radius: 8px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-    }
-    .colophon {
-      max-width: 1160px;
-      margin: 0 auto 2rem;
-      padding: 0 1.5rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    code { color: var(--accent); }
   </style>
 </head>
-<body>
-  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Inline SVG knihovna glyfů (zachováno z předchozí verze) -->
+  <svg aria-hidden="true" class="hidden">
     <defs>
       <g id="glyph-imix" stroke="currentColor" fill="none" stroke-width="2">
         <path d="M10 34 C10 16, 38 16, 38 34" />
@@ -211,86 +128,339 @@
     </defs>
   </svg>
 
-  <header>
-    <div>
-      <h1>Mayský kalendář — Přehled &amp; Průvodce</h1>
-      <div id="status" class="status">Načítám datovou vrstvu…</div>
-    </div>
-    <div class="controls">
-      <label>
-        Datum (GMT 584283):
-        <input id="dateInput" type="date" />
-      </label>
-      <label>
-        Názvosloví:
-        <select id="namingSelect">
-          <option value="yucatec">Yucatécké</option>
-          <option value="kiche">K'iche' (Cholq'ij)</option>
-        </select>
-      </label>
-      <button id="todayBtn" type="button">Dnes</button>
-      <button id="exportDayBtn" type="button">Export dne (.ics)</button>
-    </div>
-  </header>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-6">
+    <!-- Horní lišta -->
+    <header class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              GMT 584283
+            </span>
+            <span id="dataStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+              Načítám data…
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            Mayský kalendář — Přehled &amp; Vrchní laser
+          </h1>
+        </div>
 
-  <main>
-    <section class="card">
-      <h2>Chronologie &amp; matematika</h2>
-      <div class="grid-2">
-        <div><span class="badge">JDN (GMT 584283)</span><div id="jdnOut">—</div></div>
-        <div><span class="badge">Long Count</span><div id="lcOut">—</div></div>
-        <div><span class="badge">Tzolk'in</span><div id="tzolkinOut">—</div></div>
-        <div><span class="badge">Haab'</span><div id="haabOut">—</div></div>
-        <div><span class="badge">Pán noci</span><div id="lordOut">—</div></div>
-        <div><span class="badge">Cyklus 18 980 dní</span><div id="roundOut">—</div></div>
+        <!-- Přepínač režimů -->
+        <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 self-start lg:self-auto" role="tablist">
+          <button
+            id="modeOverviewBtn"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="px-4 py-2 rounded-lg text-sm font-medium bg-amber-500 text-slate-950 transition cursor-pointer"
+          >
+            Přehled &amp; Průvodce
+          </button>
+          <button
+            id="modeLaserBtn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-2"
+          >
+            <span class="w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_8px_#f43f5e]"></span>
+            Vrchní laser
+          </button>
+        </div>
       </div>
-      <div id="mathSteps" class="note"></div>
 
-      <h2 style="margin-top:1.15rem;">Návraty cyklů &amp; připomínky</h2>
-      <div class="returns-list">
-        <div class="return-row">
-          <div>
-            <span class="badge">Tzolk'in +260 dní</span>
-            <div id="nextTzolkinOut">—</div>
-          </div>
-          <button id="exportTzolkinBtn" type="button">Export .ics</button>
+      <!-- Společné ovládání data, názvosloví a exportu -->
+      <div class="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-800/80">
+        <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
+          <span>Datum:</span>
+          <input
+            id="dateInput"
+            type="date"
+            class="bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm text-slate-100"
+          />
+        </label>
+        <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
+          <span>Názvosloví:</span>
+          <select
+            id="namingSelect"
+            class="bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm text-slate-100"
+          >
+            <option value="yucatec">Yucatécké</option>
+            <option value="kiche">K'iche' (Cholq'ij)</option>
+          </select>
+        </label>
+        <button
+          id="todayBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition cursor-pointer"
+        >
+          Dnes
+        </button>
+        <button
+          id="exportDayBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition cursor-pointer"
+        >
+          Export dne (.ics)
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- REŽIM 1: PŘEHLED & PRŮVODCE                                           -->
+    <!-- ===================================================================== -->
+    <section id="overviewView" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 bg-slate-900/85 border border-slate-800 rounded-2xl p-5 space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-amber-300">Chronologie &amp; matematika</h2>
+          <span id="jdnBadge" class="text-xs text-slate-400">JDN: —</span>
         </div>
-        <div class="return-row">
-          <div>
-            <span class="badge">Kalendářový kruh +18 980 dní</span>
-            <div id="nextRoundOut">—</div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400">Long Count</div>
+            <div id="lcOut" class="text-xl font-bold text-white mt-0.5">—</div>
           </div>
-          <button id="exportRoundBtn" type="button">Export .ics</button>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400">Tzolk'in (260)</div>
+            <div id="tzolkinOut" class="text-xl font-bold text-amber-300 mt-0.5">—</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400">Haab' (365)</div>
+            <div id="haabOut" class="text-xl font-bold text-emerald-300 mt-0.5">—</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+            <div class="text-xs text-slate-400">Pán noci (G1–G9)</div>
+            <div id="lordOut" class="text-xl font-bold text-purple-300 mt-0.5">—</div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 sm:col-span-2">
+            <div class="text-xs text-slate-400">Kalendářový kruh (18 980 dní)</div>
+            <div id="roundOut" class="text-xl font-bold text-sky-300 mt-0.5">—</div>
+          </div>
         </div>
+
+        <div id="mathSteps" class="rounded-xl bg-slate-950/70 border-l-4 border-amber-400 p-3.5 text-xs sm:text-sm text-slate-300"></div>
+
+        <div class="space-y-2.5 pt-2 border-t border-slate-800">
+          <h3 class="text-sm font-semibold text-white">Návraty cyklů &amp; připomínky</h3>
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+            <div>
+              <div class="text-xs text-slate-400">Tzolk'in návrat (+260 dní)</div>
+              <div id="nextTzolkinOut" class="text-sm font-semibold text-amber-200">—</div>
+            </div>
+            <button id="exportTzolkinBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">
+              Export .ics
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
+            <div>
+              <div class="text-xs text-slate-400">Kalendářový kruh (+18 980 dní)</div>
+              <div id="nextRoundOut" class="text-sm font-semibold text-sky-200">—</div>
+            </div>
+            <button id="exportRoundBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">
+              Export .ics
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-slate-900/85 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-4">
+          <h2 class="text-base font-semibold text-amber-300">Průvodce kombinací (tradice &amp; kontext)</h2>
+          <div class="flex items-center gap-3.5">
+            <div class="glyph-box">
+              <svg width="44" height="44">
+                <use id="glyphUse" href="#glyph-default" />
+              </svg>
+            </div>
+            <div>
+              <div id="comboTitle" class="text-xl font-bold text-white">—</div>
+              <div id="comboDomain" class="text-xs text-slate-400">—</div>
+            </div>
+          </div>
+          <p id="toneText" class="text-sm text-slate-200 leading-relaxed"></p>
+          <p id="signText" class="text-sm text-slate-300 leading-relaxed"></p>
+          <div id="overrideBox" class="hidden rounded-xl bg-amber-500/10 border border-amber-500/30 p-3.5 text-xs sm:text-sm text-amber-100"></div>
+        </div>
+        <div id="epistemicBox" class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs text-slate-400"></div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Průvodce kombinací (tradice &amp; kontext)</h2>
-      <div class="glyph-header">
-        <div class="glyph-box">
-          <svg width="44" height="44">
-            <use id="glyphUse" href="#glyph-default" />
+    <!-- ===================================================================== -->
+    <!-- REŽIM 2: VRCHNÍ LASER (SOUSTŘEDĚNÁ SOUKOLÍ + PRAVIDLA REAKCE)         -->
+    <!-- ===================================================================== -->
+    <section id="laserView" class="hidden grid-cols-1 xl:grid-cols-12 gap-6">
+      <!-- Levá/hlavní část: Vrchní laserové soukolí + lišta kroků -->
+      <div class="xl:col-span-8 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+              Vrchní laser — Soustředěné kruhy cyklů
+            </h2>
+            <p class="text-xs text-slate-400">
+              Laserový paprsek míří na 0° (nahoru). Každý prstenec se natáčí podle svého modulu a aktuální fáze.
+            </p>
+          </div>
+          <div id="laserCoordsPill" class="px-3 py-1.5 rounded-xl bg-rose-950/50 border border-rose-500/40 text-xs font-mono text-rose-200">
+            0° LASER LOCK
+          </div>
+        </div>
+
+        <!-- SVG Vrchní laser -->
+        <div class="relative rounded-2xl bg-[#04070d] border border-slate-800 overflow-hidden p-2">
+          <svg id="laserSvg" viewBox="0 0 640 640" class="w-full max-w-[620px] h-auto mx-auto block select-none" role="img" aria-label="Vrchní laserové soukolí mayského kalendáře">
+            <defs>
+              <radialGradient id="laserGlow" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.14" />
+                <stop offset="55%" stop-color="#0f172a" stop-opacity="0.05" />
+                <stop offset="100%" stop-color="#020617" stop-opacity="0.95" />
+              </radialGradient>
+              <linearGradient id="beamGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.15" />
+                <stop offset="70%" stop-color="#f43f5e" stop-opacity="0.75" />
+                <stop offset="100%" stop-color="#ffe4e6" stop-opacity="1" />
+              </linearGradient>
+            </defs>
+
+            <rect width="640" height="640" fill="url(#laserGlow)" />
+
+            <!-- Úhlové značky (každých 30°) -->
+            <g id="angleTicksGroup"></g>
+
+            <!-- Prstenec 5 (nejvnější): Kalendářový kruh 18980 -->
+            <g id="ringRound" class="ring-anim">
+              <circle cx="320" cy="320" r="286" fill="none" stroke="#38bdf8" stroke-width="18" stroke-opacity="0.22" />
+              <circle cx="320" cy="320" r="295" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 8" />
+              <g id="ticksRound"></g>
+            </g>
+
+            <!-- Prstenec 4: Haab' 365 -->
+            <g id="ringHaab" class="ring-anim">
+              <circle cx="320" cy="320" r="244" fill="none" stroke="#10b981" stroke-width="20" stroke-opacity="0.24" />
+              <circle cx="320" cy="320" r="254" fill="none" stroke="#34d399" stroke-width="1.5" />
+              <g id="ticksHaab"></g>
+            </g>
+
+            <!-- Prstenec 3: Znamení 20 -->
+            <g id="ringSign" class="ring-anim">
+              <circle cx="320" cy="320" r="198" fill="none" stroke="#f59e0b" stroke-width="24" stroke-opacity="0.25" />
+              <circle cx="320" cy="320" r="210" fill="none" stroke="#fbbf24" stroke-width="1.5" />
+              <g id="ticksSign"></g>
+            </g>
+
+            <!-- Prstenec 2: Tóny 13 -->
+            <g id="ringTone" class="ring-anim">
+              <circle cx="320" cy="320" r="150" fill="none" stroke="#fb923c" stroke-width="22" stroke-opacity="0.28" />
+              <circle cx="320" cy="320" r="161" fill="none" stroke="#fdba74" stroke-width="1.5" />
+              <g id="ticksTone"></g>
+            </g>
+
+            <!-- Prstenec 1 (vnitřní): Páni noci 9 -->
+            <g id="ringLord" class="ring-anim">
+              <circle cx="320" cy="320" r="104" fill="none" stroke="#c084fc" stroke-width="20" stroke-opacity="0.28" />
+              <circle cx="320" cy="320" r="114" fill="none" stroke="#d8b4fe" stroke-width="1.5" />
+              <g id="ticksLord"></g>
+            </g>
+
+            <!-- Středový zaměřovací kotouč -->
+            <circle cx="320" cy="320" r="64" fill="#090d16" stroke="#f43f5e" stroke-width="2" />
+            <circle cx="320" cy="320" r="4" fill="#fb7185" />
+            <text id="laserCenterLc" x="320" y="313" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">—</text>
+            <text id="laserCenterCombo" x="320" y="335" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="600">—</text>
+
+            <!-- Vrchní laserový paprsek (0° / 12 hodin) -->
+            <g class="laser-beam">
+              <line x1="320" y1="10" x2="320" y2="256" stroke="url(#beamGrad)" stroke-width="3" />
+              <polygon points="320,14 312,30 328,30" fill="#fb7185" />
+              <rect x="274" y="2" width="92" height="18" rx="6" fill="#4c0519" stroke="#fb7185" stroke-width="1" />
+              <text x="320" y="14" text-anchor="middle" fill="#ffe4e6" font-size="9.5" font-weight="700">LASER 0°</text>
+            </g>
           </svg>
         </div>
-        <div>
-          <div id="comboTitle" style="font-size: 1.15rem; font-weight: 600;">—</div>
-          <div id="comboDomain" class="status" style="margin:0;"></div>
+
+        <!-- Krokování, přehrávání a scrubbing -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button data-step="-18980" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">-18980</button>
+              <button data-step="-260" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">-260</button>
+              <button data-step="-20" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">-20</button>
+              <button data-step="-13" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">-13</button>
+              <button data-step="-1" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">-1 d</button>
+              <button id="playBtn" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">▶ Přehrát</button>
+              <button data-step="1" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">+1 d</button>
+              <button data-step="13" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">+13</button>
+              <button data-step="20" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">+20</button>
+              <button data-step="260" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">+260</button>
+              <button data-step="18980" type="button" class="step-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 cursor-pointer">+18980</button>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-slate-400">
+              <span>Rychlost:</span>
+              <select id="playSpeedSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-slate-200">
+                <option value="1">1 d/s</option>
+                <option value="9" selected>9 d/s</option>
+                <option value="20">20 d/s</option>
+                <option value="65">65 d/s</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>Scrubbing posun od aktuálního data (dny): <strong id="scrubDeltaLabel" class="text-rose-300">0</strong></span>
+              <button id="resetScrubBtn" type="button" class="text-amber-300 hover:underline cursor-pointer">Vynulovat posun</button>
+            </div>
+            <input id="scrubSlider" type="range" min="-520" max="520" value="0" class="w-full accent-rose-500 cursor-pointer" />
+          </div>
         </div>
       </div>
-      <p id="toneText"></p>
-      <p id="signText"></p>
-      <div id="overrideBox" class="note" style="display:none;"></div>
-      <div id="epistemicBox" class="status" style="margin-top: 0.75rem;"></div>
-    </section>
-  </main>
 
-  <footer class="colophon">
-    Texty a vizuální prvky vznikly ve spolupráci s Gemini AI.
-  </footer>
+      <!-- Pravý panel: Pravidla reakce kruhů + Parametry -->
+      <aside class="xl:col-span-4 space-y-5">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <h2 class="text-base font-bold text-rose-300">Pravidla reakce kruhů</h2>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Každý prstenec je vázán na rozdíl <code class="text-amber-300">Δ = JDN − korelace</code>. Při kroku <code class="text-amber-300">+k</code> se úhel otočí o <code class="text-amber-300">−(360° / N) · k</code>, aby hodnota pod laserem 0° odpovídala modulu.
+          </p>
+
+          <div id="rulesList" class="space-y-2.5 text-xs"></div>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3.5">
+          <h3 class="text-sm font-bold text-amber-300">Parametry kalibrace kruhů</h3>
+          <label class="block text-xs text-slate-300 space-y-1">
+            <span>Korelace (epochový JDN):</span>
+            <select id="correlationSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100">
+              <option value="584283" selected>GMT 584283 (standard)</option>
+              <option value="584285">GMT alt 584285 (+2 dny)</option>
+              <option value="489384">Spinden 489384 (historické srovnání)</option>
+            </select>
+          </label>
+          <label class="block text-xs text-slate-300 space-y-1">
+            <span>Posun Haab' v roce (dny, výchozí 348):</span>
+            <input id="haabOffsetInput" type="number" value="348" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-100" />
+          </label>
+          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs space-y-1">
+            <div class="text-slate-400">Aktuální souřadnice pod laserem:</div>
+            <div id="laserReadout" class="font-mono text-slate-100">—</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Zápatí s povinným kolofonem -->
+    <footer class="border-t border-slate-800 pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Mayský kalendář — GMT 584283, Tzolk'in, Haab', Páni noci &amp; Vrchní laser.</span>
+      <span>Texty a vizuální prvky vznikly ve spolupráci s Gemini AI.</span>
+    </footer>
+  </div>
 
   <script>
-    const GMT_CORRELATION = 584283;
+    // =========================================================================
+    // 1. KONSTANTY & DATOVÁ VRSTVA (./data/*.json + bezpečný fallback)
+    // =========================================================================
     const TZOLKIN_CYCLE_DAYS = 260;
     const CALENDAR_ROUND_DAYS = 18980;
     const HAAB_MONTHS = [
@@ -303,7 +473,7 @@
       id: i + 1,
       yucatec: `Tón ${i + 1}`,
       kiche: `Tón ${i + 1}`,
-      keywords: [],
+      keywords: ["cyklus"],
       summary: "Záložní popis tónu (lokální fallback)."
     }));
 
@@ -311,7 +481,7 @@
       index: i,
       yucatec: `Znamení ${i}`,
       kiche: `Nawal ${i}`,
-      svg_glyph_id: `glyph-${i}`,
+      svg_glyph_id: "glyph-default",
       domain: "studijní přehled"
     }));
 
@@ -322,7 +492,10 @@
       epistemicNote: "Oddělujte matematický výpočet (GMT) od tradičních a archetypálních výkladů."
     };
 
+    let baseDateIso = "";
+    let scrubDeltaDays = 0;
     let currentSnapshot = null;
+    let playTimer = null;
 
     function mod(n, m) {
       return ((n % m) + m) % m;
@@ -344,10 +517,22 @@
       );
     }
 
+    function jdnToIso(jdn) {
+      const a = jdn + 32044;
+      const b = Math.floor((4 * a + 3) / 146097);
+      const c = a - Math.floor((146097 * b) / 4);
+      const d = Math.floor((4 * c + 3) / 1461);
+      const e = c - Math.floor((1461 * d) / 4);
+      const m = Math.floor((5 * e + 2) / 153);
+      const day = e - Math.floor((153 * m + 2) / 5) + 1;
+      const month = m + 3 - 12 * Math.floor(m / 10);
+      const year = 100 * b + d - 4800 + Math.floor(m / 10);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${year}-${pad(month)}-${pad(day)}`;
+    }
+
     function addDaysIso(dateStr, deltaDays) {
-      const [y, m, d] = dateStr.split("-").map(Number);
-      const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
-      return dt.toISOString().slice(0, 10);
+      return jdnToIso(toJDN(dateStr) + deltaDays);
     }
 
     function toLongCount(daysSinceEpoch) {
@@ -360,12 +545,14 @@
       return `${baktun}.${katun}.${tun}.${winal}.${kin}`;
     }
 
-    function toHaab(daysSinceEpoch) {
-      const pos = mod(daysSinceEpoch + 348, 365);
-      if (pos >= 360) return `${pos - 360} Wayeb'`;
+    function toHaabInfo(daysSinceEpoch, haabOffset) {
+      const pos = mod(daysSinceEpoch + haabOffset, 365);
+      if (pos >= 360) {
+        return { pos, label: `${pos - 360} Wayeb'`, isWayeb: true };
+      }
       const month = HAAB_MONTHS[Math.floor(pos / 20)];
       const day = pos % 20;
-      return `${day} ${month}`;
+      return { pos, label: `${day} ${month}`, isWayeb: false };
     }
 
     function downloadIcs({ dateStr, title, description, uid }) {
@@ -374,7 +561,7 @@
       const ics = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Maya Calendar Guide//CS",
+        "PRODID:-//Maya Calendar Laser//CS",
         "BEGIN:VEVENT",
         `UID:${uid}`,
         `DTSTAMP:${compact}T000000Z`,
@@ -395,14 +582,14 @@
     }
 
     async function loadData() {
-      const statusEl = document.getElementById("status");
+      const badge = document.getElementById("dataStatusBadge");
       try {
         const [tRes, sRes, oRes] = await Promise.all([
           fetch("./data/tones.json"),
           fetch("./data/signs.json"),
           fetch("./data/combinations_overrides.json")
         ]);
-        if (!tRes.ok || !sRes.ok) throw new Error("HTTP chyba při načítání JSON.");
+        if (!tRes.ok || !sRes.ok) throw new Error("HTTP error");
         const tonesJson = await tRes.json();
         const signsJson = await sRes.json();
         const overridesJson = oRes.ok ? await oRes.json() : { overrides: {} };
@@ -413,19 +600,138 @@
           overrides: overridesJson.overrides || {},
           epistemicNote: tonesJson.epistemic_note || signsJson.epistemic_note || dataStore.epistemicNote
         };
-        statusEl.textContent = "Načteno z ./data/*.json";
+        badge.textContent = "Data: ./data/*.json";
+        badge.className = "px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
       } catch {
-        statusEl.textContent = "Fallback režim (při otevření přes file:// spusť lokální HTTP server, např. python -m http.server).";
+        badge.textContent = "Data: fallback (lokální)";
+        badge.className = "px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30";
       }
     }
 
-    function render() {
-      const dateVal = document.getElementById("dateInput").value;
-      if (!dateVal) return;
+    // =========================================================================
+    // 2. VRCHNÍ LASER — ÚHLOVÉ ZNAČKY A PRAVIDLA REAKCE
+    // =========================================================================
+    function buildRingTicks(groupId, radius, count, color, majorEvery = 1) {
+      const g = document.getElementById(groupId);
+      if (!g) return;
+      g.innerHTML = "";
+      const cx = 320;
+      const cy = 320;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * 2 * Math.PI - Math.PI / 2;
+        const isMajor = i % majorEvery === 0;
+        const r1 = radius - (isMajor ? 9 : 4);
+        const r2 = radius + (isMajor ? 9 : 4);
+        const x1 = cx + r1 * Math.cos(angle);
+        const y1 = cy + r1 * Math.sin(angle);
+        const x2 = cx + r2 * Math.cos(angle);
+        const y2 = cy + r2 * Math.sin(angle);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x1.toFixed(1));
+        line.setAttribute("y1", y1.toFixed(1));
+        line.setAttribute("x2", x2.toFixed(1));
+        line.setAttribute("y2", y2.toFixed(1));
+        line.setAttribute("stroke", color);
+        line.setAttribute("stroke-width", isMajor ? "2" : "0.8");
+        line.setAttribute("stroke-opacity", isMajor ? "0.9" : "0.35");
+        g.appendChild(line);
+      }
+    }
+
+    function buildAngleTicks() {
+      const g = document.getElementById("angleTicksGroup");
+      if (!g) return;
+      g.innerHTML = "";
+      for (let deg = 0; deg < 360; deg += 30) {
+        const rad = (deg * Math.PI) / 180 - Math.PI / 2;
+        const x1 = 320 + 304 * Math.cos(rad);
+        const y1 = 320 + 304 * Math.sin(rad);
+        const x2 = 320 + 314 * Math.cos(rad);
+        const y2 = 320 + 314 * Math.sin(rad);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x1.toFixed(1));
+        line.setAttribute("y1", y1.toFixed(1));
+        line.setAttribute("x2", x2.toFixed(1));
+        line.setAttribute("y2", y2.toFixed(1));
+        line.setAttribute("stroke", "#64748b");
+        line.setAttribute("stroke-width", "1.2");
+        g.appendChild(line);
+      }
+    }
+
+    function renderLaserRules(meta) {
+      const container = document.getElementById("rulesList");
+      const rows = [
+        {
+          name: "Páni noci",
+          mod: 9,
+          phase: `${meta.lord} (idx ${meta.lordIdx})`,
+          deg: meta.angles.lord,
+          stepDeg: (360 / 9).toFixed(2),
+          color: "text-purple-300 border-purple-500/30"
+        },
+        {
+          name: "Tóny Tzolk'in",
+          mod: 13,
+          phase: `Tón ${meta.tone.id} (${meta.tone.kiche})`,
+          deg: meta.angles.tone,
+          stepDeg: (360 / 13).toFixed(2),
+          color: "text-orange-300 border-orange-500/30"
+        },
+        {
+          name: "Znamení Tzolk'in",
+          mod: 20,
+          phase: `${meta.sign.yucatec} / ${meta.sign.kiche}`,
+          deg: meta.angles.sign,
+          stepDeg: (360 / 20).toFixed(2),
+          color: "text-amber-300 border-amber-500/30"
+        },
+        {
+          name: "Haab' rok",
+          mod: 365,
+          phase: `${meta.haab.label} (${meta.haab.pos}/365)`,
+          deg: meta.angles.haab,
+          stepDeg: (360 / 365).toFixed(3),
+          color: "text-emerald-300 border-emerald-500/30"
+        },
+        {
+          name: "Kalendářový kruh",
+          mod: 18980,
+          phase: `${meta.roundDay} / 18980`,
+          deg: meta.angles.round,
+          stepDeg: (360 / 18980).toFixed(5),
+          color: "text-sky-300 border-sky-500/30"
+        }
+      ];
+
+      container.innerHTML = rows.map((r) => `
+        <div class="rounded-xl bg-slate-950/80 border ${r.color} p-3 space-y-1">
+          <div class="flex items-center justify-between font-semibold">
+            <span class="${r.color.split(" ")[0]}">${r.name}</span>
+            <span class="font-mono text-slate-300">mod ${r.mod}</span>
+          </div>
+          <div class="text-slate-200">Pod laserem: <strong>${r.phase}</strong></div>
+          <div class="flex justify-between text-[11px] text-slate-400 font-mono">
+            <span>Úhel: ${r.deg.toFixed(1)}°</span>
+            <span>Krok/den: −${r.stepDeg}°</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 3. HLAVNÍ RENDER
+    // =========================================================================
+    function renderAll(isScrubbing = false) {
+      if (!baseDateIso) return;
+      const effectiveIso = addDaysIso(baseDateIso, scrubDeltaDays);
+      const correlation = Number(document.getElementById("correlationSelect").value) || 584283;
+      const haabOffset = Number(document.getElementById("haabOffsetInput").value);
+      const safeHaabOffset = Number.isFinite(haabOffset) ? haabOffset : 348;
       const naming = document.getElementById("namingSelect").value;
 
-      const jdn = toJDN(dateVal);
-      const diff = jdn - GMT_CORRELATION;
+      const jdn = toJDN(effectiveIso);
+      const diff = jdn - correlation;
 
       const toneIdx = mod(diff + 3, 13);
       const signIdx = mod(diff + 19, 20);
@@ -435,7 +741,7 @@
       const tone = dataStore.tones[toneIdx] || FALLBACK_TONES[toneIdx];
       const sign = dataStore.signs[signIdx] || FALLBACK_SIGNS[signIdx];
       const longCount = toLongCount(diff);
-      const haab = toHaab(diff);
+      const haab = toHaabInfo(diff, safeHaabOffset);
       const lord = LORDS_OF_NIGHT[lordIdx];
 
       const displayLabel = naming === "kiche"
@@ -445,13 +751,14 @@
         ? `${tone.id} ${sign.kiche} · yuc. ${tone.id} ${sign.yucatec}`
         : `K'iche': ${tone.kiche} ${sign.kiche}`;
 
-      const nextTzolkinDate = addDaysIso(dateVal, TZOLKIN_CYCLE_DAYS);
-      const nextRoundDate = addDaysIso(dateVal, CALENDAR_ROUND_DAYS);
+      const nextTzolkinDate = addDaysIso(effectiveIso, TZOLKIN_CYCLE_DAYS);
+      const nextRoundDate = addDaysIso(effectiveIso, CALENDAR_ROUND_DAYS);
 
-      document.getElementById("jdnOut").textContent = String(jdn);
+      // Přehled & Průvodce
+      document.getElementById("jdnBadge").textContent = `JDN: ${jdn} (Δ ${diff})`;
       document.getElementById("lcOut").textContent = longCount;
       document.getElementById("tzolkinOut").textContent = displayLabel;
-      document.getElementById("haabOut").textContent = haab;
+      document.getElementById("haabOut").textContent = haab.label;
       document.getElementById("lordOut").textContent = lord;
       document.getElementById("roundOut").textContent = `${roundDay} / ${CALENDAR_ROUND_DAYS}`;
 
@@ -459,87 +766,228 @@
       document.getElementById("nextRoundOut").textContent = nextRoundDate;
 
       document.getElementById("mathSteps").innerHTML =
-        `Rozdíl od epochy GMT (<code>${GMT_CORRELATION}</code>): <strong>${diff}</strong> dní · ` +
-        `tón = <code>((diff + 3) mod 13) + 1 = ${tone.id}</code> · ` +
-        `znamení = <code>(diff + 19) mod 20 = ${signIdx}</code>`;
+        `Datum <strong>${effectiveIso}</strong> · Rozdíl od epochy (<code>${correlation}</code>): <strong>${diff}</strong> dní · ` +
+        `tón = <code>${tone.id}</code> · znamení = <code>${signIdx}</code> · Haab' offset = <code>${safeHaabOffset}</code>`;
 
       const glyphId = document.getElementById(sign.svg_glyph_id) ? sign.svg_glyph_id : "glyph-default";
       document.getElementById("glyphUse").setAttribute("href", `#${glyphId}`);
-
       document.getElementById("comboTitle").textContent = displayLabel;
       document.getElementById("comboDomain").textContent = `${subLabel} · Oblast: ${sign.domain}`;
       document.getElementById("toneText").textContent =
-        `Tón ${tone.id} (${tone.keywords.join(", ") || "bez klíčových slov"}): ${tone.summary}`;
+        `Tón ${tone.id} (${tone.keywords.join(", ") || "cyklus"}): ${tone.summary}`;
       document.getElementById("signText").textContent =
         `Znamení: yucatécky ${sign.yucatec} / K'iche' ${sign.kiche} (glyf: ${glyphId}).`;
 
-      const overrideKey = `${tone.id}-${sign.yucatec}`;
-      const override = dataStore.overrides[overrideKey];
+      const override = dataStore.overrides[`${tone.id}-${sign.yucatec}`];
       const overrideBox = document.getElementById("overrideBox");
       if (override) {
-        overrideBox.style.display = "block";
-        overrideBox.innerHTML = `<strong>Poznámka k kombinaci (${override.category}):</strong> ${override.note}`;
+        overrideBox.classList.remove("hidden");
+        overrideBox.innerHTML = `<strong>Poznámka (${override.category}):</strong> ${override.note}`;
       } else {
-        overrideBox.style.display = "none";
+        overrideBox.classList.add("hidden");
       }
-
       document.getElementById("epistemicBox").textContent = dataStore.epistemicNote;
 
+      // Vrchní laser — natáčení prstenců podle modulu
+      const angles = {
+        lord: -(lordIdx / 9) * 360,
+        tone: -(toneIdx / 13) * 360,
+        sign: -(signIdx / 20) * 360,
+        haab: -(haab.pos / 365) * 360,
+        round: -((roundDay - 1) / CALENDAR_ROUND_DAYS) * 360
+      };
+
+      const setRing = (id, deg) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle("scrubbing", isScrubbing);
+        el.style.transform = `rotate(${deg.toFixed(2)}deg)`;
+      };
+
+      setRing("ringLord", angles.lord);
+      setRing("ringTone", angles.tone);
+      setRing("ringSign", angles.sign);
+      setRing("ringHaab", angles.haab);
+      setRing("ringRound", angles.round);
+
+      document.getElementById("laserCenterLc").textContent = longCount;
+      document.getElementById("laserCenterCombo").textContent = displayLabel;
+      document.getElementById("laserCoordsPill").textContent =
+        `${effectiveIso} | ${lord} | ${haab.label}`;
+      document.getElementById("laserReadout").textContent =
+        `${effectiveIso} (Δ${scrubDeltaDays >= 0 ? "+" : ""}${scrubDeltaDays} d) → ${longCount} | ${displayLabel} | ${haab.label} | ${lord}`;
+      document.getElementById("scrubDeltaLabel").textContent =
+        `${scrubDeltaDays >= 0 ? "+" : ""}${scrubDeltaDays} dní`;
+
+      renderLaserRules({ lord, lordIdx, tone, sign, haab, roundDay, angles });
+
       currentSnapshot = {
-        dateVal,
+        dateVal: effectiveIso,
         displayLabel,
         longCount,
-        haab,
+        haab: haab.label,
         lord,
         nextTzolkinDate,
         nextRoundDate
       };
     }
 
-    function setToday() {
-      const now = new Date();
-      document.getElementById("dateInput").value = now.toISOString().slice(0, 10);
-      render();
+    // =========================================================================
+    // 4. REŽIMY, PŘEHRÁVÁNÍ & UDÁLOSTI
+    // =========================================================================
+    function setMode(mode) {
+      const isLaser = mode === "laser";
+      document.getElementById("overviewView").classList.toggle("hidden", isLaser);
+      document.getElementById("overviewView").classList.toggle("grid", !isLaser);
+      document.getElementById("laserView").classList.toggle("hidden", !isLaser);
+      document.getElementById("laserView").classList.toggle("grid", isLaser);
+
+      const ovBtn = document.getElementById("modeOverviewBtn");
+      const lsBtn = document.getElementById("modeLaserBtn");
+      ovBtn.className = !isLaser
+        ? "px-4 py-2 rounded-lg text-sm font-medium bg-amber-500 text-slate-950 transition cursor-pointer"
+        : "px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer";
+      lsBtn.className = isLaser
+        ? "px-4 py-2 rounded-lg text-sm font-medium bg-rose-600 text-white transition cursor-pointer flex items-center gap-2"
+        : "px-4 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-2";
+      ovBtn.setAttribute("aria-selected", String(!isLaser));
+      lsBtn.setAttribute("aria-selected", String(isLaser));
     }
 
-    document.getElementById("dateInput").addEventListener("change", render);
-    document.getElementById("namingSelect").addEventListener("change", render);
-    document.getElementById("todayBtn").addEventListener("click", setToday);
+    function stopPlayback() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      document.getElementById("playBtn").textContent = "▶ Přehrát";
+    }
 
-    document.getElementById("exportDayBtn").addEventListener("click", () => {
-      if (!currentSnapshot) return;
-      downloadIcs({
-        dateStr: currentSnapshot.dateVal,
-        title: `Mayský den: ${currentSnapshot.displayLabel}`,
-        description: `Long Count: ${currentSnapshot.longCount}\nHaab': ${currentSnapshot.haab}\nPán noci: ${currentSnapshot.lord}`,
-        uid: `day-${currentSnapshot.dateVal}@maya-guide`
-      });
-    });
+    function togglePlayback() {
+      if (playTimer) {
+        stopPlayback();
+        return;
+      }
+      const daysPerSec = Number(document.getElementById("playSpeedSelect").value) || 9;
+      const intervalMs = Math.max(80, Math.round(1000 / daysPerSec));
+      document.getElementById("playBtn").textContent = "❚❚ Pauza";
+      playTimer = setInterval(() => {
+        scrubDeltaDays += 1;
+        const slider = document.getElementById("scrubSlider");
+        if (scrubDeltaDays >= Number(slider.min) && scrubDeltaDays <= Number(slider.max)) {
+          slider.value = String(scrubDeltaDays);
+        }
+        renderAll(true);
+      }, intervalMs);
+    }
 
-    document.getElementById("exportTzolkinBtn").addEventListener("click", () => {
-      if (!currentSnapshot) return;
-      downloadIcs({
-        dateStr: currentSnapshot.nextTzolkinDate,
-        title: `Návrat Tzolk'in: ${currentSnapshot.displayLabel}`,
-        description: `260denní návrat dne z ${currentSnapshot.dateVal} (${currentSnapshot.longCount}).`,
-        uid: `tzolkin-${currentSnapshot.nextTzolkinDate}@maya-guide`
-      });
-    });
+    window.addEventListener("DOMContentLoaded", async () => {
+      buildAngleTicks();
+      buildRingTicks("ticksRound", 286, 60, "#38bdf8", 5);
+      buildRingTicks("ticksHaab", 244, 36, "#34d399", 2);
+      buildRingTicks("ticksSign", 198, 20, "#fbbf24", 1);
+      buildRingTicks("ticksTone", 150, 13, "#fdba74", 1);
+      buildRingTicks("ticksLord", 104, 9, "#d8b4fe", 1);
 
-    document.getElementById("exportRoundBtn").addEventListener("click", () => {
-      if (!currentSnapshot) return;
-      downloadIcs({
-        dateStr: currentSnapshot.nextRoundDate,
-        title: `Návrat Kalendářového kruhu: ${currentSnapshot.displayLabel}`,
-        description: `18 980denní návrat kombinace Tzolk'in + Haab' z ${currentSnapshot.dateVal}.`,
-        uid: `round-${currentSnapshot.nextRoundDate}@maya-guide`
-      });
-    });
-
-    (async () => {
       await loadData();
-      setToday();
-    })();
+
+      const dateInput = document.getElementById("dateInput");
+      baseDateIso = new Date().toISOString().slice(0, 10);
+      dateInput.value = baseDateIso;
+
+      document.getElementById("modeOverviewBtn").addEventListener("click", () => {
+        stopPlayback();
+        setMode("overview");
+      });
+      document.getElementById("modeLaserBtn").addEventListener("click", () => setMode("laser"));
+
+      dateInput.addEventListener("change", () => {
+        stopPlayback();
+        baseDateIso = dateInput.value;
+        scrubDeltaDays = 0;
+        document.getElementById("scrubSlider").value = "0";
+        renderAll(false);
+      });
+
+      document.getElementById("todayBtn").addEventListener("click", () => {
+        stopPlayback();
+        baseDateIso = new Date().toISOString().slice(0, 10);
+        dateInput.value = baseDateIso;
+        scrubDeltaDays = 0;
+        document.getElementById("scrubSlider").value = "0";
+        renderAll(false);
+      });
+
+      document.getElementById("namingSelect").addEventListener("change", () => renderAll(false));
+      document.getElementById("correlationSelect").addEventListener("change", () => renderAll(false));
+      document.getElementById("haabOffsetInput").addEventListener("input", () => renderAll(false));
+
+      document.querySelectorAll(".step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          stopPlayback();
+          const delta = Number(btn.dataset.step) || 0;
+          scrubDeltaDays += delta;
+          const slider = document.getElementById("scrubSlider");
+          if (scrubDeltaDays >= Number(slider.min) && scrubDeltaDays <= Number(slider.max)) {
+            slider.value = String(scrubDeltaDays);
+          }
+          renderAll(false);
+        });
+      });
+
+      document.getElementById("playBtn").addEventListener("click", togglePlayback);
+      document.getElementById("playSpeedSelect").addEventListener("change", () => {
+        if (playTimer) {
+          stopPlayback();
+          togglePlayback();
+        }
+      });
+
+      const slider = document.getElementById("scrubSlider");
+      slider.addEventListener("input", () => {
+        stopPlayback();
+        scrubDeltaDays = Number(slider.value) || 0;
+        renderAll(true);
+      });
+
+      document.getElementById("resetScrubBtn").addEventListener("click", () => {
+        stopPlayback();
+        scrubDeltaDays = 0;
+        slider.value = "0";
+        renderAll(false);
+      });
+
+      document.getElementById("exportDayBtn").addEventListener("click", () => {
+        if (!currentSnapshot) return;
+        downloadIcs({
+          dateStr: currentSnapshot.dateVal,
+          title: `Mayský den: ${currentSnapshot.displayLabel}`,
+          description: `Long Count: ${currentSnapshot.longCount}\nHaab': ${currentSnapshot.haab}\nPán noci: ${currentSnapshot.lord}`,
+          uid: `day-${currentSnapshot.dateVal}@maya-laser`
+        });
+      });
+
+      document.getElementById("exportTzolkinBtn").addEventListener("click", () => {
+        if (!currentSnapshot) return;
+        downloadIcs({
+          dateStr: currentSnapshot.nextTzolkinDate,
+          title: `Návrat Tzolk'in: ${currentSnapshot.displayLabel}`,
+          description: `260denní návrat dne z ${currentSnapshot.dateVal} (${currentSnapshot.longCount}).`,
+          uid: `tzolkin-${currentSnapshot.nextTzolkinDate}@maya-laser`
+        });
+      });
+
+      document.getElementById("exportRoundBtn").addEventListener("click", () => {
+        if (!currentSnapshot) return;
+        downloadIcs({
+          dateStr: currentSnapshot.nextRoundDate,
+          title: `Návrat Kalendářového kruhu: ${currentSnapshot.displayLabel}`,
+          description: `18 980denní návrat kombinace Tzolk'in + Haab' z ${currentSnapshot.dateVal}.`,
+          uid: `round-${currentSnapshot.nextRoundDate}@maya-laser`
+        });
+      });
+
+      renderAll(false);
+    });
   </script>
 </body>
 </html>
