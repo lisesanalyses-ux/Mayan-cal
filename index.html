@@ -1,1105 +1,472 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maya Calendar — Overview &amp; Overhead Laser</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>Mayský kalendář — Maya Calendar</title>
   <style>
     :root {
-      --bg-obsidian: #090d12;
-      --surface-1: #101720;
-      --surface-2: #16202c;
-      --gold: #e5b55a;
-      --jade: #39c6b4;
-      --laser: #ff4d6d;
+      --bg: #0b1012;
+      --panel: #131c1f;
+      --panel-2: #1a262a;
+      --text: #eef3f1;
+      --muted: #9eb0ab;
+      --jade: #28a37b;
+      --gold: #dfb05b;
+      --border: #2a3c41;
     }
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-obsidian);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(57, 198, 180, 0.08), transparent 36%),
-        radial-gradient(circle at 85% 18%, rgba(229, 181, 90, 0.09), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(255, 77, 109, 0.05), transparent 45%);
-      color: #e6edf5;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132224 0%, var(--bg) 58%);
+      color: var(--text);
+      line-height: 1.5;
     }
-    .font-display {
-      font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    header {
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 28, 31, 0.92);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
     }
-    .font-editorial {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.02em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+    input, select, button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.88rem;
     }
-    .font-mono-tech {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    }
-    .codex-grid {
-      background-image:
-        linear-gradient(to right, rgba(229, 181, 90, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(57, 198, 180, 0.04) 1px, transparent 1px);
-      background-size: 36px 36px;
-    }
-    .glass-panel {
-      background: linear-gradient(165deg, rgba(16, 23, 32, 0.92), rgba(11, 16, 24, 0.96));
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(229, 181, 90, 0.2);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-    }
-    .ring-anim {
-      transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.25, 1);
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .ring-anim.scrubbing {
-      transition: none;
-    }
-    @keyframes laserScan {
-      0%, 100% { opacity: 0.72; filter: drop-shadow(0 0 6px rgba(255, 77, 109, 0.65)); }
-      50% { opacity: 1; filter: drop-shadow(0 0 14px rgba(255, 77, 109, 0.95)); }
-    }
-    .laser-beam {
-      animation: laserScan 2.6s ease-in-out infinite;
-    }
-    .glyph-box {
-      width: 68px;
-      height: 68px;
-      flex: 0 0 68px;
+    button { cursor: pointer; }
+    button:hover, button.active { border-color: var(--gold); color: var(--gold); }
+    main {
+      max-width: 1180px;
+      margin: 1.4rem auto;
+      padding: 0 1.5rem 2.5rem;
       display: grid;
-      place-items: center;
-      border-radius: 16px;
-      background: radial-gradient(circle at 30% 25%, rgba(57, 198, 180, 0.16), rgba(10, 15, 22, 0.95));
-      border: 1px solid rgba(229, 181, 90, 0.42);
-      color: #e5b55a;
-      box-shadow: 0 0 24px rgba(57, 198, 180, 0.12);
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.2rem;
     }
-    .ring-animal-label {
-      font-family: 'Cinzel', serif;
-      font-size: 7px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+    @media (max-width: 920px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.3rem;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1rem; color: var(--gold); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status { font-size: 0.84rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .note {
+      margin-top: 0.75rem;
+      padding: 0.72rem;
+      border-left: 3px solid var(--jade);
+      background: var(--panel-2);
+      border-radius: 4px;
+      font-size: 0.88rem;
+    }
+    .glyph-header { display: flex; gap: 0.9rem; align-items: center; margin-bottom: 0.5rem; }
+    .glyph-box {
+      width: 58px; height: 58px; flex: 0 0 58px;
+      display: grid; place-items: center;
+      border-radius: 10px; background: var(--panel-2);
+      border: 1px solid var(--border); color: var(--gold);
+    }
+    .returns-list { display: grid; gap: 0.6rem; margin-top: 0.55rem; }
+    .return-row {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      align-items: center; justify-content: space-between;
+      padding: 0.65rem 0.8rem; border-radius: 8px;
+      background: var(--panel-2); border: 1px solid var(--border);
+    }
+    .laser-wrap {
+      display: none;
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .laser-wrap.visible { display: block; }
+    .ring { transition: transform 360ms ease-out; transform-origin: 150px 150px; }
+    .colophon {
+      max-width: 1180px;
+      margin: 0 auto 2rem;
+      padding: 0 1.5rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    code { color: var(--gold); }
+    @media print {
+      header, .returns-list, button, #laserControls { display: none !important; }
+      body { background: #fff; color: #111; }
+      .card { border-color: #999; background: #fff; color: #111; break-inside: avoid; }
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-amber-400/25 selection:text-amber-200 codex-grid">
-  <!-- Inline SVG glyph & animal nawal library (20 day signs + fallback) -->
-  <svg aria-hidden="true" class="hidden">
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
     <defs>
-      <!-- 0: Imix' / Imox — Crocodile / Turtle of primordial waters -->
-      <g id="glyph-imix" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 29 C14 21, 24 20, 34 25 L41 23 L38 29 L33 29 C26 34, 16 34, 8 29 Z" />
-        <path d="M13 26 V32 M21 25 V33 M29 26 V32" />
-        <circle cx="35" cy="25" r="1.2" fill="currentColor" />
-      </g>
-      <!-- 1: Ik' / Iq' — Sacred wind / Hummingbird of breath -->
-      <g id="glyph-ik" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M10 27 Q19 13 30 22 L41 20 L32 26 Q24 35 10 27 Z" />
-        <path d="M19 22 L12 15 M23 25 L17 35" />
-        <circle cx="32" cy="22" r="1.2" fill="currentColor" />
-      </g>
-      <!-- 2: Ak'bal / Aq'ab'al — Bat / Dawn night guardian -->
-      <g id="glyph-akbal" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M24 19 L21 13 L24 16 L27 13 Z" fill="currentColor" />
-        <path d="M24 19 C18 18, 12 22, 7 29 C13 27, 17 29, 20 33 C22 29, 26 29, 28 33 C31 29, 35 27, 41 29 C36 22, 30 18, 24 19 Z" />
-      </g>
-      <!-- 3: K'an / K'at — Iguana / Ripe seed in the net -->
-      <g id="glyph-kan" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="24" cy="24" rx="10" ry="15" />
-        <path d="M14 24 H34 M24 9 V39 M17 15 L31 33 M31 15 L17 33" opacity="0.7" />
-        <circle cx="24" cy="24" r="2.5" fill="currentColor" />
-      </g>
-      <!-- 4: Chikchan / Kan — Feathered serpent (K'uk'ulkan) -->
-      <g id="glyph-chikchan" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 31 C14 16, 20 16, 24 25 C28 34, 34 33, 40 19" />
-        <path d="M36 16 L41 19 L38 24" />
-        <path d="M15 21 L18 16 M22 22 L25 17" />
-      </g>
-      <!-- 5: Kimi / Kame' — Owl / Ancestral threshold -->
-      <g id="glyph-kimi" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 15 C14 30, 18 37, 24 38 C30 37, 34 30, 34 15 L29 18 L24 14 L19 18 Z" />
-        <circle cx="19.5" cy="23" r="2.5" />
-        <circle cx="28.5" cy="23" r="2.5" />
-      </g>
-      <!-- 6: Manik' / Kej — Deer / Forest anchor -->
-      <g id="glyph-manik" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M13 33 L18 24 L30 24 L35 20 L39 23 L35 26 L34 35 M19 24 V35 M29 24 V35" />
-        <path d="M33 19 L31 11 M31 15 L27 13 M32 14 L36 11" />
-      </g>
-      <!-- 7: Lamat / Q'anil — Rabbit / Venus star -->
-      <g id="glyph-lamat" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="22" cy="28" rx="8" ry="5.5" />
-        <circle cx="30" cy="24" r="3.5" />
-        <path d="M29 21 L27 11 M31.5 21.5 L33.5 12" />
-        <circle cx="14" cy="14" r="1.6" fill="currentColor" />
-      </g>
-      <!-- 8: Muluk / Toj — Catfish / Sacred rain -->
-      <g id="glyph-muluk" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M10 24 C15 15, 29 15, 36 24 C29 33, 15 33, 10 24 Z" />
-        <path d="M41 18 L36 24 L41 30" />
-        <path d="M12 22 L6 18 M12 26 L6 30" />
-      </g>
-      <!-- 9: Ok / Tz'i' — Dog / Faithful guide -->
-      <g id="glyph-ok" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M11 33 L15 23 L29 23 L34 18 L40 20 L36 25 L34 34 M16 23 V34 M28 23 V34" />
-        <path d="M31 18 L30 13 L34 17" />
-        <path d="M11 33 C8 29, 9 25, 12 24" />
-      </g>
-      <!-- 10: Chuwen / B'atz' — Monkey / Weaver of time -->
-      <g id="glyph-chuwen" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="24" cy="21" r="7" />
-        <circle cx="16" cy="21" r="2.2" />
-        <circle cx="32" cy="21" r="2.2" />
-        <path d="M19 28 C17 35, 26 39, 34 34 C38 31, 37 26, 33 27" />
-      </g>
-      <!-- 11: Eb' / E — Stairway / Serrated path -->
-      <g id="glyph-eb" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M10 35 H17 V29 H24 V23 H31 V17 H38" />
-        <path d="M16 16 L24 10 L32 16" opacity="0.7" />
-      </g>
-      <!-- 12: Ben / Aj — Reed / Celestial pillar -->
-      <g id="glyph-ben" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M24 8 V40 M16 13 V35 M32 13 V35" />
-        <path d="M18 19 H30 M18 29 H30" />
-      </g>
-      <!-- 13: Ix / Ix — Jaguar (B'alam) / Jungle warden -->
-      <g id="glyph-ix" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 33 L15 22 L30 22 L36 17 L41 21 L36 26 L35 34 M16 22 V34 M29 22 V34" />
-        <circle cx="21" cy="27" r="1.2" fill="currentColor" />
-        <circle cx="26" cy="27" r="1.2" fill="currentColor" />
-        <path d="M9 33 C6 28, 8 22, 12 20" />
-      </g>
-      <!-- 14: Men / Tz'ikin — Eagle / Skyward vantage -->
-      <g id="glyph-men" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M7 24 L18 17 L24 22 L30 17 L41 24 L31 28 L24 37 L17 28 Z" />
-        <path d="M24 15 L27 18 L24 21" />
-      </g>
-      <!-- 15: Kib' / Ajmaq — Wasp / Ancestral memory -->
-      <g id="glyph-kib" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="24" cy="24" r="13" />
-        <path d="M16 19 H32 M14 24 H34 M16 29 H32" />
-        <circle cx="24" cy="24" r="2.4" fill="currentColor" />
-      </g>
-      <!-- 16: Kab'an / No'j — Earthquake / Mind & motion -->
-      <g id="glyph-kaban" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="24" cy="24" r="14" />
-        <path d="M11 24 C17 15, 31 33, 37 24" />
-        <circle cx="24" cy="24" r="2.5" fill="currentColor" />
-      </g>
-      <!-- 17: Etz'nab' / Tijax — Flint / Blade of clarity -->
-      <g id="glyph-etznab" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="24,7 36,24 24,41 12,24" />
-        <path d="M24 12 V36 M17 24 H31" />
-      </g>
-      <!-- 18: Kawak / Kawoq — Storm bird / Rain turtle -->
-      <g id="glyph-kawak" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 20 Q17 11 24 20 T39 20" />
-        <path d="M12 28 L10 35 M20 28 L18 36 M28 28 L26 36 M36 28 L34 35" />
-      </g>
-      <!-- 19: Ajaw / Ajpu — Solar lord / Eagle of light -->
-      <g id="glyph-ajaw" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="24" cy="24" r="9" />
-        <path d="M24 7 V13 M24 35 V41 M7 24 H13 M35 24 H41 M12 12 L16.5 16.5 M31.5 31.5 L36 36 M36 12 L31.5 16.5 M16.5 31.5 L12 36" />
-        <circle cx="24" cy="24" r="3" fill="currentColor" />
-      </g>
-      <g id="glyph-default" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="24,6 42,24 24,42 6,24" />
-      </g>
+      <g id="glyph-imix" stroke="currentColor" fill="none" stroke-width="2"><path d="M10 34 C10 16, 38 16, 38 34" /><circle cx="24" cy="18" r="4" fill="currentColor" /></g>
+      <g id="glyph-ik" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 16 H36 V32 H12 Z" /><path d="M18 24 H30 M24 16 V32" /></g>
+      <g id="glyph-akbal" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="15" /><path d="M14 24 H34" /></g>
+      <g id="glyph-kan" stroke="currentColor" fill="none" stroke-width="2"><ellipse cx="24" cy="24" rx="11" ry="16" /><circle cx="24" cy="24" r="3" fill="currentColor" /></g>
+      <g id="glyph-chikchan" stroke="currentColor" fill="none" stroke-width="2"><path d="M10 30 Q17 12 24 24 T38 18" /></g>
+      <g id="glyph-kimi" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="22" r="11" /><path d="M17 36 H31" /></g>
+      <g id="glyph-manik" stroke="currentColor" fill="none" stroke-width="2"><path d="M24 9 V39 M14 19 L24 9 L34 19" /></g>
+      <g id="glyph-lamat" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="5" fill="currentColor" /><circle cx="14" cy="14" r="2.5" fill="currentColor" /><circle cx="34" cy="14" r="2.5" fill="currentColor" /><circle cx="14" cy="34" r="2.5" fill="currentColor" /><circle cx="34" cy="34" r="2.5" fill="currentColor" /></g>
+      <g id="glyph-muluk" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 12 Q24 24 16 36 M32 12 Q24 24 32 36" /></g>
+      <g id="glyph-ok" stroke="currentColor" fill="none" stroke-width="2"><rect x="13" y="13" width="22" height="22" rx="4" /><path d="M13 24 H35" /></g>
+      <g id="glyph-chuwen" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="14" stroke-dasharray="5 4" /><circle cx="24" cy="24" r="5" /></g>
+      <g id="glyph-eb" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 34 L24 12 L36 34 Z" /></g>
+      <g id="glyph-ben" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 10 V38 M24 10 V38 M32 10 V38" /></g>
+      <g id="glyph-ix" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 14 L36 34 M36 14 L12 34" /></g>
+      <g id="glyph-men" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="15" /><path d="M12 24 L24 12 L36 24 L24 36 Z" /></g>
+      <g id="glyph-kib" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="14" /><circle cx="24" cy="24" r="4" fill="currentColor" /></g>
+      <g id="glyph-kaban" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="16" /><path d="M11 24 C17 14, 31 34, 37 24" /><circle cx="24" cy="24" r="3" fill="currentColor" /></g>
+      <g id="glyph-etznab" stroke="currentColor" fill="none" stroke-width="2"><polygon points="24,8 37,24 24,40 11,24" /><path d="M24 8 V40" /></g>
+      <g id="glyph-kawak" stroke="currentColor" fill="none" stroke-width="2"><path d="M10 20 Q18 10 24 20 T38 20" /><path d="M10 32 Q18 22 24 32 T38 32" /></g>
+      <g id="glyph-ajaw" stroke="currentColor" fill="none" stroke-width="2"><rect x="10" y="10" width="28" height="28" rx="6" /><circle cx="24" cy="24" r="8" /></g>
+      <g id="glyph-default" stroke="currentColor" fill="none" stroke-width="2"><polygon points="24,6 42,24 24,42 6,24" /></g>
     </defs>
   </svg>
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
-    <!-- Top editorial header -->
-    <header class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech uppercase tracking-wider bg-amber-400/15 text-amber-300 border border-amber-400/35" title="Goodman-Martínez-Thompson correlation constant">
-              GMT 584283
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech uppercase tracking-wider bg-teal-400/15 text-teal-300 border border-teal-400/35">
-              Obsidian &amp; Jade
-            </span>
-            <span id="dataStatusBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech bg-slate-800/90 text-slate-300 border border-slate-700">
-              Loading data…
-            </span>
-          </div>
-          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-amber-100">
-            Maya Calendar — Codex &amp; Overhead Laser
-          </h1>
-          <p class="font-editorial italic text-base sm:text-lg text-slate-300/90">
-            Long Count chronological precision, concentric Nawal rings, and clearly separated traditional commentary.
-          </p>
-        </div>
+  <header>
+    <div>
+      <h1 id="titleText">Mayský kalendář — Přehled &amp; Průvodce</h1>
+      <div id="status" class="status">Načítám datovou vrstvu…</div>
+    </div>
+    <div class="controls">
+      <input id="dateInput" type="date" />
+      <select id="namingSelect">
+        <option value="yucatec">Yucatec</option>
+        <option value="kiche">K'iche' (Cholq'ij)</option>
+      </select>
+      <select id="langSelect">
+        <option value="cs">CS</option>
+        <option value="en">EN</option>
+      </select>
+      <button id="modeBtn" type="button">Vrchní laser</button>
+      <button id="todayBtn" type="button">Dnes</button>
+      <button id="printBtn" type="button">Tisk</button>
+      <button id="exportDayBtn" type="button">.ics</button>
+    </div>
+  </header>
 
-        <!-- Mode switcher -->
-        <div class="inline-flex rounded-xl bg-slate-950/90 p-1 border border-amber-400/25 self-start lg:self-auto" role="tablist" aria-label="Application mode">
-          <button
-            id="modeOverviewBtn"
-            type="button"
-            role="tab"
-            aria-selected="true"
-            title="Inspect chronology, cycle returns, and combination guide"
-            class="px-4 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 transition cursor-pointer shadow-sm"
-          >
-            Overview &amp; Guide
-          </button>
-          <button
-            id="modeLaserBtn"
-            type="button"
-            role="tab"
-            aria-selected="false"
-            title="Open the concentric rotating ring observatory with 0° laser lock"
-            class="px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-2"
-          >
-            <span class="w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_10px_#fb7185]"></span>
-            Overhead Laser
-          </button>
+  <main>
+    <section class="card">
+      <h2 id="mathHeading">Chronologie &amp; matematika</h2>
+      <div class="grid-2">
+        <div><span class="badge">JDN (GMT 584283)</span><div id="jdnOut">—</div></div>
+        <div><span class="badge">Long Count</span><div id="lcOut">—</div></div>
+        <div><span class="badge">Tzolk'in</span><div id="tzolkinOut">—</div></div>
+        <div><span class="badge">Haab'</span><div id="haabOut">—</div></div>
+        <div><span class="badge">Lords of Night</span><div id="lordOut">—</div></div>
+        <div><span class="badge">18 980</span><div id="roundOut">—</div></div>
+      </div>
+      <div id="mathSteps" class="note"></div>
+
+      <div id="laserWrap" class="laser-wrap">
+        <div id="laserControls" class="controls" style="justify-content:center;margin-bottom:0.6rem;">
+          <button id="stepPrevBtn" type="button">-1</button>
+          <button id="stepNextBtn" type="button">+1</button>
+          <button id="stepTzBtn" type="button">+260</button>
         </div>
+        <svg viewBox="0 0 300 300" width="280" height="280" style="max-width:100%;">
+          <circle cx="150" cy="150" r="132" fill="none" stroke="#2a3c41" stroke-width="2" />
+          <g id="ringRound" class="ring"><circle cx="150" cy="150" r="120" fill="none" stroke="#28a37b" stroke-dasharray="6 8" stroke-width="2" /></g>
+          <g id="ringSign" class="ring"><circle cx="150" cy="150" r="92" fill="none" stroke="#dfb05b" stroke-dasharray="14 6" stroke-width="2.5" /></g>
+          <g id="ringTone" class="ring"><circle cx="150" cy="150" r="64" fill="none" stroke="#9eb0ab" stroke-dasharray="4 6" stroke-width="2" /></g>
+          <line x1="150" y1="8" x2="150" y2="150" stroke="#e5534b" stroke-width="1.5" stroke-dasharray="3 3" />
+          <circle cx="150" cy="150" r="24" fill="#1a262a" stroke="#dfb05b" stroke-width="1.5" />
+          <use id="laserGlyph" href="#glyph-default" x="126" y="126" width="48" height="48" style="color:#dfb05b;" />
+        </svg>
       </div>
 
-      <!-- Shared controls -->
-      <div class="flex flex-wrap items-center gap-2.5 pt-3.5 border-t border-amber-400/15">
-        <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-          <span>Date:</span>
-          <input
-            id="dateInput"
-            type="date"
-            class="bg-slate-950/90 border border-slate-700/90 focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm font-mono-tech text-amber-100"
-          />
-        </label>
-        <label class="flex items-center gap-2 text-xs sm:text-sm text-slate-300">
-          <span>Naming:</span>
-          <select
-            id="namingSelect"
-            title="Switch between Lowland Yucatec and Highland K'iche' (Cholq'ij) names"
-            class="bg-slate-950/90 border border-slate-700/90 focus:border-amber-400 focus:outline-none rounded-xl px-3 py-2 text-sm text-slate-100"
-          >
-            <option value="yucatec">Yucatec</option>
-            <option value="kiche">K'iche' (Cholq'ij)</option>
-          </select>
-        </label>
-        <button
-          id="todayBtn"
-          type="button"
-          title="Jump back to today's date and reset scrub offset"
-          class="px-3.5 py-2 rounded-xl text-sm font-medium bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 border border-teal-400/35 transition cursor-pointer"
-        >
-          Today
-        </button>
-        <button
-          id="exportDayBtn"
-          type="button"
-          title="Download an all-day calendar reminder (.ics) for the active Maya day"
-          class="px-3.5 py-2 rounded-xl text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 transition cursor-pointer"
-        >
-          Export Day (.ics)
-        </button>
-      </div>
-    </header>
-
-    <!-- ===================================================================== -->
-    <!-- MODE 1: OVERVIEW & GUIDE                                              -->
-    <!-- ===================================================================== -->
-    <section id="overviewView" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-7 glass-panel rounded-2xl p-5 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-display text-lg font-semibold text-amber-300 tracking-wide">Chronology &amp; Math</h2>
-          <span id="jdnBadge" class="font-mono-tech text-xs text-teal-300 bg-teal-500/10 border border-teal-400/25 px-2.5 py-1 rounded-lg">JDN: —</span>
+      <h2 style="margin-top:1.1rem;" id="returnsHeading">Návraty cyklů</h2>
+      <div class="returns-list">
+        <div class="return-row">
+          <div><span class="badge">+260</span><div id="nextTzolkinOut">—</div></div>
+          <button id="exportTzolkinBtn" type="button">.ics</button>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
-          <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3.5" title="B'ak'tun · K'atun · Tun · Winal · K'in">
-            <div class="text-[11px] uppercase tracking-wider text-slate-400">Long Count</div>
-            <div id="lcOut" class="font-mono-tech text-xl font-bold text-white mt-1">—</div>
-          </div>
-          <div class="bg-slate-950/75 border border-amber-400/25 rounded-xl p-3.5" title="Sacred 260-day count (13 tones × 20 day signs)">
-            <div class="text-[11px] uppercase tracking-wider text-amber-300/80">Tzolk'in (260)</div>
-            <div id="tzolkinOut" class="font-display text-lg font-bold text-amber-300 mt-1">—</div>
-          </div>
-          <div class="bg-slate-950/75 border border-teal-400/25 rounded-xl p-3.5" title="365-day solar/agricultural count (18 × 20 + 5 Wayeb' days)">
-            <div class="text-[11px] uppercase tracking-wider text-teal-300/80">Haab' (365)</div>
-            <div id="haabOut" class="font-mono-tech text-lg font-bold text-teal-300 mt-1">—</div>
-          </div>
-          <div class="bg-slate-950/75 border border-purple-400/25 rounded-xl p-3.5" title="Bolon Yoh K'uh — 9-day nocturnal cycle">
-            <div class="text-[11px] uppercase tracking-wider text-purple-300/80">Lord of the Night (G1–G9)</div>
-            <div id="lordOut" class="font-mono-tech text-lg font-bold text-purple-200 mt-1">—</div>
-          </div>
-          <div class="bg-slate-950/75 border border-sky-400/25 rounded-xl p-3.5 sm:col-span-2" title="lcm(260, 365) = 18,980 days (~52 Haab' years)">
-            <div class="text-[11px] uppercase tracking-wider text-sky-300/80">Calendar Round (18,980 days)</div>
-            <div id="roundOut" class="font-mono-tech text-lg font-bold text-sky-200 mt-1">—</div>
-          </div>
+        <div class="return-row">
+          <div><span class="badge">+18 980</span><div id="nextRoundOut">—</div></div>
+          <button id="exportRoundBtn" type="button">.ics</button>
         </div>
-
-        <div id="mathSteps" class="rounded-xl bg-slate-950/70 border-l-4 border-amber-400 p-3.5 text-xs sm:text-sm font-mono-tech text-slate-300"></div>
-
-        <div class="space-y-2.5 pt-3 border-t border-slate-800/90">
-          <h3 class="font-display text-sm font-semibold text-teal-300 tracking-wide">Cycle Returns &amp; Reminders</h3>
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
-            <div>
-              <div class="text-xs text-slate-400">Tzolk'in Return (+260 days)</div>
-              <div id="nextTzolkinOut" class="font-mono-tech text-sm font-semibold text-amber-200">—</div>
-            </div>
-            <button id="exportTzolkinBtn" type="button" title="Export next 260-day Tzolk'in return as .ics" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-amber-200 border border-amber-400/30 cursor-pointer">
-              Export .ics
-            </button>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-950/80 border border-slate-800 rounded-xl p-3.5">
-            <div>
-              <div class="text-xs text-slate-400">Calendar Round Return (+18,980 days)</div>
-              <div id="nextRoundOut" class="font-mono-tech text-sm font-semibold text-teal-200">—</div>
-            </div>
-            <button id="exportRoundBtn" type="button" title="Export next 18,980-day Calendar Round return as .ics" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-teal-200 border border-teal-400/30 cursor-pointer">
-              Export .ics
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-5 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
-        <div class="space-y-4">
-          <h2 class="font-display text-lg font-semibold text-amber-300 tracking-wide">Combination Guide (Tradition &amp; Context)</h2>
-          <div class="flex items-center gap-4">
-            <div class="glyph-box">
-              <svg width="48" height="48">
-                <use id="glyphUse" href="#glyph-default" />
-              </svg>
-            </div>
-            <div>
-              <div id="comboTitle" class="font-display text-2xl font-bold text-amber-100">—</div>
-              <div id="comboDomain" class="text-xs text-teal-300/90 mt-0.5">—</div>
-              <div id="animalBadge" class="inline-block mt-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono-tech bg-amber-400/10 text-amber-200 border border-amber-400/25">
-                Nawal: —
-              </div>
-            </div>
-          </div>
-          <p id="toneText" class="text-sm text-slate-200 leading-relaxed"></p>
-          <p id="signText" class="text-sm text-slate-300 leading-relaxed"></p>
-          <div id="overrideBox" class="hidden rounded-xl bg-amber-500/10 border border-amber-400/35 p-3.5 text-xs sm:text-sm text-amber-100"></div>
-        </div>
-        <div id="epistemicBox" class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 text-xs text-slate-400"></div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODE 2: OVERHEAD LASER OBSERVATORY (CONCENTRIC RINGS + ANIMAL NAWALS) -->
-    <!-- ===================================================================== -->
-    <section id="laserView" class="hidden grid-cols-1 xl:grid-cols-12 gap-6">
-      <!-- Main observatory -->
-      <div class="xl:col-span-8 glass-panel rounded-2xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display text-xl font-bold text-amber-100 flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_12px_#fb7185] animate-pulse"></span>
-              Overhead Laser — Ring &amp; Animal Observatory
-            </h2>
-            <p class="text-xs text-slate-400 mt-0.5">
-              The 0° laser beam locks onto concurrent moduli. Animal Nawals on the mod 20 ring illuminate as they align under the reticle.
-            </p>
-          </div>
-          <div id="laserCoordsPill" class="px-3 py-1.5 rounded-xl bg-rose-950/60 border border-rose-400/45 text-xs font-mono-tech text-rose-200">
-            0° LASER LOCK
-          </div>
-        </div>
-
-        <!-- Ring visibility toggles -->
-        <div id="ringToggles" class="flex flex-wrap gap-2 text-xs">
-          <button data-ring="ringRound" type="button" title="Toggle 18,980-day Calendar Round ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-sky-400/40 bg-sky-500/15 text-sky-200 cursor-pointer">Round 18980</button>
-          <button data-ring="ringHaab" type="button" title="Toggle 365-day Haab' solar ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-teal-400/40 bg-teal-500/15 text-teal-200 cursor-pointer">Haab' 365</button>
-          <button data-ring="ringSign" type="button" title="Toggle 20-sign Animal / Nawal ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-amber-400/40 bg-amber-500/15 text-amber-200 cursor-pointer">Animals / Nawal 20</button>
-          <button data-ring="ringTone" type="button" title="Toggle 13-tone Tzolk'in ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-orange-400/40 bg-orange-500/15 text-orange-200 cursor-pointer">Tones 13</button>
-          <button data-ring="ringLord" type="button" title="Toggle 9-Lord of the Night ring" class="ring-toggle px-2.5 py-1 rounded-lg border border-purple-400/40 bg-purple-500/15 text-purple-200 cursor-pointer">Lords 9</button>
-        </div>
-
-        <!-- Overhead Laser SVG -->
-        <div class="relative rounded-2xl bg-[#050910] border border-amber-400/20 overflow-hidden p-2">
-          <svg id="laserSvg" viewBox="0 0 700 700" class="w-full max-w-[680px] h-auto mx-auto block select-none" role="img" aria-label="Overhead laser Mayan calendar rings with animal Nawals">
-            <defs>
-              <radialGradient id="laserGlow" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#39c6b4" stop-opacity="0.12" />
-                <stop offset="48%" stop-color="#e5b55a" stop-opacity="0.06" />
-                <stop offset="100%" stop-color="#050910" stop-opacity="0.98" />
-              </radialGradient>
-              <linearGradient id="beamGrad" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stop-color="#fb7185" stop-opacity="0.08" />
-                <stop offset="65%" stop-color="#ff4d6d" stop-opacity="0.82" />
-                <stop offset="100%" stop-color="#ffe4e6" stop-opacity="1" />
-              </linearGradient>
-            </defs>
-
-            <rect width="700" height="700" fill="url(#laserGlow)" />
-            <g id="angleTicksGroup"></g>
-
-            <!-- Ring 5: Calendar Round 18980 -->
-            <g id="ringRound" class="ring-anim">
-              <circle cx="350" cy="350" r="316" fill="none" stroke="#38bdf8" stroke-width="16" stroke-opacity="0.18" />
-              <circle cx="350" cy="350" r="325" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 8" />
-              <g id="ticksRound"></g>
-            </g>
-
-            <!-- Ring 4: Haab' 365 -->
-            <g id="ringHaab" class="ring-anim">
-              <circle cx="350" cy="350" r="274" fill="none" stroke="#39c6b4" stroke-width="18" stroke-opacity="0.2" />
-              <circle cx="350" cy="350" r="284" fill="none" stroke="#39c6b4" stroke-width="1.2" />
-              <g id="ticksHaab"></g>
-            </g>
-
-            <!-- Ring 3: Animal Nawals / Day Signs 20 -->
-            <g id="ringSign" class="ring-anim">
-              <circle cx="350" cy="350" r="222" fill="none" stroke="#e5b55a" stroke-width="44" stroke-opacity="0.16" />
-              <circle cx="350" cy="350" r="244" fill="none" stroke="#e5b55a" stroke-width="1.5" />
-              <circle cx="350" cy="350" r="200" fill="none" stroke="#e5b55a" stroke-width="1.1" stroke-opacity="0.65" />
-              <g id="animalRingItems"></g>
-            </g>
-
-            <!-- Ring 2: Tones 13 -->
-            <g id="ringTone" class="ring-anim">
-              <circle cx="350" cy="350" r="166" fill="none" stroke="#fb923c" stroke-width="22" stroke-opacity="0.22" />
-              <circle cx="350" cy="350" r="178" fill="none" stroke="#fdba74" stroke-width="1.2" />
-              <g id="ticksTone"></g>
-            </g>
-
-            <!-- Ring 1: Lords of the Night 9 -->
-            <g id="ringLord" class="ring-anim">
-              <circle cx="350" cy="350" r="118" fill="none" stroke="#c084fc" stroke-width="20" stroke-opacity="0.24" />
-              <circle cx="350" cy="350" r="129" fill="none" stroke="#d8b4fe" stroke-width="1.2" />
-              <g id="ticksLord"></g>
-            </g>
-
-            <!-- Center medallion with locked animal emblem -->
-            <circle cx="350" cy="350" r="82" fill="#080d14" stroke="#e5b55a" stroke-width="2" />
-            <circle cx="350" cy="350" r="76" fill="none" stroke="#39c6b4" stroke-width="0.9" stroke-dasharray="3 4" />
-            <g transform="translate(326, 282)" color="#e5b55a">
-              <svg width="48" height="48">
-                <use id="laserCenterGlyph" href="#glyph-default" />
-              </svg>
-            </g>
-            <text id="laserCenterLc" x="350" y="346" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">—</text>
-            <text id="laserCenterCombo" x="350" y="366" text-anchor="middle" fill="#e5b55a" font-size="12" font-weight="700" font-family="Cinzel, serif">—</text>
-            <text id="laserCenterAnimal" x="350" y="384" text-anchor="middle" fill="#39c6b4" font-size="10" font-weight="600">—</text>
-
-            <!-- Overhead laser beam reticle (0° / 12 o'clock) -->
-            <g class="laser-beam">
-              <line x1="350" y1="12" x2="350" y2="268" stroke="url(#beamGrad)" stroke-width="3.2" />
-              <polygon points="350,15 341,32 359,32" fill="#ff4d6d" />
-              <rect x="300" y="2" width="100" height="19" rx="6" fill="#3b0712" stroke="#ff4d6d" stroke-width="1.2" />
-              <text x="350" y="15" text-anchor="middle" fill="#ffe4e6" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace">LASER 0°</text>
-            </g>
-          </svg>
-        </div>
-
-        <!-- Stepping, playback, and scrubbing -->
-        <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1.5 font-mono-tech">
-              <button data-step="-18980" type="button" title="Step back one Calendar Round (-18,980 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-18980</button>
-              <button data-step="-260" type="button" title="Step back one Tzolk'in cycle (-260 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-260</button>
-              <button data-step="-20" type="button" title="Step back one Winal (-20 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-20</button>
-              <button data-step="-1" type="button" title="Step back one K'in (-1 day)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">-1 d</button>
-              <button id="playBtn" type="button" title="Animate forward day-by-day under the laser" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">▶ Play</button>
-              <button data-step="1" type="button" title="Step forward one K'in (+1 day)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+1 d</button>
-              <button data-step="20" type="button" title="Step forward one Winal (+20 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+20</button>
-              <button data-step="260" type="button" title="Step forward one Tzolk'in cycle (+260 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+260</button>
-              <button data-step="18980" type="button" title="Step forward one Calendar Round (+18,980 days)" class="step-btn px-2.5 py-1.5 rounded-lg text-xs bg-slate-900 hover:bg-slate-800 border border-slate-700 cursor-pointer">+18980</button>
-            </div>
-            <label class="flex items-center gap-2 text-xs text-slate-400">
-              <span>Speed:</span>
-              <select id="playSpeedSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-slate-200 font-mono-tech">
-                <option value="1">1 d/s</option>
-                <option value="9" selected>9 d/s</option>
-                <option value="20">20 d/s</option>
-                <option value="65">65 d/s</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs text-slate-400">
-              <span>Scrub offset from selected date: <strong id="scrubDeltaLabel" class="font-mono-tech text-rose-300">0 days</strong></span>
-              <button id="resetScrubBtn" type="button" class="text-amber-300 hover:underline cursor-pointer">Reset offset</button>
-            </div>
-            <input id="scrubSlider" type="range" min="-18980" max="18980" step="1" value="0" aria-label="Scrub day offset from -18980 to +18980" class="w-full accent-rose-500 cursor-pointer" />
-          </div>
+    <section class="card">
+      <h2 id="guideHeading">Průvodce kombinací</h2>
+      <div class="glyph-header">
+        <div class="glyph-box"><svg width="44" height="44"><use id="glyphUse" href="#glyph-default" /></svg></div>
+        <div>
+          <div id="comboTitle" style="font-size:1.15rem;font-weight:600;">—</div>
+          <div id="comboDomain" class="status" style="margin:0;"></div>
         </div>
       </div>
-
-      <!-- Right sidebar: Ring Reaction Rules + Calibration -->
-      <aside class="xl:col-span-4 space-y-5">
-        <div class="glass-panel rounded-2xl p-5 space-y-4">
-          <h2 class="font-display text-base font-bold text-amber-300 tracking-wide">Ring Reaction Rules</h2>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Each ring reacts to <code class="text-teal-300 font-mono-tech">Δ = JDN − correlation</code>. On a <code class="text-amber-300 font-mono-tech">+1</code> step, each ring rotates by <code class="text-amber-300 font-mono-tech">−360°/N</code> so the active Nawal stays locked beneath the 0° laser.
-          </p>
-          <div id="rulesList" class="space-y-2.5 text-xs"></div>
-        </div>
-
-        <div class="glass-panel rounded-2xl p-5 space-y-3.5">
-          <h3 class="font-display text-sm font-bold text-teal-300 tracking-wide">Ring Calibration Parameters</h3>
-          <label class="block text-xs text-slate-300 space-y-1">
-            <span>Correlation (epoch JDN):</span>
-            <select id="correlationSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono-tech text-slate-100">
-              <option value="584283" selected>GMT 584283 (standard)</option>
-              <option value="584285">GMT alt 584285 (+2 days)</option>
-              <option value="489384">Spinden 489384 (historical comparison)</option>
-            </select>
-          </label>
-          <label class="block text-xs text-slate-300 space-y-1">
-            <span>Haab' annual offset (days, default 348):</span>
-            <input id="haabOffsetInput" type="number" value="348" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono-tech text-slate-100" />
-          </label>
-          <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3 text-xs space-y-1">
-            <div class="text-slate-400">Live telemetry under the laser:</div>
-            <div id="laserReadout" class="font-mono-tech text-amber-100">—</div>
-          </div>
-        </div>
-      </aside>
+      <p id="toneText"></p>
+      <p id="signText"></p>
+      <div id="overrideBox" class="note" style="display:none;"></div>
+      <div id="epistemicBox" class="status" style="margin-top:0.75rem;"></div>
     </section>
+  </main>
 
-    <!-- Colophon -->
-    <footer class="border-t border-amber-400/15 pt-4 pb-2 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span>Maya Calendar — GMT 584283, Tzolk'in, Haab', Lords of the Night &amp; Overhead Laser.</span>
-      <span>Texts and visual elements were created in collaboration with Gemini AI.</span>
-    </footer>
-  </div>
+  <footer class="colophon">Texty a vizuální prvky vznikly ve spolupráci s Gemini AI.</footer>
 
   <script>
+    const GMT_CORRELATION = 584283;
     const TZOLKIN_CYCLE_DAYS = 260;
     const CALENDAR_ROUND_DAYS = 18980;
-    const HAAB_MONTHS = [
-      "Pop", "Wo'", "Sip", "Sotz'", "Sek", "Xul", "Yaxk'in", "Mol", "Ch'en",
-      "Yax", "Sak'", "Keh", "Mak", "K'ank'in", "Muwan", "Pax", "Kayab", "Kumk'u"
-    ];
-    const LORDS_OF_NIGHT = ["G9", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"];
+    const HAAB_MONTHS = ["Pop","Wo'","Sip","Sotz'","Sek","Xul","Yaxk'in","Mol","Ch'en","Yax","Sak'","Keh","Mak","K'ank'in","Muwan","Pax","Kayab","Kumk'u"];
+    const LORDS_OF_NIGHT = ["G9","G1","G2","G3","G4","G5","G6","G7","G8"];
 
-    const ANIMAL_LABELS = [
-      "Crocodile", "Hummingbird", "Bat", "Iguana", "Serpent",
-      "Owl", "Deer", "Rabbit", "Catfish", "Dog",
-      "Monkey", "Stairway", "Reed", "Jaguar", "Eagle",
-      "Wasp", "Earth", "Flint", "Storm", "Sun"
-    ];
-
-    const FALLBACK_TONES = Array.from({ length: 13 }, (_, i) => ({
-      id: i + 1,
-      yucatec: `Tone ${i + 1}`,
-      kiche: `Tone ${i + 1}`,
-      keywords: ["cycle"],
-      summary: "Fallback tone description (local offline mode)."
-    }));
-
-    const FALLBACK_SIGNS = Array.from({ length: 20 }, (_, i) => ({
-      index: i,
-      yucatec: `Sign ${i}`,
-      kiche: `Nawal ${i}`,
-      svg_glyph_id: "glyph-default",
-      domain: "study reference"
-    }));
-
-    let dataStore = {
-      tones: FALLBACK_TONES,
-      signs: FALLBACK_SIGNS,
-      overrides: {},
-      epistemicNote: "Mathematical chronology (GMT 584283, Long Count, and cycle moduli) is distinct from traditional or archetypal interpretations."
+    const I18N = {
+      cs: {
+        title: "Mayský kalendář — Přehled & Průvodce",
+        math: "Chronologie & matematika",
+        returns: "Návraty cyklů",
+        guide: "Průvodce kombinací",
+        laserBtn: "Vrchní laser",
+        today: "Dnes",
+        print: "Tisk",
+        loaded: "Načteno z ./data/*.json",
+        fallback: "Fallback režim (spusť lokální HTTP server pro ./data/*.json).",
+        domainPrefix: "Oblast",
+        tonePrefix: "Tón",
+        signPrefix: "Znamení"
+      },
+      en: {
+        title: "Maya Calendar — Overview & Guide",
+        math: "Chronology & Mathematics",
+        returns: "Cycle Returns",
+        guide: "Combination Guide",
+        laserBtn: "Overhead Laser",
+        today: "Today",
+        print: "Print",
+        loaded: "Loaded from ./data/*.json",
+        fallback: "Fallback mode (run a local HTTP server for ./data/*.json).",
+        domainPrefix: "Domain",
+        tonePrefix: "Tone",
+        signPrefix: "Sign"
+      }
     };
 
-    let baseDateIso = "";
-    let scrubDeltaDays = 0;
-    let currentSnapshot = null;
-    let playTimer = null;
+    let dataStore = { tones: [], signs: [], overrides: {}, epistemicNote: "", epistemicNoteEn: "" };
+    let mode = "overview";
+    let snapshot = null;
 
-    function mod(n, m) {
-      return ((n % m) + m) % m;
-    }
+    const mod = (n, m) => ((n % m) + m) % m;
 
     function toJDN(dateStr) {
       const [y, m, d] = dateStr.split("-").map(Number);
       const a = Math.floor((14 - m) / 12);
       const yAdj = y + 4800 - a;
       const mAdj = m + 12 * a - 3;
-      return (
-        d +
-        Math.floor((153 * mAdj + 2) / 5) +
-        365 * yAdj +
-        Math.floor(yAdj / 4) -
-        Math.floor(yAdj / 100) +
-        Math.floor(yAdj / 400) -
-        32045
-      );
-    }
-
-    function jdnToIso(jdn) {
-      const a = jdn + 32044;
-      const b = Math.floor((4 * a + 3) / 146097);
-      const c = a - Math.floor((146097 * b) / 4);
-      const d = Math.floor((4 * c + 3) / 1461);
-      const e = c - Math.floor((1461 * d) / 4);
-      const m = Math.floor((5 * e + 2) / 153);
-      const day = e - Math.floor((153 * m + 2) / 5) + 1;
-      const month = m + 3 - 12 * Math.floor(m / 10);
-      const year = 100 * b + d - 4800 + Math.floor(m / 10);
-      const pad = (n) => String(n).padStart(2, "0");
-      return `${year}-${pad(month)}-${pad(day)}`;
+      return d + Math.floor((153 * mAdj + 2) / 5) + 365 * yAdj + Math.floor(yAdj / 4) - Math.floor(yAdj / 100) + Math.floor(yAdj / 400) - 32045;
     }
 
     function addDaysIso(dateStr, deltaDays) {
-      return jdnToIso(toJDN(dateStr) + deltaDays);
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d + deltaDays)).toISOString().slice(0, 10);
     }
 
-    function toLongCount(daysSinceEpoch) {
-      let rem = daysSinceEpoch;
-      const baktun = Math.floor(rem / 144000); rem = mod(rem, 144000);
-      const katun = Math.floor(rem / 7200); rem = mod(rem, 7200);
-      const tun = Math.floor(rem / 360); rem = mod(rem, 360);
-      const winal = Math.floor(rem / 20);
-      const kin = mod(rem, 20);
-      return `${baktun}.${katun}.${tun}.${winal}.${kin}`;
+    function toLongCount(days) {
+      let rem = days;
+      const b = Math.floor(rem / 144000); rem = mod(rem, 144000);
+      const k = Math.floor(rem / 7200); rem = mod(rem, 7200);
+      const t = Math.floor(rem / 360); rem = mod(rem, 360);
+      const w = Math.floor(rem / 20);
+      const i = mod(rem, 20);
+      return `${b}.${k}.${t}.${w}.${i}`;
     }
 
-    function toHaabInfo(daysSinceEpoch, haabOffset) {
-      const pos = mod(daysSinceEpoch + haabOffset, 365);
-      if (pos >= 360) {
-        return { pos, label: `${pos - 360} Wayeb'`, isWayeb: true };
-      }
-      const month = HAAB_MONTHS[Math.floor(pos / 20)];
-      const day = pos % 20;
-      return { pos, label: `${day} ${month}`, isWayeb: false };
+    function toHaab(days) {
+      const pos = mod(days + 348, 365);
+      if (pos >= 360) return `${pos - 360} Wayeb'`;
+      return `${pos % 20} ${HAAB_MONTHS[Math.floor(pos / 20)]}`;
     }
 
     function downloadIcs({ dateStr, title, description, uid }) {
       const compact = dateStr.replaceAll("-", "");
-      const safeDesc = description.replace(/\r?\n/g, "\\n");
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Maya Calendar Laser//EN",
-        "BEGIN:VEVENT",
-        `UID:${uid}`,
-        `DTSTAMP:${compact}T000000Z`,
-        `DTSTART;VALUE=DATE:${compact}`,
-        `SUMMARY:${title}`,
-        `DESCRIPTION:${safeDesc}`,
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Maya Calendar//EN","BEGIN:VEVENT",`UID:${uid}`,`DTSTAMP:${compact}T000000Z`,`DTSTART;VALUE=DATE:${compact}`,`SUMMARY:${title}`,`DESCRIPTION:${description.replace(/\r?\n/g,"\\n")}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `maya-${dateStr}.ics`;
-      a.click();
+      a.href = url; a.download = `maya-${dateStr}.ics`; a.click();
       URL.revokeObjectURL(url);
     }
 
+    function readUrlState() {
+      const p = new URLSearchParams(window.location.search);
+      return {
+        date: p.get("date"),
+        mode: p.get("mode") === "laser" ? "laser" : "overview",
+        lang: p.get("lang") === "en" ? "en" : "cs"
+      };
+    }
+
+    function syncUrlState(state) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("date", state.date);
+      url.searchParams.set("mode", state.mode);
+      url.searchParams.set("lang", state.lang);
+      window.history.replaceState({}, "", url.toString());
+    }
+
     async function loadData() {
-      const badge = document.getElementById("dataStatusBadge");
+      const lang = document.getElementById("langSelect").value;
+      const t = I18N[lang];
       try {
         const [tRes, sRes, oRes] = await Promise.all([
           fetch("./data/tones.json"),
           fetch("./data/signs.json"),
           fetch("./data/combinations_overrides.json")
         ]);
-        if (!tRes.ok || !sRes.ok) throw new Error("HTTP error");
-        const tonesJson = await tRes.json();
-        const signsJson = await sRes.json();
-        const overridesJson = oRes.ok ? await oRes.json() : { overrides: {} };
-
+        if (!tRes.ok || !sRes.ok) throw new Error();
+        const tJson = await tRes.json();
+        const sJson = await sRes.json();
+        const oJson = oRes.ok ? await oRes.json() : { overrides: {} };
         dataStore = {
-          tones: tonesJson.tones || FALLBACK_TONES,
-          signs: signsJson.signs || FALLBACK_SIGNS,
-          overrides: overridesJson.overrides || {},
-          epistemicNote: tonesJson.epistemic_note || signsJson.epistemic_note || dataStore.epistemicNote
+          tones: tJson.tones || [],
+          signs: sJson.signs || [],
+          overrides: oJson.overrides || {},
+          epistemicNote: tJson.epistemic_note || "",
+          epistemicNoteEn: tJson.epistemic_note_en || tJson.epistemic_note || ""
         };
-        badge.textContent = "Data: ./data/*.json";
-        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech bg-teal-500/15 text-teal-300 border border-teal-400/35";
+        document.getElementById("status").textContent = t.loaded;
       } catch {
-        badge.textContent = "Data: fallback (offline/file://)";
-        badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-mono-tech bg-amber-500/15 text-amber-300 border border-amber-400/35";
+        dataStore = {
+          tones: Array.from({ length: 13 }, (_, i) => ({ id: i + 1, yucatec: `T${i+1}`, kiche: `T${i+1}`, keywords: [], keywords_en: [], summary: "", summary_en: "" })),
+          signs: Array.from({ length: 20 }, (_, i) => ({ index: i, yucatec: `S${i}`, kiche: `N${i}`, svg_glyph_id: "glyph-default", domain: "", domain_en: "" })),
+          overrides: {},
+          epistemicNote: "",
+          epistemicNoteEn: ""
+        };
+        document.getElementById("status").textContent = t.fallback;
       }
     }
 
-    function buildRingTicks(groupId, radius, count, color, majorEvery = 1) {
-      const g = document.getElementById(groupId);
-      if (!g) return;
-      g.innerHTML = "";
-      for (let i = 0; i < count; i++) {
-        const angle = (i / count) * 2 * Math.PI - Math.PI / 2;
-        const isMajor = i % majorEvery === 0;
-        const r1 = radius - (isMajor ? 8 : 4);
-        const r2 = radius + (isMajor ? 8 : 4);
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", (350 + r1 * Math.cos(angle)).toFixed(1));
-        line.setAttribute("y1", (350 + r1 * Math.sin(angle)).toFixed(1));
-        line.setAttribute("x2", (350 + r2 * Math.cos(angle)).toFixed(1));
-        line.setAttribute("y2", (350 + r2 * Math.sin(angle)).toFixed(1));
-        line.setAttribute("stroke", color);
-        line.setAttribute("stroke-width", isMajor ? "1.8" : "0.8");
-        line.setAttribute("stroke-opacity", isMajor ? "0.85" : "0.35");
-        g.appendChild(line);
-      }
-    }
-
-    function buildAngleTicks() {
-      const g = document.getElementById("angleTicksGroup");
-      if (!g) return;
-      g.innerHTML = "";
-      for (let deg = 0; deg < 360; deg += 30) {
-        const rad = (deg * Math.PI) / 180 - Math.PI / 2;
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", (350 + 332 * Math.cos(rad)).toFixed(1));
-        line.setAttribute("y1", (350 + 332 * Math.sin(rad)).toFixed(1));
-        line.setAttribute("x2", (350 + 344 * Math.cos(rad)).toFixed(1));
-        line.setAttribute("y2", (350 + 344 * Math.sin(rad)).toFixed(1));
-        line.setAttribute("stroke", "#94a3b8");
-        line.setAttribute("stroke-width", "1.2");
-        g.appendChild(line);
-      }
-    }
-
-    function buildAnimalRing(activeSignIdx) {
-      const g = document.getElementById("animalRingItems");
-      if (!g) return;
-      g.innerHTML = "";
-      const radius = 222;
-      for (let i = 0; i < 20; i++) {
-        const sign = dataStore.signs[i] || FALLBACK_SIGNS[i];
-        const deg = (i / 20) * 360;
-        const isActive = i === activeSignIdx;
-        const glyphId = document.getElementById(sign.svg_glyph_id) ? sign.svg_glyph_id : "glyph-default";
-
-        const item = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        item.setAttribute("transform", `translate(350, 350) rotate(${deg}) translate(0, ${-radius})`);
-
-        if (isActive) {
-          const halo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-          halo.setAttribute("r", "19");
-          halo.setAttribute("fill", "rgba(57, 198, 180, 0.22)");
-          halo.setAttribute("stroke", "#ff4d6d");
-          halo.setAttribute("stroke-width", "1.6");
-          item.appendChild(halo);
-        }
-
-        const useEl = document.createElementNS("http://www.w3.org/2000/svg", "use");
-        useEl.setAttribute("href", `#${glyphId}`);
-        useEl.setAttribute("width", "24");
-        useEl.setAttribute("height", "24");
-        useEl.setAttribute("x", "-12");
-        useEl.setAttribute("y", "-16");
-        useEl.setAttribute("color", isActive ? "#39c6b4" : "#e5b55a");
-        item.appendChild(useEl);
-
-        const textEl = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        textEl.setAttribute("x", "0");
-        textEl.setAttribute("y", "14");
-        textEl.setAttribute("text-anchor", "middle");
-        textEl.setAttribute("fill", isActive ? "#ffe4e6" : "#cbd5e1");
-        textEl.setAttribute("class", "ring-animal-label");
-        textEl.textContent = ANIMAL_LABELS[i] || sign.yucatec;
-        item.appendChild(textEl);
-
-        g.appendChild(item);
-      }
-    }
-
-    function renderLaserRules(meta) {
-      const container = document.getElementById("rulesList");
-      const rows = [
-        { name: "Lords of the Night", mod: 9, phase: `${meta.lord} (idx ${meta.lordIdx})`, deg: meta.angles.lord, stepDeg: (360 / 9).toFixed(2), color: "text-purple-300 border-purple-400/30" },
-        { name: "Tzolk'in Tones", mod: 13, phase: `Tone ${meta.tone.id} (${meta.tone.kiche})`, deg: meta.angles.tone, stepDeg: (360 / 13).toFixed(2), color: "text-orange-300 border-orange-400/30" },
-        { name: "Animals / Nawal 20", mod: 20, phase: `${ANIMAL_LABELS[meta.signIdx]} · ${meta.sign.kiche}`, deg: meta.angles.sign, stepDeg: (360 / 20).toFixed(2), color: "text-amber-300 border-amber-400/35" },
-        { name: "Haab' Year", mod: 365, phase: `${meta.haab.label} (${meta.haab.pos}/365)`, deg: meta.angles.haab, stepDeg: (360 / 365).toFixed(3), color: "text-teal-300 border-teal-400/30" },
-        { name: "Calendar Round", mod: 18980, phase: `${meta.roundDay} / 18980`, deg: meta.angles.round, stepDeg: (360 / 18980).toFixed(5), color: "text-sky-300 border-sky-400/30" }
-      ];
-
-      container.innerHTML = rows.map((r) => `
-        <div class="rounded-xl bg-slate-950/80 border ${r.color} p-3 space-y-1">
-          <div class="flex items-center justify-between font-semibold">
-            <span class="${r.color.split(" ")[0]}">${r.name}</span>
-            <span class="font-mono-tech text-slate-300">mod ${r.mod}</span>
-          </div>
-          <div class="text-slate-200">Under laser: <strong>${r.phase}</strong></div>
-          <div class="flex justify-between text-[11px] text-slate-400 font-mono-tech">
-            <span>Angle: ${r.deg.toFixed(1)}°</span>
-            <span>Step/day: −${r.stepDeg}°</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function renderAll(isScrubbing = false) {
-      if (!baseDateIso) return;
-      const effectiveIso = addDaysIso(baseDateIso, scrubDeltaDays);
-      const correlation = Number(document.getElementById("correlationSelect").value) || 584283;
-      const haabOffsetVal = Number(document.getElementById("haabOffsetInput").value);
-      const safeHaabOffset = Number.isFinite(haabOffsetVal) ? haabOffsetVal : 348;
+    function render() {
+      const dateVal = document.getElementById("dateInput").value;
+      if (!dateVal) return;
+      const lang = document.getElementById("langSelect").value;
       const naming = document.getElementById("namingSelect").value;
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
 
-      const jdn = toJDN(effectiveIso);
-      const diff = jdn - correlation;
+      document.getElementById("titleText").textContent = t.title;
+      document.getElementById("mathHeading").textContent = t.math;
+      document.getElementById("returnsHeading").textContent = t.returns;
+      document.getElementById("guideHeading").textContent = t.guide;
+      document.getElementById("modeBtn").textContent = t.laserBtn;
+      document.getElementById("todayBtn").textContent = t.today;
+      document.getElementById("printBtn").textContent = t.print;
 
+      const jdn = toJDN(dateVal);
+      const diff = jdn - GMT_CORRELATION;
       const toneIdx = mod(diff + 3, 13);
       const signIdx = mod(diff + 19, 20);
       const lordIdx = mod(diff, 9);
       const roundDay = mod(diff, CALENDAR_ROUND_DAYS) + 1;
 
-      const tone = dataStore.tones[toneIdx] || FALLBACK_TONES[toneIdx];
-      const sign = dataStore.signs[signIdx] || FALLBACK_SIGNS[signIdx];
+      const tone = dataStore.tones[toneIdx];
+      const sign = dataStore.signs[signIdx];
       const longCount = toLongCount(diff);
-      const haab = toHaabInfo(diff, safeHaabOffset);
+      const haab = toHaab(diff);
       const lord = LORDS_OF_NIGHT[lordIdx];
-      const animalLabel = ANIMAL_LABELS[signIdx] || sign.yucatec;
 
-      const displayLabel = naming === "kiche" ? `${tone.kiche} ${sign.kiche}` : `${tone.id} ${sign.yucatec}`;
-      const subLabel = naming === "kiche"
-        ? `${tone.id} ${sign.kiche} · Yuc. ${tone.id} ${sign.yucatec}`
-        : `K'iche': ${tone.kiche} ${sign.kiche}`;
+      const label = naming === "kiche" ? `${tone.kiche} ${sign.kiche}` : `${tone.id} ${sign.yucatec}`;
+      const nextTz = addDaysIso(dateVal, TZOLKIN_CYCLE_DAYS);
+      const nextCr = addDaysIso(dateVal, CALENDAR_ROUND_DAYS);
 
-      const nextTzolkinDate = addDaysIso(effectiveIso, TZOLKIN_CYCLE_DAYS);
-      const nextRoundDate = addDaysIso(effectiveIso, CALENDAR_ROUND_DAYS);
-
-      document.getElementById("jdnBadge").textContent = `JDN: ${jdn} (Δ ${diff})`;
+      document.getElementById("jdnOut").textContent = String(jdn);
       document.getElementById("lcOut").textContent = longCount;
-      document.getElementById("tzolkinOut").textContent = displayLabel;
-      document.getElementById("haabOut").textContent = haab.label;
+      document.getElementById("tzolkinOut").textContent = label;
+      document.getElementById("haabOut").textContent = haab;
       document.getElementById("lordOut").textContent = lord;
       document.getElementById("roundOut").textContent = `${roundDay} / ${CALENDAR_ROUND_DAYS}`;
-
-      document.getElementById("nextTzolkinOut").textContent = nextTzolkinDate;
-      document.getElementById("nextRoundOut").textContent = nextRoundDate;
-
-      document.getElementById("mathSteps").innerHTML =
-        `Date <strong>${effectiveIso}</strong> · Δ from epoch (<code>${correlation}</code>): <strong>${diff}</strong> d · ` +
-        `tone = <code>((Δ + 3) mod 13) + 1 = ${tone.id}</code> · sign = <code>(Δ + 19) mod 20 = ${signIdx}</code> · Haab' offset = <code>${safeHaabOffset}</code>`;
+      document.getElementById("nextTzolkinOut").textContent = nextTz;
+      document.getElementById("nextRoundOut").textContent = nextCr;
+      document.getElementById("mathSteps").innerHTML = `diff = <strong>${diff}</strong> · tone = <code>${tone.id}</code> · sign = <code>${signIdx}</code>`;
 
       const glyphId = document.getElementById(sign.svg_glyph_id) ? sign.svg_glyph_id : "glyph-default";
       document.getElementById("glyphUse").setAttribute("href", `#${glyphId}`);
-      document.getElementById("laserCenterGlyph").setAttribute("href", `#${glyphId}`);
-      document.getElementById("animalBadge").textContent = `Nawal / Animal: ${animalLabel}`;
-      document.getElementById("comboTitle").textContent = displayLabel;
-      document.getElementById("comboDomain").textContent = `${subLabel} · Domain: ${sign.domain}`;
-      const kwList = Array.isArray(tone.keywords) && tone.keywords.length ? tone.keywords.join(", ") : "cycle";
-      document.getElementById("toneText").textContent =
-        `Tone ${tone.id} (${kwList}): ${tone.summary}`;
-      document.getElementById("signText").textContent =
-        `Day sign: Yucatec ${sign.yucatec} / K'iche' ${sign.kiche} · animal motif: ${animalLabel} (glyph: ${glyphId}).`;
+      document.getElementById("laserGlyph").setAttribute("href", `#${glyphId}`);
 
-      const override = dataStore.overrides[`${tone.id}-${sign.yucatec}`];
-      const overrideBox = document.getElementById("overrideBox");
-      if (override) {
-        overrideBox.classList.remove("hidden");
-        overrideBox.innerHTML = `<strong>Combination note (${override.category}):</strong> ${override.note}`;
+      const domain = lang === "en" ? (sign.domain_en || sign.domain) : sign.domain;
+      const keywords = lang === "en" ? (tone.keywords_en || tone.keywords) : tone.keywords;
+      const summary = lang === "en" ? (tone.summary_en || tone.summary) : tone.summary;
+
+      document.getElementById("comboTitle").textContent = label;
+      document.getElementById("comboDomain").textContent = `${t.domainPrefix}: ${domain}`;
+      document.getElementById("toneText").textContent = `${t.tonePrefix} ${tone.id} (${keywords.join(", ")}): ${summary}`;
+      document.getElementById("signText").textContent = `${t.signPrefix}: ${sign.yucatec} / ${sign.kiche}`;
+
+      const ov = dataStore.overrides[`${tone.id}-${sign.yucatec}`];
+      const ovBox = document.getElementById("overrideBox");
+      if (ov) {
+        ovBox.style.display = "block";
+        const cat = lang === "en" ? (ov.category_en || ov.category) : ov.category;
+        const note = lang === "en" ? (ov.note_en || ov.note) : ov.note;
+        ovBox.innerHTML = `<strong>${cat}:</strong> ${note}`;
       } else {
-        overrideBox.classList.add("hidden");
+        ovBox.style.display = "none";
       }
-      document.getElementById("epistemicBox").textContent = dataStore.epistemicNote;
 
-      buildAnimalRing(signIdx);
+      document.getElementById("epistemicBox").textContent = lang === "en" ? dataStore.epistemicNoteEn : dataStore.epistemicNote;
 
-      const angles = {
-        lord: -(lordIdx / 9) * 360,
-        tone: -(toneIdx / 13) * 360,
-        sign: -(signIdx / 20) * 360,
-        haab: -(haab.pos / 365) * 360,
-        round: -((roundDay - 1) / CALENDAR_ROUND_DAYS) * 360
-      };
+      const laserWrap = document.getElementById("laserWrap");
+      laserWrap.classList.toggle("visible", mode === "laser");
+      document.getElementById("modeBtn").classList.toggle("active", mode === "laser");
+      document.getElementById("ringTone").style.transform = `rotate(${-(toneIdx * (360 / 13))}deg)`;
+      document.getElementById("ringSign").style.transform = `rotate(${-(signIdx * (360 / 20))}deg)`;
+      document.getElementById("ringRound").style.transform = `rotate(${-((roundDay / CALENDAR_ROUND_DAYS) * 360)}deg)`;
 
-      const setRing = (id, deg) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.toggle("scrubbing", isScrubbing);
-        el.style.transform = `rotate(${deg.toFixed(2)}deg)`;
-      };
-
-      setRing("ringLord", angles.lord);
-      setRing("ringTone", angles.tone);
-      setRing("ringSign", angles.sign);
-      setRing("ringHaab", angles.haab);
-      setRing("ringRound", angles.round);
-
-      document.getElementById("laserCenterLc").textContent = longCount;
-      document.getElementById("laserCenterCombo").textContent = displayLabel;
-      document.getElementById("laserCenterAnimal").textContent = animalLabel.toUpperCase();
-      document.getElementById("laserCoordsPill").textContent = `${effectiveIso} | ${animalLabel} | ${lord}`;
-      const signStr = scrubDeltaDays >= 0 ? "+" : "";
-      const dayWord = Math.abs(scrubDeltaDays) === 1 ? "day" : "days";
-      document.getElementById("laserReadout").textContent =
-        `${effectiveIso} (Δ${signStr}${scrubDeltaDays} d) → ${longCount} | ${displayLabel} (${animalLabel}) | ${haab.label} | ${lord}`;
-      document.getElementById("scrubDeltaLabel").textContent = `${signStr}${scrubDeltaDays} ${dayWord}`;
-
-      renderLaserRules({ lord, lordIdx, tone, sign, signIdx, haab, roundDay, angles });
-
-      currentSnapshot = {
-        dateVal: effectiveIso,
-        displayLabel,
-        longCount,
-        haab: haab.label,
-        lord,
-        nextTzolkinDate,
-        nextRoundDate
-      };
+      snapshot = { dateVal, label, longCount, haab, lord, nextTz, nextCr };
+      syncUrlState({ date: dateVal, mode, lang });
     }
 
-    function setMode(mode) {
-      const isLaser = mode === "laser";
-      document.getElementById("overviewView").classList.toggle("hidden", isLaser);
-      document.getElementById("overviewView").classList.toggle("grid", !isLaser);
-      document.getElementById("laserView").classList.toggle("hidden", !isLaser);
-      document.getElementById("laserView").classList.toggle("grid", isLaser);
-
-      const ovBtn = document.getElementById("modeOverviewBtn");
-      const lsBtn = document.getElementById("modeLaserBtn");
-      ovBtn.className = !isLaser
-        ? "px-4 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 transition cursor-pointer"
-        : "px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer";
-      lsBtn.className = isLaser
-        ? "px-4 py-2.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-rose-600 to-rose-500 text-white transition cursor-pointer flex items-center gap-2"
-        : "px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer flex items-center gap-2";
-      ovBtn.setAttribute("aria-selected", String(!isLaser));
-      lsBtn.setAttribute("aria-selected", String(isLaser));
+    function shiftDate(days) {
+      document.getElementById("dateInput").value = addDaysIso(document.getElementById("dateInput").value, days);
+      render();
     }
 
-    function stopPlayback() {
-      if (playTimer) {
-        clearInterval(playTimer);
-        playTimer = null;
-      }
-      document.getElementById("playBtn").textContent = "▶ Play";
-    }
+    document.getElementById("dateInput").addEventListener("change", render);
+    document.getElementById("namingSelect").addEventListener("change", render);
+    document.getElementById("langSelect").addEventListener("change", async () => { await loadData(); render(); });
+    document.getElementById("modeBtn").addEventListener("click", () => { mode = mode === "laser" ? "overview" : "laser"; render(); });
+    document.getElementById("todayBtn").addEventListener("click", () => { document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10); render(); });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("stepPrevBtn").addEventListener("click", () => shiftDate(-1));
+    document.getElementById("stepNextBtn").addEventListener("click", () => shiftDate(1));
+    document.getElementById("stepTzBtn").addEventListener("click", () => shiftDate(260));
+    document.getElementById("exportDayBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.dateVal, title: `Maya: ${snapshot.label}`, description: `Long Count: ${snapshot.longCount}\nHaab': ${snapshot.haab}\nLord: ${snapshot.lord}`, uid: `day-${snapshot.dateVal}@maya` }));
+    document.getElementById("exportTzolkinBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.nextTz, title: `Tzolk'in Return: ${snapshot.label}`, description: `From ${snapshot.dateVal}`, uid: `tz-${snapshot.nextTz}@maya` }));
+    document.getElementById("exportRoundBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.nextCr, title: `Calendar Round Return: ${snapshot.label}`, description: `From ${snapshot.dateVal}`, uid: `cr-${snapshot.nextCr}@maya` }));
 
-    function togglePlayback() {
-      if (playTimer) {
-        stopPlayback();
-        return;
-      }
-      const daysPerSec = Number(document.getElementById("playSpeedSelect").value) || 9;
-      const intervalMs = Math.max(80, Math.round(1000 / daysPerSec));
-      document.getElementById("playBtn").textContent = "❚❚ Pause";
-      playTimer = setInterval(() => {
-        scrubDeltaDays += 1;
-        const slider = document.getElementById("scrubSlider");
-        if (scrubDeltaDays >= Number(slider.min) && scrubDeltaDays <= Number(slider.max)) {
-          slider.value = String(scrubDeltaDays);
-        }
-        renderAll(true);
-      }, intervalMs);
-    }
-
-    window.addEventListener("DOMContentLoaded", async () => {
-      buildAngleTicks();
-      buildRingTicks("ticksRound", 316, 60, "#38bdf8", 5);
-      buildRingTicks("ticksHaab", 274, 36, "#39c6b4", 2);
-      buildRingTicks("ticksTone", 166, 13, "#fdba74", 1);
-      buildRingTicks("ticksLord", 118, 9, "#d8b4fe", 1);
-
+    (async () => {
+      const init = readUrlState();
+      document.getElementById("langSelect").value = init.lang;
+      mode = init.mode;
+      document.getElementById("dateInput").value = init.date || new Date().toISOString().slice(0, 10);
       await loadData();
-
-      const dateInput = document.getElementById("dateInput");
-      baseDateIso = new Date().toISOString().slice(0, 10);
-      dateInput.value = baseDateIso;
-
-      document.getElementById("modeOverviewBtn").addEventListener("click", () => {
-        stopPlayback();
-        setMode("overview");
-      });
-      document.getElementById("modeLaserBtn").addEventListener("click", () => setMode("laser"));
-
-      document.querySelectorAll(".ring-toggle").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const ring = document.getElementById(btn.dataset.ring);
-          if (!ring) return;
-          const hidden = ring.style.opacity === "0.08";
-          ring.style.opacity = hidden ? "1" : "0.08";
-          btn.classList.toggle("opacity-45", !hidden);
-        });
-      });
-
-      dateInput.addEventListener("change", () => {
-        stopPlayback();
-        baseDateIso = dateInput.value;
-        scrubDeltaDays = 0;
-        document.getElementById("scrubSlider").value = "0";
-        renderAll(false);
-      });
-
-      document.getElementById("todayBtn").addEventListener("click", () => {
-        stopPlayback();
-        baseDateIso = new Date().toISOString().slice(0, 10);
-        dateInput.value = baseDateIso;
-        scrubDeltaDays = 0;
-        document.getElementById("scrubSlider").value = "0";
-        renderAll(false);
-      });
-
-      document.getElementById("namingSelect").addEventListener("change", () => renderAll(false));
-      document.getElementById("correlationSelect").addEventListener("change", () => renderAll(false));
-      document.getElementById("haabOffsetInput").addEventListener("input", () => renderAll(false));
-
-      document.querySelectorAll(".step-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          stopPlayback();
-          scrubDeltaDays += Number(btn.dataset.step) || 0;
-          const slider = document.getElementById("scrubSlider");
-          if (scrubDeltaDays >= Number(slider.min) && scrubDeltaDays <= Number(slider.max)) {
-            slider.value = String(scrubDeltaDays);
-          }
-          renderAll(false);
-        });
-      });
-
-      document.getElementById("playBtn").addEventListener("click", togglePlayback);
-      document.getElementById("playSpeedSelect").addEventListener("change", () => {
-        if (playTimer) {
-          stopPlayback();
-          togglePlayback();
-        }
-      });
-
-      const slider = document.getElementById("scrubSlider");
-      slider.addEventListener("input", () => {
-        stopPlayback();
-        scrubDeltaDays = Number(slider.value) || 0;
-        renderAll(true);
-      });
-
-      document.getElementById("resetScrubBtn").addEventListener("click", () => {
-        stopPlayback();
-        scrubDeltaDays = 0;
-        slider.value = "0";
-        renderAll(false);
-      });
-
-      document.getElementById("exportDayBtn").addEventListener("click", () => {
-        if (!currentSnapshot) return;
-        downloadIcs({
-          dateStr: currentSnapshot.dateVal,
-          title: `Maya Day: ${currentSnapshot.displayLabel}`,
-          description: `Long Count: ${currentSnapshot.longCount}\nHaab': ${currentSnapshot.haab}\nLord of the Night: ${currentSnapshot.lord}`,
-          uid: `day-${currentSnapshot.dateVal}@maya-laser`
-        });
-      });
-
-      document.getElementById("exportTzolkinBtn").addEventListener("click", () => {
-        if (!currentSnapshot) return;
-        downloadIcs({
-          dateStr: currentSnapshot.nextTzolkinDate,
-          title: `Tzolk'in Return: ${currentSnapshot.displayLabel}`,
-          description: `260-day return of the day from ${currentSnapshot.dateVal} (${currentSnapshot.longCount}).`,
-          uid: `tzolkin-${currentSnapshot.nextTzolkinDate}@maya-laser`
-        });
-      });
-
-      document.getElementById("exportRoundBtn").addEventListener("click", () => {
-        if (!currentSnapshot) return;
-        downloadIcs({
-          dateStr: currentSnapshot.nextRoundDate,
-          title: `Calendar Round Return: ${currentSnapshot.displayLabel}`,
-          description: `18,980-day return of the Tzolk'in + Haab' combination from ${currentSnapshot.dateVal}.`,
-          uid: `round-${currentSnapshot.nextRoundDate}@maya-laser`
-        });
-      });
-
-      renderAll(false);
-    });
+      render();
+    })();
   </script>
 </body>
 </html>
