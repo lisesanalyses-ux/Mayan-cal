@@ -1,25 +1,475 @@
-<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
-  <defs>
-    <g id="glyph-imix" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M10 34 C10 16, 38 16, 38 34" /><circle cx="24" cy="18" r="4" fill="currentColor" /></g>
-    <g id="glyph-ik" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M12 16 H36 V32 H12 Z" /><path d="M18 24 H30 M24 16 V32" /></g>
-    <g id="glyph-akbal" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="16" /><path d="M12 24 H36 M24 12 V24" /></g>
-    <g id="glyph-kan" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><ellipse cx="24" cy="24" rx="10" ry="15" /><circle cx="24" cy="24" r="3.2" fill="currentColor" /></g>
-    <g id="glyph-chikchan" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M9 31 Q17 11 24 24 T39 17" /><circle cx="39" cy="17" r="2.5" fill="currentColor" /></g>
-    <g id="glyph-kimi" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="22" r="11" /><path d="M16 36 H32 M20 20 L28 26 M28 20 L20 26" /></g>
-    <g id="glyph-manik" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M24 9 V39 M14 19 L24 9 L34 19 M17 31 H31" /></g>
-    <g id="glyph-lamat" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="5" fill="currentColor" /><circle cx="14" cy="14" r="2.5" fill="currentColor" /><circle cx="34" cy="14" r="2.5" fill="currentColor" /><circle cx="14" cy="34" r="2.5" fill="currentColor" /><circle cx="34" cy="34" r="2.5" fill="currentColor" /></g>
-    <g id="glyph-muluk" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M15 11 Q24 24 15 37 M33 11 Q24 24 33 37" /></g>
-    <g id="glyph-ok" stroke="currentColor" fill="none" stroke-width="1.9"><rect x="12" y="12" width="24" height="24" rx="5" /><path d="M12 24 H36 M24 18 V30" /></g>
-    <g id="glyph-chuwen" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="15" stroke-dasharray="5 4" /><circle cx="24" cy="24" r="6" /><path d="M24 9 V15 M24 33 V39" /></g>
-    <g id="glyph-eb" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M12 35 L24 11 L36 35 Z" /><circle cx="24" cy="27" r="2.5" fill="currentColor" /></g>
-    <g id="glyph-ben" stroke="currentColor" fill="none" stroke-width="1.9"><rect x="11" y="11" width="26" height="26" rx="4" stroke-opacity="0.35" /><path d="M16 12 V36 M24 12 V36 M32 12 V36" /></g>
-    <g id="glyph-ix" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="17" stroke-opacity="0.35" /><path d="M12 13 L36 35 M36 13 L12 35" /><circle cx="24" cy="24" r="3.5" fill="currentColor" /></g>
-    <g id="glyph-men" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="16" /><path d="M11 24 L24 11 L37 24 L24 37 Z" /><circle cx="24" cy="24" r="2.5" fill="currentColor" /></g>
-    <g id="glyph-kib" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="15" /><circle cx="24" cy="24" r="4.5" fill="currentColor" /><path d="M24 9 V14 M24 34 V39" /></g>
-    <g id="glyph-kaban" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="16" /><path d="M10 24 C17 13, 31 35, 38 24" /><circle cx="24" cy="24" r="3.2" fill="currentColor" /></g>
-    <g id="glyph-etznab" stroke="currentColor" fill="none" stroke-width="1.9"><polygon points="24,7 38,24 24,41 10,24" /><path d="M24 7 V41 M16 24 H32" /></g>
-    <g id="glyph-kawak" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M10 19 Q18 10 24 19 T38 19" /><path d="M10 31 Q18 22 24 31 T38 31" /></g>
-    <g id="glyph-ajaw" stroke="currentColor" fill="none" stroke-width="1.9"><rect x="9" y="9" width="30" height="30" rx="6" /><circle cx="24" cy="24" r="8.5" /><circle cx="24" cy="24" r="2.5" fill="currentColor" /></g>
-    <g id="glyph-default" stroke="currentColor" fill="none" stroke-width="1.9"><polygon points="24,6 42,24 24,42 6,24" /></g>
-  </defs>
-</svg>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayský kalendář — Maya Calendar</title>
+  <style>
+    :root {
+      --bg: #0b1012;
+      --panel: #131c1f;
+      --panel-2: #1a262a;
+      --text: #eef3f1;
+      --muted: #9eb0ab;
+      --jade: #28a37b;
+      --gold: #dfb05b;
+      --border: #2a3c41;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132224 0%, var(--bg) 58%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(19, 28, 31, 0.92);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.02em; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+    input, select, button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.88rem;
+    }
+    button { cursor: pointer; }
+    button:hover, button.active { border-color: var(--gold); color: var(--gold); }
+    main {
+      max-width: 1180px;
+      margin: 1.4rem auto;
+      padding: 0 1.5rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.2rem;
+    }
+    @media (max-width: 920px) { main { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.3rem;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1rem; color: var(--gold); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.73rem;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status { font-size: 0.84rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .note {
+      margin-top: 0.75rem;
+      padding: 0.72rem;
+      border-left: 3px solid var(--jade);
+      background: var(--panel-2);
+      border-radius: 4px;
+      font-size: 0.88rem;
+    }
+    .glyph-header { display: flex; gap: 0.9rem; align-items: center; margin-bottom: 0.5rem; }
+    .glyph-box {
+      width: 58px; height: 58px; flex: 0 0 58px;
+      display: grid; place-items: center;
+      border-radius: 10px; background: var(--panel-2);
+      border: 1px solid var(--border); color: var(--gold);
+    }
+    .returns-list { display: grid; gap: 0.6rem; margin-top: 0.55rem; }
+    .return-row {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      align-items: center; justify-content: space-between;
+      padding: 0.65rem 0.8rem; border-radius: 8px;
+      background: var(--panel-2); border: 1px solid var(--border);
+    }
+    .laser-wrap {
+      display: none;
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .laser-wrap.visible { display: block; }
+    .ring { transition: transform 360ms ease-out; transform-origin: 150px 150px; }
+    .colophon {
+      max-width: 1180px;
+      margin: 0 auto 2rem;
+      padding: 0 1.5rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    code { color: var(--gold); }
+    @media print {
+      header, .returns-list, button, #laserControls { display: none !important; }
+      body { background: #fff; color: #111; }
+      .card { border-color: #999; background: #fff; color: #111; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <g id="glyph-imix" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M10 34 C10 16, 38 16, 38 34" /><circle cx="24" cy="18" r="4" fill="currentColor" /></g>
+      <g id="glyph-ik" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M12 16 H36 V32 H12 Z" /><path d="M18 24 H30 M24 16 V32" /></g>
+      <g id="glyph-akbal" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="16" /><path d="M12 24 H36 M24 12 V24" /></g>
+      <g id="glyph-kan" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><ellipse cx="24" cy="24" rx="10" ry="15" /><circle cx="24" cy="24" r="3.2" fill="currentColor" /></g>
+      <g id="glyph-chikchan" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M9 31 Q17 11 24 24 T39 17" /><circle cx="39" cy="17" r="2.5" fill="currentColor" /></g>
+      <g id="glyph-kimi" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="22" r="11" /><path d="M16 36 H32 M20 20 L28 26 M28 20 L20 26" /></g>
+      <g id="glyph-manik" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M24 9 V39 M14 19 L24 9 L34 19 M17 31 H31" /></g>
+      <g id="glyph-lamat" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="5" fill="currentColor" /><circle cx="14" cy="14" r="2.5" fill="currentColor" /><circle cx="34" cy="14" r="2.5" fill="currentColor" /><circle cx="14" cy="34" r="2.5" fill="currentColor" /><circle cx="34" cy="34" r="2.5" fill="currentColor" /></g>
+      <g id="glyph-muluk" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M15 11 Q24 24 15 37 M33 11 Q24 24 33 37" /></g>
+      <g id="glyph-ok" stroke="currentColor" fill="none" stroke-width="1.9"><rect x="12" y="12" width="24" height="24" rx="5" /><path d="M12 24 H36 M24 18 V30" /></g>
+      <g id="glyph-chuwen" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="15" stroke-dasharray="5 4" /><circle cx="24" cy="24" r="6" /><path d="M24 9 V15 M24 33 V39" /></g>
+      <g id="glyph-eb" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M12 35 L24 11 L36 35 Z" /><circle cx="24" cy="27" r="2.5" fill="currentColor" /></g>
+      <g id="glyph-ben" stroke="currentColor" fill="none" stroke-width="1.9"><rect x="11" y="11" width="26" height="26" rx="4" stroke-opacity="0.35" /><path d="M16 12 V36 M24 12 V36 M32 12 V36" /></g>
+      <g id="glyph-ix" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="17" stroke-opacity="0.35" /><path d="M12 13 L36 35 M36 13 L12 35" /><circle cx="24" cy="24" r="3.5" fill="currentColor" /></g>
+      <g id="glyph-men" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="16" /><path d="M11 24 L24 11 L37 24 L24 37 Z" /><circle cx="24" cy="24" r="2.5" fill="currentColor" /></g>
+      <g id="glyph-kib" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="15" /><circle cx="24" cy="24" r="4.5" fill="currentColor" /><path d="M24 9 V14 M24 34 V39" /></g>
+      <g id="glyph-kaban" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="16" /><path d="M10 24 C17 13, 31 35, 38 24" /><circle cx="24" cy="24" r="3.2" fill="currentColor" /></g>
+      <g id="glyph-etznab" stroke="currentColor" fill="none" stroke-width="1.9"><polygon points="24,7 38,24 24,41 10,24" /><path d="M24 7 V41 M16 24 H32" /></g>
+      <g id="glyph-kawak" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M10 19 Q18 10 24 19 T38 19" /><path d="M10 31 Q18 22 24 31 T38 31" /></g>
+      <g id="glyph-ajaw" stroke="currentColor" fill="none" stroke-width="1.9"><rect x="9" y="9" width="30" height="30" rx="6" /><circle cx="24" cy="24" r="8.5" /><circle cx="24" cy="24" r="2.5" fill="currentColor" /></g>
+      <g id="glyph-default" stroke="currentColor" fill="none" stroke-width="1.9"><polygon points="24,6 42,24 24,42 6,24" /></g>
+    </defs>
+  </svg>
+
+  <header>
+    <div>
+      <h1 id="titleText">Mayský kalendář — Přehled &amp; Průvodce</h1>
+      <div id="status" class="status">Načítám datovou vrstvu…</div>
+    </div>
+    <div class="controls">
+      <input id="dateInput" type="date" />
+      <select id="namingSelect">
+        <option value="yucatec">Yucatec</option>
+        <option value="kiche">K'iche' (Cholq'ij)</option>
+      </select>
+      <select id="langSelect">
+        <option value="cs">CS</option>
+        <option value="en">EN</option>
+      </select>
+      <button id="modeBtn" type="button">Vrchní laser</button>
+      <button id="todayBtn" type="button">Dnes</button>
+      <button id="printBtn" type="button">Tisk</button>
+      <button id="exportDayBtn" type="button">.ics</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="mathHeading">Chronologie &amp; matematika</h2>
+      <div class="grid-2">
+        <div><span class="badge">JDN (GMT 584283)</span><div id="jdnOut">—</div></div>
+        <div><span class="badge">Long Count</span><div id="lcOut">—</div></div>
+        <div><span class="badge">Tzolk'in</span><div id="tzolkinOut">—</div></div>
+        <div><span class="badge">Haab'</span><div id="haabOut">—</div></div>
+        <div><span class="badge">Lords of Night</span><div id="lordOut">—</div></div>
+        <div><span class="badge">18 980</span><div id="roundOut">—</div></div>
+      </div>
+      <div id="mathSteps" class="note"></div>
+
+      <div id="laserWrap" class="laser-wrap">
+        <div id="laserControls" class="controls" style="justify-content:center;margin-bottom:0.6rem;">
+          <button id="stepPrevBtn" type="button">-1</button>
+          <button id="stepNextBtn" type="button">+1</button>
+          <button id="stepTzBtn" type="button">+260</button>
+        </div>
+        <svg viewBox="0 0 300 300" width="280" height="280" style="max-width:100%;">
+          <circle cx="150" cy="150" r="132" fill="none" stroke="#2a3c41" stroke-width="2" />
+          <g id="ringRound" class="ring"><circle cx="150" cy="150" r="120" fill="none" stroke="#28a37b" stroke-dasharray="6 8" stroke-width="2" /></g>
+          <g id="ringSign" class="ring"><circle cx="150" cy="150" r="92" fill="none" stroke="#dfb05b" stroke-dasharray="14 6" stroke-width="2.5" /></g>
+          <g id="ringTone" class="ring"><circle cx="150" cy="150" r="64" fill="none" stroke="#9eb0ab" stroke-dasharray="4 6" stroke-width="2" /></g>
+          <line x1="150" y1="8" x2="150" y2="150" stroke="#e5534b" stroke-width="1.5" stroke-dasharray="3 3" />
+          <circle cx="150" cy="150" r="24" fill="#1a262a" stroke="#dfb05b" stroke-width="1.5" />
+          <use id="laserGlyph" href="#glyph-default" x="126" y="126" width="48" height="48" style="color:#dfb05b;" />
+        </svg>
+      </div>
+
+      <h2 style="margin-top:1.1rem;" id="returnsHeading">Návraty cyklů</h2>
+      <div class="returns-list">
+        <div class="return-row">
+          <div><span class="badge">+260</span><div id="nextTzolkinOut">—</div></div>
+          <button id="exportTzolkinBtn" type="button">.ics</button>
+        </div>
+        <div class="return-row">
+          <div><span class="badge">+18 980</span><div id="nextRoundOut">—</div></div>
+          <button id="exportRoundBtn" type="button">.ics</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="guideHeading">Průvodce kombinací</h2>
+      <div class="glyph-header">
+        <div class="glyph-box"><svg width="44" height="44"><use id="glyphUse" href="#glyph-default" /></svg></div>
+        <div>
+          <div id="comboTitle" style="font-size:1.15rem;font-weight:600;">—</div>
+          <div id="comboDomain" class="status" style="margin:0;"></div>
+        </div>
+      </div>
+      <p id="toneText"></p>
+      <p id="signText"></p>
+      <div id="overrideBox" class="note" style="display:none;"></div>
+      <div id="epistemicBox" class="status" style="margin-top:0.75rem;"></div>
+    </section>
+  </main>
+
+  <footer id="colophonText" class="colophon">Texty a vizuální prvky vznikly ve spolupráci s Gemini AI.</footer>
+
+  <script>
+    const GMT_CORRELATION = 584283;
+    const TZOLKIN_CYCLE_DAYS = 260;
+    const CALENDAR_ROUND_DAYS = 18980;
+    const HAAB_MONTHS = ["Pop","Wo'","Sip","Sotz'","Sek","Xul","Yaxk'in","Mol","Ch'en","Yax","Sak'","Keh","Mak","K'ank'in","Muwan","Pax","Kayab","Kumk'u"];
+    const LORDS_OF_NIGHT = ["G9","G1","G2","G3","G4","G5","G6","G7","G8"];
+
+    const I18N = {
+      cs: {
+        title: "Mayský kalendář — Přehled & Průvodce",
+        math: "Chronologie & matematika",
+        returns: "Návraty cyklů",
+        guide: "Průvodce kombinací",
+        laserBtn: "Vrchní laser",
+        today: "Dnes",
+        print: "Tisk",
+        loaded: "Načteno z ./data/*.json",
+        fallback: "Fallback režim (spusť lokální HTTP server pro ./data/*.json).",
+        domainPrefix: "Oblast",
+        tonePrefix: "Tón",
+        signPrefix: "Znamení",
+        colophon: "Texty a vizuální prvky vznikly ve spolupráci s Gemini AI."
+      },
+      en: {
+        title: "Maya Calendar — Overview & Guide",
+        math: "Chronology & Mathematics",
+        returns: "Cycle Returns",
+        guide: "Combination Guide",
+        laserBtn: "Overhead Laser",
+        today: "Today",
+        print: "Print",
+        loaded: "Loaded from ./data/*.json",
+        fallback: "Fallback mode (run a local HTTP server for ./data/*.json).",
+        domainPrefix: "Domain",
+        tonePrefix: "Tone",
+        signPrefix: "Sign",
+        colophon: "Texts and visual elements were created in collaboration with Gemini AI."
+      }
+    };
+
+    let dataStore = { tones: [], signs: [], overrides: {}, epistemicNote: "", epistemicNoteEn: "" };
+    let mode = "overview";
+    let snapshot = null;
+
+    const mod = (n, m) => ((n % m) + m) % m;
+
+    function toJDN(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const a = Math.floor((14 - m) / 12);
+      const yAdj = y + 4800 - a;
+      const mAdj = m + 12 * a - 3;
+      return d + Math.floor((153 * mAdj + 2) / 5) + 365 * yAdj + Math.floor(yAdj / 4) - Math.floor(yAdj / 100) + Math.floor(yAdj / 400) - 32045;
+    }
+
+    function addDaysIso(dateStr, deltaDays) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d + deltaDays)).toISOString().slice(0, 10);
+    }
+
+    function toLongCount(days) {
+      let rem = days;
+      const b = Math.floor(rem / 144000); rem = mod(rem, 144000);
+      const k = Math.floor(rem / 7200); rem = mod(rem, 7200);
+      const t = Math.floor(rem / 360); rem = mod(rem, 360);
+      const w = Math.floor(rem / 20);
+      const i = mod(rem, 20);
+      return `${b}.${k}.${t}.${w}.${i}`;
+    }
+
+    function toHaab(days) {
+      const pos = mod(days + 348, 365);
+      if (pos >= 360) return `${pos - 360} Wayeb'`;
+      return `${pos % 20} ${HAAB_MONTHS[Math.floor(pos / 20)]}`;
+    }
+
+    function downloadIcs({ dateStr, title, description, uid }) {
+      const compact = dateStr.replaceAll("-", "");
+      const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Maya Calendar//EN","BEGIN:VEVENT",`UID:${uid}`,`DTSTAMP:${compact}T000000Z`,`DTSTART;VALUE=DATE:${compact}`,`SUMMARY:${title}`,`DESCRIPTION:${description.replace(/\r?\n/g,"\\n")}`,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `maya-${dateStr}.ics`; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function readUrlState() {
+      const p = new URLSearchParams(window.location.search);
+      return {
+        date: p.get("date"),
+        mode: p.get("mode") === "laser" ? "laser" : "overview",
+        lang: p.get("lang") === "en" ? "en" : "cs"
+      };
+    }
+
+    function syncUrlState(state) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("date", state.date);
+      url.searchParams.set("mode", state.mode);
+      url.searchParams.set("lang", state.lang);
+      window.history.replaceState({}, "", url.toString());
+    }
+
+    async function loadData() {
+      const lang = document.getElementById("langSelect").value;
+      const t = I18N[lang];
+      try {
+        const [tRes, sRes, oRes] = await Promise.all([
+          fetch("./data/tones.json"),
+          fetch("./data/signs.json"),
+          fetch("./data/combinations_overrides.json")
+        ]);
+        if (!tRes.ok || !sRes.ok) throw new Error();
+        const tJson = await tRes.json();
+        const sJson = await sRes.json();
+        const oJson = oRes.ok ? await oRes.json() : { overrides: {} };
+        dataStore = {
+          tones: tJson.tones || [],
+          signs: sJson.signs || [],
+          overrides: oJson.overrides || {},
+          epistemicNote: tJson.epistemic_note || "",
+          epistemicNoteEn: tJson.epistemic_note_en || tJson.epistemic_note || ""
+        };
+        document.getElementById("status").textContent = t.loaded;
+      } catch {
+        dataStore = {
+          tones: Array.from({ length: 13 }, (_, i) => ({ id: i + 1, yucatec: `T${i+1}`, kiche: `T${i+1}`, keywords: [], keywords_en: [], summary: "", summary_en: "" })),
+          signs: Array.from({ length: 20 }, (_, i) => ({ index: i, yucatec: `S${i}`, kiche: `N${i}`, svg_glyph_id: "glyph-default", domain: "", domain_en: "" })),
+          overrides: {},
+          epistemicNote: "",
+          epistemicNoteEn: ""
+        };
+        document.getElementById("status").textContent = t.fallback;
+      }
+    }
+
+    function render() {
+      const dateVal = document.getElementById("dateInput").value;
+      if (!dateVal) return;
+      const lang = document.getElementById("langSelect").value;
+      const naming = document.getElementById("namingSelect").value;
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+
+      document.getElementById("titleText").textContent = t.title;
+      document.getElementById("mathHeading").textContent = t.math;
+      document.getElementById("returnsHeading").textContent = t.returns;
+      document.getElementById("guideHeading").textContent = t.guide;
+      document.getElementById("modeBtn").textContent = t.laserBtn;
+      document.getElementById("todayBtn").textContent = t.today;
+      document.getElementById("printBtn").textContent = t.print;
+      document.getElementById("colophonText").textContent = t.colophon;
+
+      const jdn = toJDN(dateVal);
+      const diff = jdn - GMT_CORRELATION;
+      const toneIdx = mod(diff + 3, 13);
+      const signIdx = mod(diff + 19, 20);
+      const lordIdx = mod(diff, 9);
+      const roundDay = mod(diff, CALENDAR_ROUND_DAYS) + 1;
+
+      const tone = dataStore.tones[toneIdx];
+      const sign = dataStore.signs[signIdx];
+      const longCount = toLongCount(diff);
+      const haab = toHaab(diff);
+      const lord = LORDS_OF_NIGHT[lordIdx];
+
+      const label = naming === "kiche" ? `${tone.kiche} ${sign.kiche}` : `${tone.id} ${sign.yucatec}`;
+      const nextTz = addDaysIso(dateVal, TZOLKIN_CYCLE_DAYS);
+      const nextCr = addDaysIso(dateVal, CALENDAR_ROUND_DAYS);
+
+      document.getElementById("jdnOut").textContent = String(jdn);
+      document.getElementById("lcOut").textContent = longCount;
+      document.getElementById("tzolkinOut").textContent = label;
+      document.getElementById("haabOut").textContent = haab;
+      document.getElementById("lordOut").textContent = lord;
+      document.getElementById("roundOut").textContent = `${roundDay} / ${CALENDAR_ROUND_DAYS}`;
+      document.getElementById("nextTzolkinOut").textContent = nextTz;
+      document.getElementById("nextRoundOut").textContent = nextCr;
+      document.getElementById("mathSteps").innerHTML = `diff = <strong>${diff}</strong> · tone = <code>${tone.id}</code> · sign = <code>${signIdx}</code>`;
+
+      const glyphId = document.getElementById(sign.svg_glyph_id) ? sign.svg_glyph_id : "glyph-default";
+      document.getElementById("glyphUse").setAttribute("href", `#${glyphId}`);
+      document.getElementById("laserGlyph").setAttribute("href", `#${glyphId}`);
+
+      const domain = lang === "en" ? (sign.domain_en || sign.domain) : sign.domain;
+      const keywords = lang === "en" ? (tone.keywords_en || tone.keywords) : tone.keywords;
+      const summary = lang === "en" ? (tone.summary_en || tone.summary) : tone.summary;
+
+      document.getElementById("comboTitle").textContent = label;
+      document.getElementById("comboDomain").textContent = `${t.domainPrefix}: ${domain}`;
+      document.getElementById("toneText").textContent = `${t.tonePrefix} ${tone.id} (${keywords.join(", ")}): ${summary}`;
+      document.getElementById("signText").textContent = `${t.signPrefix}: ${sign.yucatec} / ${sign.kiche}`;
+
+      const ov = dataStore.overrides[`${tone.id}-${sign.yucatec}`];
+      const ovBox = document.getElementById("overrideBox");
+      if (ov) {
+        ovBox.style.display = "block";
+        const cat = lang === "en" ? (ov.category_en || ov.category) : ov.category;
+        const note = lang === "en" ? (ov.note_en || ov.note) : ov.note;
+        ovBox.innerHTML = `<strong>${cat}:</strong> ${note}`;
+      } else {
+        ovBox.style.display = "none";
+      }
+
+      document.getElementById("epistemicBox").textContent = lang === "en" ? dataStore.epistemicNoteEn : dataStore.epistemicNote;
+
+      const laserWrap = document.getElementById("laserWrap");
+      laserWrap.classList.toggle("visible", mode === "laser");
+      document.getElementById("modeBtn").classList.toggle("active", mode === "laser");
+      document.getElementById("ringTone").style.transform = `rotate(${-(toneIdx * (360 / 13))}deg)`;
+      document.getElementById("ringSign").style.transform = `rotate(${-(signIdx * (360 / 20))}deg)`;
+      document.getElementById("ringRound").style.transform = `rotate(${-((roundDay / CALENDAR_ROUND_DAYS) * 360)}deg)`;
+
+      snapshot = { dateVal, label, longCount, haab, lord, nextTz, nextCr };
+      syncUrlState({ date: dateVal, mode, lang });
+    }
+
+    function shiftDate(days) {
+      document.getElementById("dateInput").value = addDaysIso(document.getElementById("dateInput").value, days);
+      render();
+    }
+
+    document.getElementById("dateInput").addEventListener("change", render);
+    document.getElementById("namingSelect").addEventListener("change", render);
+    document.getElementById("langSelect").addEventListener("change", async () => { await loadData(); render(); });
+    document.getElementById("modeBtn").addEventListener("click", () => { mode = mode === "laser" ? "overview" : "laser"; render(); });
+    document.getElementById("todayBtn").addEventListener("click", () => { document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10); render(); });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("stepPrevBtn").addEventListener("click", () => shiftDate(-1));
+    document.getElementById("stepNextBtn").addEventListener("click", () => shiftDate(1));
+    document.getElementById("stepTzBtn").addEventListener("click", () => shiftDate(260));
+    document.getElementById("exportDayBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.dateVal, title: `Maya: ${snapshot.label}`, description: `Long Count: ${snapshot.longCount}\nHaab': ${snapshot.haab}\nLord: ${snapshot.lord}`, uid: `day-${snapshot.dateVal}@maya` }));
+    document.getElementById("exportTzolkinBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.nextTz, title: `Tzolk'in Return: ${snapshot.label}`, description: `From ${snapshot.dateVal}`, uid: `tz-${snapshot.nextTz}@maya` }));
+    document.getElementById("exportRoundBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.nextCr, title: `Calendar Round Return: ${snapshot.label}`, description: `From ${snapshot.dateVal}`, uid: `cr-${snapshot.nextCr}@maya` }));
+
+    (async () => {
+      const init = readUrlState();
+      document.getElementById("langSelect").value = init.lang;
+      mode = init.mode;
+      document.getElementById("dateInput").value = init.date || new Date().toISOString().slice(0, 10);
+      await loadData();
+      render();
+    })();
+  </script>
+</body>
+</html>
