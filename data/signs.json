@@ -1,146 +1,27 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "epistemic_note": "Názvy a glyfové vazby slouží pro studijní orientaci; jednotlivé regiony používají odlišné ortografie a výklady.",
+  "epistemic_note_en": "Names and glyph links serve study orientation; regions retain distinct orthographies and interpretations.",
   "signs": [
-    {
-      "index": 0,
-      "yucatec": "Imix'",
-      "kiche": "Imox",
-      "svg_glyph_id": "glyph-imix",
-      "domain": "počátek / voda / paměť"
-    },
-    {
-      "index": 1,
-      "yucatec": "Ik'",
-      "kiche": "Iq'",
-      "svg_glyph_id": "glyph-ik",
-      "domain": "dech / vítr / komunikace"
-    },
-    {
-      "index": 2,
-      "yucatec": "Ak'bal",
-      "kiche": "Aq'ab'al",
-      "svg_glyph_id": "glyph-akbal",
-      "domain": "noc / úsvit / práh"
-    },
-    {
-      "index": 3,
-      "yucatec": "K'an",
-      "kiche": "K'at",
-      "svg_glyph_id": "glyph-kan",
-      "domain": "semeno / síť / zrání"
-    },
-    {
-      "index": 4,
-      "yucatec": "Chikchan",
-      "kiche": "Kan",
-      "svg_glyph_id": "glyph-chikchan",
-      "domain": "životní síla / had / linie"
-    },
-    {
-      "index": 5,
-      "yucatec": "Kimi",
-      "kiche": "Kame'",
-      "svg_glyph_id": "glyph-kimi",
-      "domain": "transformace / předkové"
-    },
-    {
-      "index": 6,
-      "yucatec": "Manik'",
-      "kiche": "Kej",
-      "svg_glyph_id": "glyph-manik",
-      "domain": "opora / jelen / cesta"
-    },
-    {
-      "index": 7,
-      "yucatec": "Lamat",
-      "kiche": "Q'anil",
-      "svg_glyph_id": "glyph-lamat",
-      "domain": "hvězda / harmonie / úroda"
-    },
-    {
-      "index": 8,
-      "yucatec": "Muluk",
-      "kiche": "Toj",
-      "svg_glyph_id": "glyph-muluk",
-      "domain": "oběť / očista / tok"
-    },
-    {
-      "index": 9,
-      "yucatec": "Ok",
-      "kiche": "Tz'i'",
-      "svg_glyph_id": "glyph-ok",
-      "domain": "věrnost / řád / průvodce"
-    },
-    {
-      "index": 10,
-      "yucatec": "Chuwen",
-      "kiche": "B'atz'",
-      "svg_glyph_id": "glyph-chuwen",
-      "domain": "vlákno / čas / řemeslo"
-    },
-    {
-      "index": 11,
-      "yucatec": "Eb'",
-      "kiche": "E",
-      "svg_glyph_id": "glyph-eb",
-      "domain": "stezka / užitek / pohyb"
-    },
-    {
-      "index": 12,
-      "yucatec": "Ben",
-      "kiche": "Aj",
-      "svg_glyph_id": "glyph-ben",
-      "domain": "rákos / autorita / sloup"
-    },
-    {
-      "index": 13,
-      "yucatec": "Ix",
-      "kiche": "Ix",
-      "svg_glyph_id": "glyph-ix",
-      "domain": "jaguar / intuice / les"
-    },
-    {
-      "index": 14,
-      "yucatec": "Men",
-      "kiche": "Tz'ikin",
-      "svg_glyph_id": "glyph-men",
-      "domain": "orel / vize / nadhled"
-    },
-    {
-      "index": 15,
-      "yucatec": "Kib'",
-      "kiche": "Ajmaq",
-      "svg_glyph_id": "glyph-kib",
-      "domain": "odpuštění / moudrost / ticho"
-    },
-    {
-      "index": 16,
-      "yucatec": "Kab'an",
-      "kiche": "No'j",
-      "svg_glyph_id": "glyph-kaban",
-      "domain": "země / myšlení / otřes"
-    },
-    {
-      "index": 17,
-      "yucatec": "Etz'nab'",
-      "kiche": "Tijax",
-      "svg_glyph_id": "glyph-etznab",
-      "domain": "pazourek / řez / jasnost"
-    },
-    {
-      "index": 18,
-      "yucatec": "Kawak",
-      "kiche": "Kawoq",
-      "svg_glyph_id": "glyph-kawak",
-      "domain": "bouře / společenství / obnova"
-    },
-    {
-      "index": 19,
-      "yucatec": "Ajaw",
-      "kiche": "Ajpu",
-      "svg_glyph_id": "glyph-ajaw",
-      "domain": "světlo / mistr / dovršení"
-    }
+    { "index": 0,  "yucatec": "Imix'",   "kiche": "Imox",     "svg_glyph_id": "glyph-imix",     "domain": "počátek / voda / paměť",          "domain_en": "origin / water / memory" },
+    { "index": 1,  "yucatec": "Ik'",     "kiche": "Iq'",      "svg_glyph_id": "glyph-ik",       "domain": "dech / vítr / komunikace",        "domain_en": "breath / wind / communication" },
+    { "index": 2,  "yucatec": "Ak'bal",  "kiche": "Aq'ab'al",  "svg_glyph_id": "glyph-akbal",    "domain": "noc / úsvit / práh",              "domain_en": "night / dawn / threshold" },
+    { "index": 3,  "yucatec": "K'an",    "kiche": "K'at",     "svg_glyph_id": "glyph-kan",      "domain": "semeno / síť / zrání",            "domain_en": "seed / net / ripening" },
+    { "index": 4,  "yucatec": "Chikchan","kiche": "Kan",      "svg_glyph_id": "glyph-chikchan", "domain": "životní síla / had / linie",      "domain_en": "life force / serpent / lineage" },
+    { "index": 5,  "yucatec": "Kimi",    "kiche": "Kame'",    "svg_glyph_id": "glyph-kimi",     "domain": "transformace / předkové",         "domain_en": "transformation / ancestors" },
+    { "index": 6,  "yucatec": "Manik'",  "kiche": "Kej",      "svg_glyph_id": "glyph-manik",    "domain": "opora / jelen / cesta",           "domain_en": "support / deer / path" },
+    { "index": 7,  "yucatec": "Lamat",   "kiche": "Q'anil",   "svg_glyph_id": "glyph-lamat",    "domain": "hvězda / harmonie / úroda",       "domain_en": "star / harmony / harvest" },
+    { "index": 8,  "yucatec": "Muluk",   "kiche": "Toj",      "svg_glyph_id": "glyph-muluk",    "domain": "oběť / očista / tok",             "domain_en": "offering / cleansing / flow" },
+    { "index": 9,  "yucatec": "Ok",      "kiche": "Tz'i'",    "svg_glyph_id": "glyph-ok",       "domain": "věrnost / řád / průvodce",        "domain_en": "fidelity / order / guide" },
+    { "index": 10, "yucatec": "Chuwen",  "kiche": "B'atz'",   "svg_glyph_id": "glyph-chuwen",   "domain": "vlákno / čas / řemeslo",          "domain_en": "thread / time / craft" },
+    { "index": 11, "yucatec": "Eb'",     "kiche": "E",        "svg_glyph_id": "glyph-eb",       "domain": "stezka / užitek / pohyb",         "domain_en": "road / utility / movement" },
+    { "index": 12, "yucatec": "Ben",     "kiche": "Aj",       "svg_glyph_id": "glyph-ben",      "domain": "rákos / autorita / sloup",        "domain_en": "reed / authority / pillar" },
+    { "index": 13, "yucatec": "Ix",      "kiche": "Ix",       "svg_glyph_id": "glyph-ix",       "domain": "jaguar / intuice / les",          "domain_en": "jaguar / intuition / forest" },
+    { "index": 14, "yucatec": "Men",     "kiche": "Tz'ikin",  "svg_glyph_id": "glyph-men",      "domain": "orel / vize / nadhled",           "domain_en": "eagle / vision / vantage" },
+    { "index": 15, "yucatec": "Kib'",    "kiche": "Ajmaq",    "svg_glyph_id": "glyph-kib",      "domain": "odpuštění / moudrost / ticho",    "domain_en": "forgiveness / wisdom / silence" },
+    { "index": 16, "yucatec": "Kab'an",  "kiche": "No'j",     "svg_glyph_id": "glyph-kaban",    "domain": "země / myšlení / otřes",          "domain_en": "earth / intellect / tremor" },
+    { "index": 17, "yucatec": "Etz'nab'","kiche": "Tijax",    "svg_glyph_id": "glyph-etznab",   "domain": "pazourek / řez / jasnost",        "domain_en": "flint / cut / clarity" },
+    { "index": 18, "yucatec": "Kawak",   "kiche": "Kawoq",    "svg_glyph_id": "glyph-kawak",    "domain": "bouře / společenství / obnova",   "domain_en": "storm / community / renewal" },
+    { "index": 19, "yucatec": "Ajaw",    "kiche": "Ajpu",     "svg_glyph_id": "glyph-ajaw",     "domain": "světlo / mistr / dovršení",       "domain_en": "light / sovereign / culmination" }
   ]
 }
