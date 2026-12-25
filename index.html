@@ -507,4 +507,169 @@
 
       const toneRadius = 134;
       dataStore.tones.forEach((tone, idx) => {
-        const angleDeg = idx
+        const angleDeg = idx * (360 / 13) - 90;
+        const rad = (angleDeg * Math.PI) / 180;
+        const x = cx + toneRadius * Math.cos(rad);
+        const y = cy + toneRadius * Math.sin(rad);
+        const isActive = idx === activeToneIdx;
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("r", isActive ? "13" : "10");
+        c.setAttribute("fill", isActive ? "#1fa378" : "#10181b");
+        c.setAttribute("stroke", isActive ? "#e4b55c" : "#283b41");
+        c.setAttribute("stroke-width", isActive ? "1.6" : "1");
+        g.appendChild(c);
+
+        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        txt.setAttribute("transform", `rotate(${-toneRotDeg})`);
+        txt.setAttribute("class", "tone-label");
+        txt.textContent = String(tone.id);
+        g.appendChild(txt);
+
+        toneGroup.appendChild(g);
+      });
+    }
+
+    function render() {
+      const dateVal = document.getElementById("dateInput").value;
+      if (!dateVal) return;
+      const lang = document.getElementById("langSelect").value;
+      const naming = document.getElementById("namingSelect").value;
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+
+      document.getElementById("titleText").textContent = t.title;
+      document.getElementById("mathHeading").textContent = t.math;
+      document.getElementById("returnsHeading").textContent = t.returns;
+      document.getElementById("guideHeading").textContent = t.guide;
+      document.getElementById("modeBtn").textContent = t.laserBtn;
+      document.getElementById("todayBtn").textContent = t.today;
+      document.getElementById("printBtn").textContent = t.print;
+      document.getElementById("colophonText").textContent = t.colophon;
+
+      const jdn = toJDN(dateVal);
+      const diff = jdn - GMT_CORRELATION;
+      const toneIdx = mod(diff + 3, 13);
+      const signIdx = mod(diff + 19, 20);
+      const lordIdx = mod(diff, 9);
+      const roundDay = mod(diff, CALENDAR_ROUND_DAYS) + 1;
+
+      const tone = dataStore.tones[toneIdx];
+      const sign = dataStore.signs[signIdx];
+      const longCount = toLongCount(diff);
+      const haab = toHaab(diff);
+      const lord = LORDS_OF_NIGHT[lordIdx];
+
+      const label = naming === "kiche" ? `${tone.kiche} ${sign.kiche}` : `${tone.id} ${sign.yucatec}`;
+      const nextTz = addDaysIso(dateVal, TZOLKIN_CYCLE_DAYS);
+      const nextCr = addDaysIso(dateVal, CALENDAR_ROUND_DAYS);
+
+      document.getElementById("jdnOut").textContent = String(jdn);
+      document.getElementById("lcOut").textContent = longCount;
+      document.getElementById("tzolkinOut").textContent = label;
+      document.getElementById("haabOut").textContent = haab;
+      document.getElementById("lordOut").textContent = lord;
+      document.getElementById("roundOut").textContent = `${roundDay} / ${CALENDAR_ROUND_DAYS}`;
+      document.getElementById("nextTzolkinOut").textContent = nextTz;
+      document.getElementById("nextRoundOut").textContent = nextCr;
+      document.getElementById("mathSteps").innerHTML = `diff = <strong>${diff}</strong> · tone = <code>${tone.id}</code> · sign = <code>${signIdx}</code>`;
+
+      const glyphId = document.getElementById(sign.svg_glyph_id) ? sign.svg_glyph_id : "glyph-default";
+      document.getElementById("glyphUse").setAttribute("href", `#${glyphId}`);
+      document.getElementById("laserGlyph").setAttribute("href", `#${glyphId}`);
+
+      const domain = lang === "en" ? (sign.domain_en || sign.domain) : sign.domain;
+      const keywords = lang === "en" ? (tone.keywords_en || tone.keywords) : tone.keywords;
+      const summary = lang === "en" ? (tone.summary_en || tone.summary) : tone.summary;
+
+      document.getElementById("comboTitle").textContent = label;
+      document.getElementById("comboDomain").textContent = `${t.domainPrefix}: ${domain}`;
+      document.getElementById("toneText").textContent = `${t.tonePrefix} ${tone.id} (${keywords.join(", ")}): ${summary}`;
+      document.getElementById("signText").textContent = `${t.signPrefix}: ${sign.yucatec} / ${sign.kiche}`;
+
+      const ov = dataStore.overrides[`${tone.id}-${sign.yucatec}`];
+      const ovBox = document.getElementById("overrideBox");
+      if (ov) {
+        ovBox.style.display = "block";
+        const cat = lang === "en" ? (ov.category_en || ov.category) : ov.category;
+        const note = lang === "en" ? (ov.note_en || ov.note) : ov.note;
+        ovBox.innerHTML = `<strong>${cat}:</strong> ${note}`;
+      } else {
+        ovBox.style.display = "none";
+      }
+
+      document.getElementById("epistemicBox").textContent = lang === "en" ? dataStore.epistemicNoteEn : dataStore.epistemicNote;
+
+      const toneRotDeg = -(toneIdx * (360 / 13));
+      const signRotDeg = -(signIdx * (360 / 20));
+      const roundRotDeg = -((roundDay / CALENDAR_ROUND_DAYS) * 360);
+
+      buildLaserRings(signIdx, toneIdx, naming, signRotDeg, toneRotDeg);
+      const laserWrap = document.getElementById("laserWrap");
+      laserWrap.classList.toggle("visible", mode === "laser");
+      document.getElementById("modeBtn").classList.toggle("active", mode === "laser");
+      document.getElementById("ringRound").style.display = ringVis.round ? "" : "none";
+      document.getElementById("ringSign").style.display = ringVis.signs ? "" : "none";
+      document.getElementById("ringTone").style.display = ringVis.tones ? "" : "none";
+
+      document.getElementById("ringTone").style.transform = `rotate(${toneRotDeg}deg)`;
+      document.getElementById("ringSign").style.transform = `rotate(${signRotDeg}deg)`;
+      document.getElementById("ringRound").style.transform = `rotate(${roundRotDeg}deg)`;
+      document.getElementById("laserMeta").innerHTML =
+        `<span>Beam: <strong>${label}</strong></span>` +
+        `<span>Sign: <strong>${sign.yucatec} / ${sign.kiche}</strong></span>` +
+        `<span>Lord: <strong>${lord}</strong></span>`;
+
+      snapshot = { dateVal, label, longCount, haab, lord, nextTz, nextCr };
+      syncUrlState({ date: dateVal, mode, lang });
+    }
+
+    function shiftDate(days) {
+      document.getElementById("dateInput").value = addDaysIso(document.getElementById("dateInput").value, days);
+      render();
+    }
+
+    document.getElementById("dateInput").addEventListener("change", render);
+    document.getElementById("namingSelect").addEventListener("change", render);
+    document.getElementById("langSelect").addEventListener("change", async () => { await loadData(); render(); });
+    document.getElementById("modeBtn").addEventListener("click", () => { mode = mode === "laser" ? "overview" : "laser"; render(); });
+    document.getElementById("todayBtn").addEventListener("click", () => { document.getElementById("dateInput").value = new Date().toISOString().slice(0, 10); render(); });
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+    document.getElementById("stepPrevBtn").addEventListener("click", () => shiftDate(-1));
+    document.getElementById("stepNextBtn").addEventListener("click", () => shiftDate(1));
+    document.getElementById("stepTzBtn").addEventListener("click", () => shiftDate(260));
+
+    document.getElementById("toggleRoundBtn").addEventListener("click", (e) => {
+      ringVis.round = !ringVis.round;
+      e.currentTarget.classList.toggle("active", ringVis.round);
+      render();
+    });
+    document.getElementById("toggleSignsBtn").addEventListener("click", (e) => {
+      ringVis.signs = !ringVis.signs;
+      e.currentTarget.classList.toggle("active", ringVis.signs);
+      render();
+    });
+    document.getElementById("toggleToneBtn").addEventListener("click", (e) => {
+      ringVis.tones = !ringVis.tones;
+      e.currentTarget.classList.toggle("active", ringVis.tones);
+      render();
+    });
+
+    document.getElementById("exportDayBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.dateVal, title: `Maya: ${snapshot.label}`, description: `Long Count: ${snapshot.longCount}\nHaab': ${snapshot.haab}\nLord: ${snapshot.lord}`, uid: `day-${snapshot.dateVal}@maya` }));
+    document.getElementById("exportTzolkinBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.nextTz, title: `Tzolk'in Return: ${snapshot.label}`, description: `From ${snapshot.dateVal}`, uid: `tz-${snapshot.nextTz}@maya` }));
+    document.getElementById("exportRoundBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.nextCr, title: `Calendar Round Return: ${snapshot.label}`, description: `From ${snapshot.dateVal}`, uid: `cr-${snapshot.nextCr}@maya` }));
+
+    (async () => {
+      const init = readUrlState();
+      document.getElementById("langSelect").value = init.lang;
+      mode = init.mode;
+      document.getElementById("dateInput").value = init.date || new Date().toISOString().slice(0, 10);
+      await loadData();
+      render();
+    })();
+  </script>
+</body>
+</html>
