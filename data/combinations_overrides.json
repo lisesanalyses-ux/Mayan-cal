@@ -1,20 +1,26 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "overrides": {
     "4-Ajaw": {
       "label": "4 Ajaw",
       "category": "chronologie / milník",
-      "note": "Významný bod v klasických nápisech a korelačních debatách (včetně přelomů epoch v Dlouhém počtu)."
+      "category_en": "chronology / milestone",
+      "note": "Významný bod v klasických nápisech a korelačních debatách (včetně přelomů epoch v Dlouhém počtu).",
+      "note_en": "Key anchor in classic inscriptions and correlation debates (including Long Count era transitions)."
     },
     "1-Imix'": {
       "label": "1 Imix'",
       "category": "struktura cyklu",
-      "note": "Počáteční souřadnice 260denního Tzolk'inu v běžném řazení."
+      "category_en": "cycle structure",
+      "note": "Počáteční souřadnice 260denního Tzolk'inu v běžném řazení.",
+      "note_en": "Opening coordinate of the 260-day Tzolk'in in standard ordering."
     },
     "12-Kab'an": {
       "label": "12 Kab'an / Kab'lajuj No'j",
       "category": "studijní poznámka",
-      "note": "Spojení syntetizujícího tónu 12 a znamení pohybu/myšlení (Kab'an / No'j)."
+      "category_en": "study note",
+      "note": "Spojení syntetizujícího tónu 12 a znamení pohybu/myšlení (Kab'an / No'j).",
+      "note_en": "Pairing of synthesizing tone 12 with the sign of motion/intellect (Kab'an / No'j)."
     }
   }
 }
