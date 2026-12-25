@@ -50,6 +50,7 @@ def lord_of_night(days_since_epoch: int) -> str:
 
 
 def run_tests() -> None:
+    # 1. GMT kotva a Long Count pro 2026-12-25
     target = date(2026, 12, 25)
     jdn = to_jdn(target)
     diff = jdn - GMT_CORRELATION
@@ -57,13 +58,16 @@ def run_tests() -> None:
     assert diff == 1877117
     assert to_long_count(diff) == (13, 0, 14, 3, 17)
 
+    # 2. Páni noci: striktně 9denní perioda
     lords_window = [lord_of_night(diff + i) for i in range(18)]
     assert lords_window[:9] == lords_window[9:]
     assert len(set(lords_window[:9])) == 9
 
+    # 3. Haab' a pokrytí Wayeb' v celém 365denním cyklu
     wayeb_days = [to_haab(diff + i) for i in range(365) if to_haab(diff + i)[1] == "Wayeb'"]
     assert [d for d, _ in wayeb_days] == [0, 1, 2, 3, 4]
 
+    # 4. Návraty cyklů (+260 a +18 980 dní)
     tz_return = target + timedelta(days=TZOLKIN_CYCLE_DAYS)
     cr_return = target + timedelta(days=CALENDAR_ROUND_DAYS)
 
