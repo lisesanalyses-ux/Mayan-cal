@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "epistemic_note": "Archetypální a rituální popisy tónů vycházejí z tradice; samotný cyklus 1–13 je matematickou složkou Tzolk'inu.",
+  "tones": [
+    { "id": 1,  "yucatec": "Hun",    "kiche": "Jun",     "keywords": ["jednota", "počátek", "záměr"], "summary": "Soustředění a první impuls cyklu." },
+    { "id": 2,  "yucatec": "Ca",     "kiche": "Keb'",    "keywords": ["polarita", "dialog", "rovnováha"], "summary": "Napětí protikladů a volba směru." },
+    { "id": 3,  "yucatec": "Ox",     "kiche": "Oxib'",   "keywords": ["rytmus", "pohyb", "propojení"], "summary": "Dynamická vazba a aktivace." },
+    { "id": 4,  "yucatec": "Can",    "kiche": "Kajib'",  "keywords": ["stabilita", "základ", "struktura"], "summary": "Ukotvení, hranice a čtyři směry." },
+    { "id": 5,  "yucatec": "Ho",     "kiche": "Job'ob'", "keywords": ["střed", "zdroje", "soustředění"], "summary": "Práce s jádrem a organizace energie." },
+    { "id": 6,  "yucatec": "Uac",    "kiche": "Waqi'",   "keywords": ["plynutí", "adaptace", "cyklus"], "summary": "Organický soulad a jemná korekce." },
+    { "id": 7,  "yucatec": "Uuc",    "kiche": "Wuqu'",   "keywords": ["reflexe", "osa", "odstup"], "summary": "Zastavení, bilance a vhled." },
+    { "id": 8,  "yucatec": "Uaxac",  "kiche": "Waqxaqi'","keywords": ["soulad", "řád", "harmonie"], "summary": "Ladění detailů a spravedlnost." },
+    { "id": 9,  "yucatec": "Bolon",  "kiche": "B'eleje'","keywords": ["trpělivost", "zrání", "cyklus"], "summary": "Dlouhodobé dokončování a práh." },
+    { "id": 10, "yucatec": "Lahun",  "kiche": "Lajuj",   "keywords": ["projev", "zviditelnění", "zkouška"], "summary": "Převod záměru do praxe." },
+    { "id": 11, "yucatec": "Buluc",  "kiche": "Julajuj", "keywords": ["uvolnění", "revize", "překlad"], "summary": "Rozpouštění starých vzorců." },
+    { "id": 12, "yucatec": "Lahca",  "kiche": "Kab'lajuj","keywords": ["sdílení", "celek", "syntéza"], "summary": "Propojení zkušeností do širšího obrazu." },
+    { "id": 13, "yucatec": "Oxlahun","kiche": "Oxlajuj", "keywords": ["dovršení", "přechod", "vzestup"], "summary": "Uzavření tónového oblouku a předání dál." }
+  ]
+}
