@@ -33,7 +33,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.02em; color: var(--gold); }
+    h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.02em; }
     .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
     input, select, button {
       background: var(--panel-2);
@@ -46,14 +46,14 @@
     button { cursor: pointer; }
     button:hover, button.active { border-color: var(--gold); color: var(--gold); }
     main {
-      max-width: 1220px;
+      max-width: 1180px;
       margin: 1.4rem auto;
       padding: 0 1.5rem 2.5rem;
       display: grid;
-      grid-template-columns: 1.22fr 0.78fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 1.2rem;
     }
-    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+    @media (max-width: 920px) { main { grid-template-columns: 1fr; } }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -102,43 +102,9 @@
       text-align: center;
     }
     .laser-wrap.visible { display: block; }
-    .rot-layer {
-      transition: transform 380ms ease-out;
-      transform-origin: 240px 240px;
-    }
-    .ring-highlight {
-      filter: drop-shadow(0 0 8px rgba(223, 176, 91, 0.55));
-    }
-    .sign-label {
-      font-size: 9px;
-      fill: var(--muted);
-      text-anchor: middle;
-      dominant-baseline: central;
-    }
-    .sign-label.active {
-      fill: var(--gold);
-      font-weight: 700;
-      font-size: 10.5px;
-    }
-    .tone-label {
-      font-size: 9.5px;
-      fill: var(--text);
-      text-anchor: middle;
-      dominant-baseline: central;
-      font-weight: 600;
-    }
-    .laser-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      justify-content: center;
-      margin-top: 0.55rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .laser-meta strong { color: var(--gold); }
+    .ring { transition: transform 360ms ease-out; transform-origin: 150px 150px; }
     .colophon {
-      max-width: 1220px;
+      max-width: 1180px;
       margin: 0 auto 2rem;
       padding: 0 1.5rem;
       font-size: 0.84rem;
@@ -155,27 +121,27 @@
 <body>
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
     <defs>
-      <g id="glyph-imix" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M10 34 C10 16, 38 16, 38 34" /><circle cx="24" cy="18" r="4" fill="currentColor" /></g>
-      <g id="glyph-ik" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M12 16 H36 V32 H12 Z" /><path d="M18 24 H30 M24 16 V32" /></g>
-      <g id="glyph-akbal" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="16" /><path d="M12 24 H36 M24 12 V24" /></g>
-      <g id="glyph-kan" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><ellipse cx="24" cy="24" rx="10" ry="15" /><circle cx="24" cy="24" r="3.2" fill="currentColor" /></g>
-      <g id="glyph-chikchan" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M9 31 Q17 11 24 24 T39 17" /><circle cx="39" cy="17" r="2.5" fill="currentColor" /></g>
-      <g id="glyph-kimi" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="22" r="11" /><path d="M16 36 H32 M20 20 L28 26 M28 20 L20 26" /></g>
-      <g id="glyph-manik" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M24 9 V39 M14 19 L24 9 L34 19 M17 31 H31" /></g>
-      <g id="glyph-lamat" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="5" fill="currentColor" /><circle cx="14" cy="14" r="2.5" fill="currentColor" /><circle cx="34" cy="14" r="2.5" fill="currentColor" /><circle cx="14" cy="34" r="2.5" fill="currentColor" /><circle cx="34" cy="34" r="2.5" fill="currentColor" /></g>
-      <g id="glyph-muluk" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M15 11 Q24 24 15 37 M33 11 Q24 24 33 37" /></g>
-      <g id="glyph-ok" stroke="currentColor" fill="none" stroke-width="1.9"><rect x="12" y="12" width="24" height="24" rx="5" /><path d="M12 24 H36 M24 18 V30" /></g>
-      <g id="glyph-chuwen" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="15" stroke-dasharray="5 4" /><circle cx="24" cy="24" r="6" /><path d="M24 9 V15 M24 33 V39" /></g>
-      <g id="glyph-eb" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M12 35 L24 11 L36 35 Z" /><circle cx="24" cy="27" r="2.5" fill="currentColor" /></g>
-      <g id="glyph-ben" stroke="currentColor" fill="none" stroke-width="1.9"><rect x="11" y="11" width="26" height="26" rx="4" stroke-opacity="0.35" /><path d="M16 12 V36 M24 12 V36 M32 12 V36" /></g>
-      <g id="glyph-ix" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="17" stroke-opacity="0.35" /><path d="M12 13 L36 35 M36 13 L12 35" /><circle cx="24" cy="24" r="3.5" fill="currentColor" /></g>
-      <g id="glyph-men" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="16" /><path d="M11 24 L24 11 L37 24 L24 37 Z" /><circle cx="24" cy="24" r="2.5" fill="currentColor" /></g>
-      <g id="glyph-kib" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="15" /><circle cx="24" cy="24" r="4.5" fill="currentColor" /><path d="M24 9 V14 M24 34 V39" /></g>
-      <g id="glyph-kaban" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="16" /><path d="M10 24 C17 13, 31 35, 38 24" /><circle cx="24" cy="24" r="3.2" fill="currentColor" /></g>
-      <g id="glyph-etznab" stroke="currentColor" fill="none" stroke-width="1.9"><polygon points="24,7 38,24 24,41 10,24" /><path d="M24 7 V41 M16 24 H32" /></g>
-      <g id="glyph-kawak" stroke="currentColor" fill="none" stroke-width="1.9"><circle cx="24" cy="24" r="18" stroke-opacity="0.35" /><path d="M10 19 Q18 10 24 19 T38 19" /><path d="M10 31 Q18 22 24 31 T38 31" /></g>
-      <g id="glyph-ajaw" stroke="currentColor" fill="none" stroke-width="1.9"><rect x="9" y="9" width="30" height="30" rx="6" /><circle cx="24" cy="24" r="8.5" /><circle cx="24" cy="24" r="2.5" fill="currentColor" /></g>
-      <g id="glyph-default" stroke="currentColor" fill="none" stroke-width="1.9"><polygon points="24,6 42,24 24,42 6,24" /></g>
+      <g id="glyph-imix" stroke="currentColor" fill="none" stroke-width="2"><path d="M10 34 C10 16, 38 16, 38 34" /><circle cx="24" cy="18" r="4" fill="currentColor" /></g>
+      <g id="glyph-ik" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 16 H36 V32 H12 Z" /><path d="M18 24 H30 M24 16 V32" /></g>
+      <g id="glyph-akbal" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="15" /><path d="M14 24 H34" /></g>
+      <g id="glyph-kan" stroke="currentColor" fill="none" stroke-width="2"><ellipse cx="24" cy="24" rx="11" ry="16" /><circle cx="24" cy="24" r="3" fill="currentColor" /></g>
+      <g id="glyph-chikchan" stroke="currentColor" fill="none" stroke-width="2"><path d="M10 30 Q17 12 24 24 T38 18" /></g>
+      <g id="glyph-kimi" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="22" r="11" /><path d="M17 36 H31" /></g>
+      <g id="glyph-manik" stroke="currentColor" fill="none" stroke-width="2"><path d="M24 9 V39 M14 19 L24 9 L34 19" /></g>
+      <g id="glyph-lamat" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="5" fill="currentColor" /><circle cx="14" cy="14" r="2.5" fill="currentColor" /><circle cx="34" cy="14" r="2.5" fill="currentColor" /><circle cx="14" cy="34" r="2.5" fill="currentColor" /><circle cx="34" cy="34" r="2.5" fill="currentColor" /></g>
+      <g id="glyph-muluk" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 12 Q24 24 16 36 M32 12 Q24 24 32 36" /></g>
+      <g id="glyph-ok" stroke="currentColor" fill="none" stroke-width="2"><rect x="13" y="13" width="22" height="22" rx="4" /><path d="M13 24 H35" /></g>
+      <g id="glyph-chuwen" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="14" stroke-dasharray="5 4" /><circle cx="24" cy="24" r="5" /></g>
+      <g id="glyph-eb" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 34 L24 12 L36 34 Z" /></g>
+      <g id="glyph-ben" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 10 V38 M24 10 V38 M32 10 V38" /></g>
+      <g id="glyph-ix" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 14 L36 34 M36 14 L12 34" /></g>
+      <g id="glyph-men" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="15" /><path d="M12 24 L24 12 L36 24 L24 36 Z" /></g>
+      <g id="glyph-kib" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="14" /><circle cx="24" cy="24" r="4" fill="currentColor" /></g>
+      <g id="glyph-kaban" stroke="currentColor" fill="none" stroke-width="2"><circle cx="24" cy="24" r="16" /><path d="M11 24 C17 14, 31 34, 37 24" /><circle cx="24" cy="24" r="3" fill="currentColor" /></g>
+      <g id="glyph-etznab" stroke="currentColor" fill="none" stroke-width="2"><polygon points="24,8 37,24 24,40 11,24" /><path d="M24 8 V40" /></g>
+      <g id="glyph-kawak" stroke="currentColor" fill="none" stroke-width="2"><path d="M10 20 Q18 10 24 20 T38 20" /><path d="M10 32 Q18 22 24 32 T38 32" /></g>
+      <g id="glyph-ajaw" stroke="currentColor" fill="none" stroke-width="2"><rect x="10" y="10" width="28" height="28" rx="6" /><circle cx="24" cy="24" r="8" /></g>
+      <g id="glyph-default" stroke="currentColor" fill="none" stroke-width="2"><polygon points="24,6 42,24 24,42 6,24" /></g>
     </defs>
   </svg>
 
@@ -215,44 +181,20 @@
       <div id="mathSteps" class="note"></div>
 
       <div id="laserWrap" class="laser-wrap">
-        <div id="laserControls" class="controls" style="justify-content:center;margin-bottom:0.65rem;">
+        <div id="laserControls" class="controls" style="justify-content:center;margin-bottom:0.6rem;">
           <button id="stepPrevBtn" type="button">-1</button>
           <button id="stepNextBtn" type="button">+1</button>
           <button id="stepTzBtn" type="button">+260</button>
-          <button id="focusRoundBtn" type="button">Kruh 18 980</button>
-          <button id="focusSignsBtn" class="active" type="button">Kruh Signs</button>
-          <button id="focusToneBtn" type="button">Kruh Tones</button>
         </div>
-
-        <svg viewBox="0 0 480 480" width="460" height="460" style="max-width:100%;">
-          <circle cx="240" cy="240" r="224" fill="none" stroke="#2a3c41" stroke-width="1.5" />
-
-          <!-- Vnější kruh: 18 980 (nefrit) -->
-          <g id="ringRound" class="rot-layer">
-            <circle id="circleRound" cx="240" cy="240" r="212" fill="none" stroke="#28a37b" stroke-dasharray="6 8" stroke-width="2.4" />
-          </g>
-
-          <!-- Střední kruh: 20 znamení (zlato) -->
-          <g id="ringSign" class="rot-layer ring-highlight">
-            <circle id="circleSign" cx="240" cy="240" r="172" fill="none" stroke="#dfb05b" stroke-dasharray="14 6" stroke-width="3.2" />
-            <g id="signRingNodes"></g>
-          </g>
-
-          <!-- Vnitřní kruh: 13 tónů (tlumený okraj) -->
-          <g id="ringTone" class="rot-layer">
-            <circle id="circleTone" cx="240" cy="240" r="118" fill="none" stroke="#9eb0ab" stroke-dasharray="4 6" stroke-width="2.2" />
-            <g id="toneRingNodes"></g>
-          </g>
-
-          <!-- Laserový paprsek na 0° -->
-          <line x1="240" y1="10" x2="240" y2="206" stroke="#e5534b" stroke-width="2.4" stroke-dasharray="4 3" />
-          <circle cx="240" cy="172" r="22" fill="none" stroke="#e5534b" stroke-width="1.6" stroke-opacity="0.7" />
-
-          <!-- Středový glyf -->
-          <circle cx="240" cy="240" r="38" fill="#1a262a" stroke="#dfb05b" stroke-width="2.2" />
-          <use id="laserGlyph" href="#glyph-default" x="216" y="216" width="48" height="48" style="color:#dfb05b;" />
+        <svg viewBox="0 0 300 300" width="280" height="280" style="max-width:100%;">
+          <circle cx="150" cy="150" r="132" fill="none" stroke="#2a3c41" stroke-width="2" />
+          <g id="ringRound" class="ring"><circle cx="150" cy="150" r="120" fill="none" stroke="#28a37b" stroke-dasharray="6 8" stroke-width="2" /></g>
+          <g id="ringSign" class="ring"><circle cx="150" cy="150" r="92" fill="none" stroke="#dfb05b" stroke-dasharray="14 6" stroke-width="2.5" /></g>
+          <g id="ringTone" class="ring"><circle cx="150" cy="150" r="64" fill="none" stroke="#9eb0ab" stroke-dasharray="4 6" stroke-width="2" /></g>
+          <line x1="150" y1="8" x2="150" y2="150" stroke="#e5534b" stroke-width="1.5" stroke-dasharray="3 3" />
+          <circle cx="150" cy="150" r="24" fill="#1a262a" stroke="#dfb05b" stroke-width="1.5" />
+          <use id="laserGlyph" href="#glyph-default" x="126" y="126" width="48" height="48" style="color:#dfb05b;" />
         </svg>
-        <div id="laserMeta" class="laser-meta"></div>
       </div>
 
       <h2 style="margin-top:1.1rem;" id="returnsHeading">Návraty cyklů</h2>
@@ -273,7 +215,7 @@
       <div class="glyph-header">
         <div class="glyph-box"><svg width="44" height="44"><use id="glyphUse" href="#glyph-default" /></svg></div>
         <div>
-          <div id="comboTitle" style="font-size:1.15rem;font-weight:600;color:var(--gold);">—</div>
+          <div id="comboTitle" style="font-size:1.15rem;font-weight:600;">—</div>
           <div id="comboDomain" class="status" style="margin:0;"></div>
         </div>
       </div>
@@ -284,7 +226,7 @@
     </section>
   </main>
 
-  <footer id="colophonText" class="colophon">Texty a vizuální prvky vznikly ve spolupráci s Gemini AI.</footer>
+  <footer class="colophon">Texty a vizuální prvky vznikly ve spolupráci s Gemini AI.</footer>
 
   <script>
     const GMT_CORRELATION = 584283;
@@ -306,8 +248,7 @@
         fallback: "Fallback režim (spusť lokální HTTP server pro ./data/*.json).",
         domainPrefix: "Oblast",
         tonePrefix: "Tón",
-        signPrefix: "Znamení",
-        colophon: "Texty a vizuální prvky vznikly ve spolupráci s Gemini AI."
+        signPrefix: "Znamení"
       },
       en: {
         title: "Maya Calendar — Overview & Guide",
@@ -321,14 +262,12 @@
         fallback: "Fallback mode (run a local HTTP server for ./data/*.json).",
         domainPrefix: "Domain",
         tonePrefix: "Tone",
-        signPrefix: "Sign",
-        colophon: "Texts and visual elements were created in collaboration with Gemini AI."
+        signPrefix: "Sign"
       }
     };
 
     let dataStore = { tones: [], signs: [], overrides: {}, epistemicNote: "", epistemicNoteEn: "" };
     let mode = "overview";
-    let focusedRing = "signs";
     let snapshot = null;
 
     const mod = (n, m) => ((n % m) + m) % m;
@@ -422,103 +361,6 @@
       }
     }
 
-    function buildLaserRings(activeSignIdx, activeToneIdx, naming, signRotDeg, toneRotDeg) {
-      const signGroup = document.getElementById("signRingNodes");
-      const toneGroup = document.getElementById("toneRingNodes");
-      signGroup.innerHTML = "";
-      toneGroup.innerHTML = "";
-
-      const cx = 240, cy = 240;
-      const signRadius = 172;
-
-      dataStore.signs.forEach((s, idx) => {
-        const angleDeg = idx * (360 / 20) - 90;
-        const rad = (angleDeg * Math.PI) / 180;
-        const x = cx + signRadius * Math.cos(rad);
-        const y = cy + signRadius * Math.sin(rad);
-        const isActive = idx === activeSignIdx;
-        const glyphId = document.getElementById(s.svg_glyph_id) ? s.svg_glyph_id : "glyph-default";
-        const label = naming === "kiche" ? s.kiche : s.yucatec;
-
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        g.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
-
-        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        dot.setAttribute("r", isActive ? "16" : "11.5");
-        dot.setAttribute("fill", isActive ? "rgba(223, 176, 91, 0.25)" : "#131c1f");
-        dot.setAttribute("stroke", isActive ? "#dfb05b" : "#2a3c41");
-        dot.setAttribute("stroke-width", isActive ? "2.4" : "1.1");
-        g.appendChild(dot);
-
-        const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-        use.setAttribute("href", `#${glyphId}`);
-        use.setAttribute("x", isActive ? "-11" : "-8.5");
-        use.setAttribute("y", isActive ? "-11" : "-8.5");
-        use.setAttribute("width", isActive ? "22" : "17");
-        use.setAttribute("height", isActive ? "22" : "17");
-        use.setAttribute("style", `color:${isActive ? "#dfb05b" : "#28a37b"};`);
-        g.appendChild(use);
-
-        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        text.setAttribute("y", isActive ? "24" : "20");
-        text.setAttribute("transform", `rotate(${-signRotDeg})`);
-        text.setAttribute("class", `sign-label${isActive ? " active" : ""}`);
-        text.textContent = label;
-        g.appendChild(text);
-
-        signGroup.appendChild(g);
-      });
-
-      const toneRadius = 118;
-      dataStore.tones.forEach((tone, idx) => {
-        const angleDeg = idx * (360 / 13) - 90;
-        const rad = (angleDeg * Math.PI) / 180;
-        const x = cx + toneRadius * Math.cos(rad);
-        const y = cy + toneRadius * Math.sin(rad);
-        const isActive = idx === activeToneIdx;
-
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        g.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
-
-        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c.setAttribute("r", isActive ? "13.5" : "10");
-        c.setAttribute("fill", isActive ? "#28a37b" : "#131c1f");
-        c.setAttribute("stroke", isActive ? "#dfb05b" : "#2a3c41");
-        c.setAttribute("stroke-width", isActive ? "2.2" : "1.1");
-        g.appendChild(c);
-
-        const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        txt.setAttribute("transform", `rotate(${-toneRotDeg})`);
-        txt.setAttribute("class", "tone-label");
-        txt.textContent = String(tone.id);
-        g.appendChild(txt);
-
-        toneGroup.appendChild(g);
-      });
-    }
-
-    function applyRingFocus() {
-      const roundG = document.getElementById("ringRound");
-      const signG = document.getElementById("ringSign");
-      const toneG = document.getElementById("ringTone");
-
-      roundG.classList.toggle("ring-highlight", focusedRing === "round");
-      signG.classList.toggle("ring-highlight", focusedRing === "signs");
-      toneG.classList.toggle("ring-highlight", focusedRing === "tones");
-
-      roundG.style.opacity = focusedRing === "round" ? "1" : "0.62";
-      signG.style.opacity = focusedRing === "signs" ? "1" : "0.65";
-      toneG.style.opacity = focusedRing === "tones" ? "1" : "0.62";
-
-      document.getElementById("circleRound").setAttribute("stroke-width", focusedRing === "round" ? "4" : "2.2");
-      document.getElementById("circleSign").setAttribute("stroke-width", focusedRing === "signs" ? "4.2" : "2.4");
-      document.getElementById("circleTone").setAttribute("stroke-width", focusedRing === "tones" ? "3.8" : "2");
-
-      document.getElementById("focusRoundBtn").classList.toggle("active", focusedRing === "round");
-      document.getElementById("focusSignsBtn").classList.toggle("active", focusedRing === "signs");
-      document.getElementById("focusToneBtn").classList.toggle("active", focusedRing === "tones");
-    }
-
     function render() {
       const dateVal = document.getElementById("dateInput").value;
       if (!dateVal) return;
@@ -534,7 +376,6 @@
       document.getElementById("modeBtn").textContent = t.laserBtn;
       document.getElementById("todayBtn").textContent = t.today;
       document.getElementById("printBtn").textContent = t.print;
-      document.getElementById("colophonText").textContent = t.colophon;
 
       const jdn = toJDN(dateVal);
       const diff = jdn - GMT_CORRELATION;
@@ -589,24 +430,12 @@
 
       document.getElementById("epistemicBox").textContent = lang === "en" ? dataStore.epistemicNoteEn : dataStore.epistemicNote;
 
-      const toneRotDeg = -(toneIdx * (360 / 13));
-      const signRotDeg = -(signIdx * (360 / 20));
-      const roundRotDeg = -((roundDay / CALENDAR_ROUND_DAYS) * 360);
-
-      buildLaserRings(signIdx, toneIdx, naming, signRotDeg, toneRotDeg);
-      applyRingFocus();
-
       const laserWrap = document.getElementById("laserWrap");
       laserWrap.classList.toggle("visible", mode === "laser");
       document.getElementById("modeBtn").classList.toggle("active", mode === "laser");
-
-      document.getElementById("ringTone").style.transform = `rotate(${toneRotDeg}deg)`;
-      document.getElementById("ringSign").style.transform = `rotate(${signRotDeg}deg)`;
-      document.getElementById("ringRound").style.transform = `rotate(${roundRotDeg}deg)`;
-      document.getElementById("laserMeta").innerHTML =
-        `<span>Beam: <strong>${label}</strong></span>` +
-        `<span>Sign: <strong>${sign.yucatec} / ${sign.kiche}</strong></span>` +
-        `<span>Lord: <strong>${lord}</strong></span>`;
+      document.getElementById("ringTone").style.transform = `rotate(${-(toneIdx * (360 / 13))}deg)`;
+      document.getElementById("ringSign").style.transform = `rotate(${-(signIdx * (360 / 20))}deg)`;
+      document.getElementById("ringRound").style.transform = `rotate(${-((roundDay / CALENDAR_ROUND_DAYS) * 360)}deg)`;
 
       snapshot = { dateVal, label, longCount, haab, lord, nextTz, nextCr };
       syncUrlState({ date: dateVal, mode, lang });
@@ -626,11 +455,6 @@
     document.getElementById("stepPrevBtn").addEventListener("click", () => shiftDate(-1));
     document.getElementById("stepNextBtn").addEventListener("click", () => shiftDate(1));
     document.getElementById("stepTzBtn").addEventListener("click", () => shiftDate(260));
-
-    document.getElementById("focusRoundBtn").addEventListener("click", () => { focusedRing = "round"; applyRingFocus(); });
-    document.getElementById("focusSignsBtn").addEventListener("click", () => { focusedRing = "signs"; applyRingFocus(); });
-    document.getElementById("focusToneBtn").addEventListener("click", () => { focusedRing = "tones"; applyRingFocus(); });
-
     document.getElementById("exportDayBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.dateVal, title: `Maya: ${snapshot.label}`, description: `Long Count: ${snapshot.longCount}\nHaab': ${snapshot.haab}\nLord: ${snapshot.lord}`, uid: `day-${snapshot.dateVal}@maya` }));
     document.getElementById("exportTzolkinBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.nextTz, title: `Tzolk'in Return: ${snapshot.label}`, description: `From ${snapshot.dateVal}`, uid: `tz-${snapshot.nextTz}@maya` }));
     document.getElementById("exportRoundBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.nextCr, title: `Calendar Round Return: ${snapshot.label}`, description: `From ${snapshot.dateVal}`, uid: `cr-${snapshot.nextCr}@maya` }));
