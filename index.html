@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayský kalendář — Index &amp; Průvodce</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --panel: #171d26;
+      --panel-2: #1f2733;
+      --text: #e8edf2;
+      --muted: #9aa7b8;
+      --accent: #e0a94d;
+      --border: #2c3747;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 1.25rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    input, select, button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.9rem;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    main {
+      max-width: 1120px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1rem; color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .status { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+    .note {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      border-left: 3px solid var(--accent);
+      background: var(--panel-2);
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+    .colophon {
+      max-width: 1120px;
+      margin: 0 auto 2rem;
+      padding: 0 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    code { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Mayský kalendář — Přehled &amp; Průvodce</h1>
+      <div id="status" class="status">Načítám datovou vrstvu…</div>
+    </div>
+    <div class="controls">
+      <label>
+        Datum (GMT 584283):
+        <input id="dateInput" type="date" />
+      </label>
+      <label>
+        Názvosloví:
+        <select id="namingSelect">
+          <option value="yucatec">Yucatécké</option>
+          <option value="kiche">K'iche' (Cholq'ij)</option>
+        </select>
+      </label>
+      <button id="todayBtn" type="button">Dnes</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Chronologie &amp; matematika</h2>
+      <div class="grid-2">
+        <div><span class="badge">JDN (GMT 584283)</span><div id="jdnOut">—</div></div>
+        <div><span class="badge">Long Count</span><div id="lcOut">—</div></div>
+        <div><span class="badge">Tzolk'in</span><div id="tzolkinOut">—</div></div>
+        <div><span class="badge">Haab'</span><div id="haabOut">—</div></div>
+        <div><span class="badge">Pán noci</span><div id="lordOut">—</div></div>
+        <div><span class="badge">Cyklus 18 980 dní</span><div id="roundOut">—</div></div>
+      </div>
+      <div id="mathSteps" class="note"></div>
+    </section>
+
+    <section class="card">
+      <h2>Průvodce kombinací (tradice &amp; kontext)</h2>
+      <div id="comboTitle" style="font-size: 1.2rem; font-weight: 600;">—</div>
+      <div id="comboDomain" class="status"></div>
+      <p id="toneText"></p>
+      <p id="signText"></p>
+      <div id="overrideBox" class="note" style="display:none;"></div>
+      <div id="epistemicBox" class="status" style="margin-top: 0.75rem;"></div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    Texty a vizuální prvky vznikly ve spolupráci s Gemini AI.
+  </footer>
+
+  <script>
+    const GMT_CORRELATION = 584283;
+    const HAAB_MONTHS = [
+      "Pop", "Wo'", "Sip", "Sotz'", "Sek", "Xul", "Yaxk'in", "Mol", "Ch'en",
+      "Yax", "Sak'", "Keh", "Mak", "K'ank'in", "Muwan", "Pax", "Kayab", "Kumk'u"
+    ];
+    const LORDS_OF_NIGHT = [
+      "G9", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"
+    ];
+
+    const FALLBACK_TONES = Array.from({ length: 13 }, (_, i) => ({
+      id: i + 1,
+      yucatec: `Tón ${i + 1}`,
+      kiche: `Tón ${i + 1}`,
+      keywords: [],
+      summary: "Záložní popis tónu (lokální fallback)."
+    }));
+
+    const FALLBACK_SIGNS = Array.from({ length: 20 }, (_, i) => ({
+      index: i,
+      yucatec: `Znamení ${i}`,
+      kiche: `Nawal ${i}`,
+      svg_glyph_id: `glyph-${i}`,
+      domain: "studijní přehled"
+    }));
+
+    let dataStore = {
+      tones: FALLBACK_TONES,
+      signs: FALLBACK_SIGNS,
+      overrides: {},
+      epistemicNote: "Oddělujte matematický výpočet (GMT) od tradičních a archetypálních výkladů."
+    };
+
+    function toJDN(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const a = Math.floor((14 - m) / 12);
+      const yAdj = y + 4800 - a;
+      const mAdj = m + 12 * a - 3;
+      return (
+        d +
+        Math.floor((153 * mAdj + 2) / 5) +
+        365 * yAdj +
+        Math.floor(yAdj / 4) -
+        Math.floor(yAdj / 100) +
+        Math.floor(yAdj / 400) -
+        32045
+      );
+    }
+
+    function mod(n, m) {
+      return ((n % m) + m) % m;
+    }
+
+    function toLongCount(daysSinceEpoch) {
+      let rem = daysSinceEpoch;
+      const baktun = Math.floor(rem / 144000); rem = mod(rem, 144000);
+      const katun = Math.floor(rem / 7200); rem = mod(rem, 7200);
+      const tun = Math.floor(rem / 360); rem = mod(rem, 360);
+      const winal = Math.floor(rem / 20);
+      const kin = mod(rem, 20);
+      return `${baktun}.${katun}.${tun}.${winal}.${kin}`;
+    }
+
+    function toHaab(daysSinceEpoch) {
+      // Referenční ukotvení 0 Pop pro epochu (zjednodušená orientace)
+      const pos = mod(daysSinceEpoch + 348, 365);
+      if (pos >= 360) return `${pos - 360} Wayeb'`;
+      const month = HAAB_MONTHS[Math.floor(pos / 20)];
+      const day = pos % 20;
+      return `${day} ${month}`;
+    }
+
+    async function loadData() {
+      const statusEl = document.getElementById("status");
+      try {
+        const [tRes, sRes, oRes] = await Promise.all([
+          fetch("./data/tones.json"),
+          fetch("./data/signs.json"),
+          fetch("./data/combinations_overrides.json")
+        ]);
+        if (!tRes.ok || !sRes.ok) throw new Error("HTTP chyba při načítání JSON.");
+        const tonesJson = await tRes.json();
+        const signsJson = await sRes.json();
+        const overridesJson = oRes.ok ? await oRes.json() : { overrides: {} };
+
+        dataStore = {
+          tones: tonesJson.tones || FALLBACK_TONES,
+          signs: signsJson.signs || FALLBACK_SIGNS,
+          overrides: overridesJson.overrides || {},
+          epistemicNote: tonesJson.epistemic_note || signsJson.epistemic_note || dataStore.epistemicNote
+        };
+        statusEl.textContent = "Načteno z ./data/*.json";
+      } catch {
+        statusEl.textContent = "Fallback režim (při otevření přes file:// spusť lokální HTTP server, např. python -m http.server).";
+      }
+    }
+
+    function render() {
+      const dateVal = document.getElementById("dateInput").value;
+      if (!dateVal) return;
+      const naming = document.getElementById("namingSelect").value;
+
+      const jdn = toJDN(dateVal);
+      const diff = jdn - GMT_CORRELATION;
+
+      const toneIdx = mod(diff + 3, 13); // 0..12 -> tón 1..13
+      const signIdx = mod(diff + 19, 20); // 0..19
+      const lordIdx = mod(diff, 9);
+      const roundDay = mod(diff, 18980) + 1;
+
+      const tone = dataStore.tones[toneIdx] || FALLBACK_TONES[toneIdx];
+      const sign = dataStore.signs[signIdx] || FALLBACK_SIGNS[signIdx];
+
+      const toneName = naming === "kiche" ? tone.kiche : tone.yucatec;
+      const signName = naming === "kiche" ? sign.kiche : sign.yucatec;
+
+      document.getElementById("jdnOut").textContent = String(jdn);
+      document.getElementById("lcOut").textContent = toLongCount(diff);
+      document.getElementById("tzolkinOut").textContent = `${tone.id} ${signName}`;
+      document.getElementById("haabOut").textContent = toHaab(diff);
+      document.getElementById("lordOut").textContent = LORDS_OF_NIGHT[lordIdx];
+      document.getElementById("roundOut").textContent = `${roundDay} / 18980`;
+
+      document.getElementById("mathSteps").innerHTML =
+        `Rozdíl od epochy GMT (<code>584283</code>): <strong>${diff}</strong> dní · ` +
+        `tón = <code>((diff + 3) mod 13) + 1 = ${tone.id}</code> · ` +
+        `znamení = <code>(diff + 19) mod 20 = ${signIdx}</code>`;
+
+      document.getElementById("comboTitle").textContent = `${tone.id} ${signName} (${toneName})`;
+      document.getElementById("comboDomain").textContent = `Oblast: ${sign.domain} · Glyf ID: ${sign.svg_glyph_id}`;
+      document.getElementById("toneText").textContent =
+        `Tón ${tone.id} (${tone.keywords.join(", ")}): ${tone.summary}`;
+      document.getElementById("signText").textContent =
+        `Znamení: yucatécky ${sign.yucatec} / K'iche' ${sign.kiche}.`;
+
+      const overrideKey = `${tone.id}-${sign.yucatec}`;
+      const override = dataStore.overrides[overrideKey];
+      const overrideBox = document.getElementById("overrideBox");
+      if (override) {
+        overrideBox.style.display = "block";
+        overrideBox.innerHTML = `<strong>Poznámka k kombinaci (${override.category}):</strong> ${override.note}`;
+      } else {
+        overrideBox.style.display = "none";
+      }
+
+      document.getElementById("epistemicBox").textContent = dataStore.epistemicNote;
+    }
+
+    function setToday() {
+      const now = new Date();
+      const iso = now.toISOString().slice(0, 10);
+      document.getElementById("dateInput").value = iso;
+      render();
+    }
+
+    document.getElementById("dateInput").addEventListener("change", render);
+    document.getElementById("namingSelect").addEventListener("change", render);
+    document.getElementById("todayBtn").addEventListener("click", setToday);
+
+    (async () => {
+      await loadData();
+      setToday();
+    })();
+  </script>
+</body>
+</html>
