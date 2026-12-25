@@ -6,41 +6,35 @@
   <title>Mayský kalendář — Maya Calendar</title>
   <style>
     :root {
-      --bg: #070b0d;
-      --panel: #10181b;
-      --panel-2: #172327;
-      --text: #eef4f2;
-      --muted: #9eb3ad;
-      --obsidian: #0b1012;
-      --jade: #1fa378;
-      --gold: #e4b55c;
-      --gold-glow: rgba(228, 181, 92, 0.32);
-      --border: #283b41;
+      --bg: #0b1012;
+      --panel: #131c1f;
+      --panel-2: #1a262a;
+      --text: #eef3f1;
+      --muted: #9eb0ab;
+      --jade: #28a37b;
+      --gold: #dfb05b;
+      --border: #2a3c41;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 20% 0%, rgba(31, 163, 120, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(228, 181, 92, 0.12), transparent 42%),
-        var(--bg);
+      background: radial-gradient(circle at top, #132224 0%, var(--bg) 58%);
       color: var(--text);
       line-height: 1.5;
     }
     header {
       padding: 1.15rem 1.5rem;
       border-bottom: 1px solid var(--border);
-      background: rgba(16, 24, 27, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(19, 28, 31, 0.92);
       display: flex;
       flex-wrap: wrap;
       gap: 0.9rem;
       align-items: center;
       justify-content: space-between;
     }
-    h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.03em; color: var(--gold); }
-    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+    h1 { margin: 0; font-size: 1.2rem; letter-spacing: 0.02em; color: var(--gold); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
     input, select, button {
       background: var(--panel-2);
       color: var(--text);
@@ -50,92 +44,73 @@
       font-size: 0.88rem;
     }
     button { cursor: pointer; }
-    button:hover, button.active {
-      border-color: var(--gold);
-      color: var(--gold);
-      box-shadow: 0 0 0 1px rgba(228, 181, 92, 0.25);
-    }
+    button:hover, button.active { border-color: var(--gold); color: var(--gold); }
     main {
-      max-width: 1260px;
+      max-width: 1220px;
       margin: 1.4rem auto;
       padding: 0 1.5rem 2.5rem;
       display: grid;
-      grid-template-columns: 1.28fr 0.72fr;
-      gap: 1.25rem;
+      grid-template-columns: 1.22fr 0.78fr;
+      gap: 1.2rem;
     }
-    @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
     .card {
-      background: linear-gradient(180deg, rgba(23, 35, 39, 0.72), rgba(16, 24, 27, 0.96));
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.2rem 1.35rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      border-radius: 10px;
+      padding: 1.15rem 1.3rem;
     }
-    .card h2 { margin: 0 0 0.75rem; font-size: 1rem; color: var(--gold); letter-spacing: 0.02em; }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1rem; color: var(--gold); }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .badge {
       display: inline-block;
-      font-size: 0.72rem;
-      padding: 0.14rem 0.52rem;
+      font-size: 0.73rem;
+      padding: 0.14rem 0.5rem;
       border-radius: 999px;
-      background: var(--obsidian);
+      background: var(--panel-2);
       border: 1px solid var(--border);
-      color: var(--jade);
+      color: var(--muted);
     }
     .status { font-size: 0.84rem; color: var(--muted); margin-bottom: 0.75rem; }
     .note {
       margin-top: 0.75rem;
-      padding: 0.72rem 0.85rem;
+      padding: 0.72rem;
       border-left: 3px solid var(--jade);
-      background: rgba(11, 16, 18, 0.75);
+      background: var(--panel-2);
       border-radius: 4px;
       font-size: 0.88rem;
     }
-    .glyph-header { display: flex; gap: 0.9rem; align-items: center; margin-bottom: 0.55rem; }
+    .glyph-header { display: flex; gap: 0.9rem; align-items: center; margin-bottom: 0.5rem; }
     .glyph-box {
-      width: 62px; height: 62px; flex: 0 0 62px;
+      width: 58px; height: 58px; flex: 0 0 58px;
       display: grid; place-items: center;
-      border-radius: 12px;
-      background: radial-gradient(circle, rgba(31, 163, 120, 0.18), var(--obsidian));
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      box-shadow: 0 0 18px var(--gold-glow);
+      border-radius: 10px; background: var(--panel-2);
+      border: 1px solid var(--border); color: var(--gold);
     }
     .returns-list { display: grid; gap: 0.6rem; margin-top: 0.55rem; }
     .return-row {
       display: flex; flex-wrap: wrap; gap: 0.6rem;
       align-items: center; justify-content: space-between;
-      padding: 0.65rem 0.85rem; border-radius: 8px;
-      background: rgba(11, 16, 18, 0.7); border: 1px solid var(--border);
+      padding: 0.65rem 0.8rem; border-radius: 8px;
+      background: var(--panel-2); border: 1px solid var(--border);
     }
     .laser-wrap {
       display: none;
-      margin-top: 1rem;
-      padding-top: 1rem;
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
       border-top: 1px solid var(--border);
+      text-align: center;
     }
     .laser-wrap.visible { display: block; }
-    .laser-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.85rem;
-      border-radius: 12px;
-      background: radial-gradient(circle at center, rgba(31, 163, 120, 0.12), rgba(7, 11, 13, 0.96) 72%);
-      border: 1px solid rgba(228, 181, 92, 0.25);
+    .rot-layer {
+      transition: transform 380ms ease-out;
+      transform-origin: 240px 240px;
     }
-    .ring {
-      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-    .laser-svg-root .rot-layer {
-      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: 260px 260px;
+    .ring-highlight {
+      filter: drop-shadow(0 0 8px rgba(223, 176, 91, 0.55));
     }
     .sign-label {
-      font-size: 9.5px;
+      font-size: 9px;
       fill: var(--muted);
       text-anchor: middle;
       dominant-baseline: central;
@@ -143,9 +118,10 @@
     .sign-label.active {
       fill: var(--gold);
       font-weight: 700;
+      font-size: 10.5px;
     }
     .tone-label {
-      font-size: 10px;
+      font-size: 9.5px;
       fill: var(--text);
       text-anchor: middle;
       dominant-baseline: central;
@@ -156,12 +132,13 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       justify-content: center;
+      margin-top: 0.55rem;
       font-size: 0.85rem;
       color: var(--muted);
     }
     .laser-meta strong { color: var(--gold); }
     .colophon {
-      max-width: 1260px;
+      max-width: 1220px;
       margin: 0 auto 2rem;
       padding: 0 1.5rem;
       font-size: 0.84rem;
@@ -171,7 +148,7 @@
     @media print {
       header, .returns-list, button, #laserControls { display: none !important; }
       body { background: #fff; color: #111; }
-      .card { border-color: #999; background: #fff; color: #111; break-inside: avoid; box-shadow: none; }
+      .card { border-color: #999; background: #fff; color: #111; break-inside: avoid; }
     }
   </style>
 </head>
@@ -238,57 +215,44 @@
       <div id="mathSteps" class="note"></div>
 
       <div id="laserWrap" class="laser-wrap">
-        <div id="laserControls" class="controls" style="justify-content:center;margin-bottom:0.7rem;">
+        <div id="laserControls" class="controls" style="justify-content:center;margin-bottom:0.65rem;">
           <button id="stepPrevBtn" type="button">-1</button>
           <button id="stepNextBtn" type="button">+1</button>
           <button id="stepTzBtn" type="button">+260</button>
-          <button id="toggleRoundBtn" class="active" type="button">18 980</button>
-          <button id="toggleSignsBtn" class="active" type="button">Signs</button>
-          <button id="toggleToneBtn" class="active" type="button">Tones</button>
+          <button id="focusRoundBtn" type="button">Kruh 18 980</button>
+          <button id="focusSignsBtn" class="active" type="button">Kruh Signs</button>
+          <button id="focusToneBtn" type="button">Kruh Tones</button>
         </div>
-        <div class="laser-stage">
-          <svg class="laser-svg-root" viewBox="0 0 520 520" width="500" height="500" style="max-width:100%;">
-            <defs>
-              <filter id="laserGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="2.4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
 
-            <circle cx="260" cy="260" r="248" fill="none" stroke="rgba(228,181,92,0.18)" stroke-width="1" />
-            <circle cx="260" cy="260" r="162" fill="none" stroke="rgba(31,163,120,0.22)" stroke-width="1" />
+        <svg viewBox="0 0 480 480" width="460" height="460" style="max-width:100%;">
+          <circle cx="240" cy="240" r="224" fill="none" stroke="#2a3c41" stroke-width="1.5" />
 
-            <!-- Vnější prstenec: 18 980 -->
-            <g id="ringRound" class="rot-layer">
-              <circle cx="260" cy="260" r="238" fill="none" stroke="#1fa378" stroke-dasharray="5 8" stroke-width="2.2" />
-            </g>
+          <!-- Vnější kruh: 18 980 (nefrit) -->
+          <g id="ringRound" class="rot-layer">
+            <circle id="circleRound" cx="240" cy="240" r="212" fill="none" stroke="#28a37b" stroke-dasharray="6 8" stroke-width="2.4" />
+          </g>
 
-            <!-- Prstenec 20 znamení -->
-            <g id="ringSign" class="rot-layer">
-              <circle cx="260" cy="260" r="192" fill="none" stroke="#e4b55c" stroke-width="1.6" stroke-opacity="0.55" />
-              <g id="signRingNodes"></g>
-            </g>
+          <!-- Střední kruh: 20 znamení (zlato) -->
+          <g id="ringSign" class="rot-layer ring-highlight">
+            <circle id="circleSign" cx="240" cy="240" r="172" fill="none" stroke="#dfb05b" stroke-dasharray="14 6" stroke-width="3.2" />
+            <g id="signRingNodes"></g>
+          </g>
 
-            <!-- Vnitřní prstenec 13 tónů -->
-            <g id="ringTone" class="rot-layer">
-              <circle cx="260" cy="260" r="134" fill="none" stroke="#9eb3ad" stroke-dasharray="4 7" stroke-width="1.8" />
-              <g id="toneRingNodes"></g>
-            </g>
+          <!-- Vnitřní kruh: 13 tónů (tlumený okraj) -->
+          <g id="ringTone" class="rot-layer">
+            <circle id="circleTone" cx="240" cy="240" r="118" fill="none" stroke="#9eb0ab" stroke-dasharray="4 6" stroke-width="2.2" />
+            <g id="toneRingNodes"></g>
+          </g>
 
-            <!-- Laserový paprsek na 0° -->
-            <line x1="260" y1="6" x2="260" y2="212" stroke="#ff4d4d" stroke-width="2" stroke-dasharray="4 3" filter="url(#laserGlow)" />
-            <polygon points="260,12 255,24 265,24" fill="#ff4d4d" />
+          <!-- Laserový paprsek na 0° -->
+          <line x1="240" y1="10" x2="240" y2="206" stroke="#e5534b" stroke-width="2.4" stroke-dasharray="4 3" />
+          <circle cx="240" cy="172" r="22" fill="none" stroke="#e5534b" stroke-width="1.6" stroke-opacity="0.7" />
 
-            <!-- Středový medailon -->
-            <circle cx="260" cy="260" r="46" fill="#0b1012" stroke="#e4b55c" stroke-width="2" />
-            <circle cx="260" cy="260" r="40" fill="none" stroke="#1fa378" stroke-width="1" stroke-opacity="0.65" />
-            <use id="laserGlyph" href="#glyph-default" x="234" y="234" width="52" height="52" style="color:#e4b55c;" />
-          </svg>
-          <div id="laserMeta" class="laser-meta"></div>
-        </div>
+          <!-- Středový glyf -->
+          <circle cx="240" cy="240" r="38" fill="#1a262a" stroke="#dfb05b" stroke-width="2.2" />
+          <use id="laserGlyph" href="#glyph-default" x="216" y="216" width="48" height="48" style="color:#dfb05b;" />
+        </svg>
+        <div id="laserMeta" class="laser-meta"></div>
       </div>
 
       <h2 style="margin-top:1.1rem;" id="returnsHeading">Návraty cyklů</h2>
@@ -307,9 +271,9 @@
     <section class="card">
       <h2 id="guideHeading">Průvodce kombinací</h2>
       <div class="glyph-header">
-        <div class="glyph-box"><svg width="46" height="46"><use id="glyphUse" href="#glyph-default" /></svg></div>
+        <div class="glyph-box"><svg width="44" height="44"><use id="glyphUse" href="#glyph-default" /></svg></div>
         <div>
-          <div id="comboTitle" style="font-size:1.18rem;font-weight:600;color:var(--gold);">—</div>
+          <div id="comboTitle" style="font-size:1.15rem;font-weight:600;color:var(--gold);">—</div>
           <div id="comboDomain" class="status" style="margin:0;"></div>
         </div>
       </div>
@@ -364,7 +328,7 @@
 
     let dataStore = { tones: [], signs: [], overrides: {}, epistemicNote: "", epistemicNoteEn: "" };
     let mode = "overview";
-    let ringVis = { round: true, signs: true, tones: true };
+    let focusedRing = "signs";
     let snapshot = null;
 
     const mod = (n, m) => ((n % m) + m) % m;
@@ -464,8 +428,8 @@
       signGroup.innerHTML = "";
       toneGroup.innerHTML = "";
 
-      const cx = 260, cy = 260;
-      const signRadius = 192;
+      const cx = 240, cy = 240;
+      const signRadius = 172;
 
       dataStore.signs.forEach((s, idx) => {
         const angleDeg = idx * (360 / 20) - 90;
@@ -480,23 +444,23 @@
         g.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
 
         const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        dot.setAttribute("r", isActive ? "14" : "11");
-        dot.setAttribute("fill", isActive ? "rgba(228, 181, 92, 0.24)" : "#0b1012");
-        dot.setAttribute("stroke", isActive ? "#e4b55c" : "#283b41");
-        dot.setAttribute("stroke-width", isActive ? "1.8" : "1");
+        dot.setAttribute("r", isActive ? "16" : "11.5");
+        dot.setAttribute("fill", isActive ? "rgba(223, 176, 91, 0.25)" : "#131c1f");
+        dot.setAttribute("stroke", isActive ? "#dfb05b" : "#2a3c41");
+        dot.setAttribute("stroke-width", isActive ? "2.4" : "1.1");
         g.appendChild(dot);
 
         const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
         use.setAttribute("href", `#${glyphId}`);
-        use.setAttribute("x", "-9");
-        use.setAttribute("y", "-9");
-        use.setAttribute("width", "18");
-        use.setAttribute("height", "18");
-        use.setAttribute("style", `color:${isActive ? "#e4b55c" : "#1fa378"};`);
+        use.setAttribute("x", isActive ? "-11" : "-8.5");
+        use.setAttribute("y", isActive ? "-11" : "-8.5");
+        use.setAttribute("width", isActive ? "22" : "17");
+        use.setAttribute("height", isActive ? "22" : "17");
+        use.setAttribute("style", `color:${isActive ? "#dfb05b" : "#28a37b"};`);
         g.appendChild(use);
 
         const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        text.setAttribute("y", "21");
+        text.setAttribute("y", isActive ? "24" : "20");
         text.setAttribute("transform", `rotate(${-signRotDeg})`);
         text.setAttribute("class", `sign-label${isActive ? " active" : ""}`);
         text.textContent = label;
@@ -505,7 +469,7 @@
         signGroup.appendChild(g);
       });
 
-      const toneRadius = 134;
+      const toneRadius = 118;
       dataStore.tones.forEach((tone, idx) => {
         const angleDeg = idx * (360 / 13) - 90;
         const rad = (angleDeg * Math.PI) / 180;
@@ -517,10 +481,10 @@
         g.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
 
         const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        c.setAttribute("r", isActive ? "13" : "10");
-        c.setAttribute("fill", isActive ? "#1fa378" : "#10181b");
-        c.setAttribute("stroke", isActive ? "#e4b55c" : "#283b41");
-        c.setAttribute("stroke-width", isActive ? "1.6" : "1");
+        c.setAttribute("r", isActive ? "13.5" : "10");
+        c.setAttribute("fill", isActive ? "#28a37b" : "#131c1f");
+        c.setAttribute("stroke", isActive ? "#dfb05b" : "#2a3c41");
+        c.setAttribute("stroke-width", isActive ? "2.2" : "1.1");
         g.appendChild(c);
 
         const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -531,6 +495,28 @@
 
         toneGroup.appendChild(g);
       });
+    }
+
+    function applyRingFocus() {
+      const roundG = document.getElementById("ringRound");
+      const signG = document.getElementById("ringSign");
+      const toneG = document.getElementById("ringTone");
+
+      roundG.classList.toggle("ring-highlight", focusedRing === "round");
+      signG.classList.toggle("ring-highlight", focusedRing === "signs");
+      toneG.classList.toggle("ring-highlight", focusedRing === "tones");
+
+      roundG.style.opacity = focusedRing === "round" ? "1" : "0.62";
+      signG.style.opacity = focusedRing === "signs" ? "1" : "0.65";
+      toneG.style.opacity = focusedRing === "tones" ? "1" : "0.62";
+
+      document.getElementById("circleRound").setAttribute("stroke-width", focusedRing === "round" ? "4" : "2.2");
+      document.getElementById("circleSign").setAttribute("stroke-width", focusedRing === "signs" ? "4.2" : "2.4");
+      document.getElementById("circleTone").setAttribute("stroke-width", focusedRing === "tones" ? "3.8" : "2");
+
+      document.getElementById("focusRoundBtn").classList.toggle("active", focusedRing === "round");
+      document.getElementById("focusSignsBtn").classList.toggle("active", focusedRing === "signs");
+      document.getElementById("focusToneBtn").classList.toggle("active", focusedRing === "tones");
     }
 
     function render() {
@@ -608,12 +594,11 @@
       const roundRotDeg = -((roundDay / CALENDAR_ROUND_DAYS) * 360);
 
       buildLaserRings(signIdx, toneIdx, naming, signRotDeg, toneRotDeg);
+      applyRingFocus();
+
       const laserWrap = document.getElementById("laserWrap");
       laserWrap.classList.toggle("visible", mode === "laser");
       document.getElementById("modeBtn").classList.toggle("active", mode === "laser");
-      document.getElementById("ringRound").style.display = ringVis.round ? "" : "none";
-      document.getElementById("ringSign").style.display = ringVis.signs ? "" : "none";
-      document.getElementById("ringTone").style.display = ringVis.tones ? "" : "none";
 
       document.getElementById("ringTone").style.transform = `rotate(${toneRotDeg}deg)`;
       document.getElementById("ringSign").style.transform = `rotate(${signRotDeg}deg)`;
@@ -642,21 +627,9 @@
     document.getElementById("stepNextBtn").addEventListener("click", () => shiftDate(1));
     document.getElementById("stepTzBtn").addEventListener("click", () => shiftDate(260));
 
-    document.getElementById("toggleRoundBtn").addEventListener("click", (e) => {
-      ringVis.round = !ringVis.round;
-      e.currentTarget.classList.toggle("active", ringVis.round);
-      render();
-    });
-    document.getElementById("toggleSignsBtn").addEventListener("click", (e) => {
-      ringVis.signs = !ringVis.signs;
-      e.currentTarget.classList.toggle("active", ringVis.signs);
-      render();
-    });
-    document.getElementById("toggleToneBtn").addEventListener("click", (e) => {
-      ringVis.tones = !ringVis.tones;
-      e.currentTarget.classList.toggle("active", ringVis.tones);
-      render();
-    });
+    document.getElementById("focusRoundBtn").addEventListener("click", () => { focusedRing = "round"; applyRingFocus(); });
+    document.getElementById("focusSignsBtn").addEventListener("click", () => { focusedRing = "signs"; applyRingFocus(); });
+    document.getElementById("focusToneBtn").addEventListener("click", () => { focusedRing = "tones"; applyRingFocus(); });
 
     document.getElementById("exportDayBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.dateVal, title: `Maya: ${snapshot.label}`, description: `Long Count: ${snapshot.longCount}\nHaab': ${snapshot.haab}\nLord: ${snapshot.lord}`, uid: `day-${snapshot.dateVal}@maya` }));
     document.getElementById("exportTzolkinBtn").addEventListener("click", () => snapshot && downloadIcs({ dateStr: snapshot.nextTz, title: `Tzolk'in Return: ${snapshot.label}`, description: `From ${snapshot.dateVal}`, uid: `tz-${snapshot.nextTz}@maya` }));
